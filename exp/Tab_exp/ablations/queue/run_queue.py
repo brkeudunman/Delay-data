@@ -81,6 +81,9 @@ def load_state(jobs):
         if s["status"] == "running":  # the queue died while it ran: run it again
             s["status"] = "pending"
             s["note"] = "reset after queue restart"
+            # an attempt cut short by the queue stopping (reboot, window closed) is not the
+            # job's failure: don't let it use up the retry
+            s["attempts"] = max(0, s.get("attempts", 0) - 1)
     st.setdefault("_meta", {})
     return st
 
