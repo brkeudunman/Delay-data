@@ -11,3 +11,9 @@ exp/Tab_exp/ablations/*/predictions/
 exp/Tab_exp/ablations/_ytest/
 .running__*
 exp/Tab_exp/ablations/representation/bakeoff/artifacts/
+
+# run queue runtime files (exp/Tab_exp/ablations/queue/)
+exp/Tab_exp/ablations/queue/logs/
+exp/Tab_exp/ablations/queue/state.json
+exp/Tab_exp/ablations/queue/state.tmp
+exp/Tab_exp/ablations/queue/queue_status.tmp
