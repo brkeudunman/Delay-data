@@ -1,0 +1,14 @@
+experiment:
+  name: "random_subset"
+  description: >
+    Random feature-subset baseline: top_n features drawn uniformly at random
+    (np.random.default_rng(subset_seed)) from the 19 features after exclude_cols.
+    Places the fixed SHAP / LLM feature sets of the same size within the distribution of
+    random subsets. Each subset is its own extraction (random_k{top_n}_s{subset_seed}):
+    own skip key, best_params entry and Phase-1 search. Drawn features: subsets.json.
+    Pick the subset on the CLI: --set features.top_n=5 --set features.subset_seed=3
+
+features:
+  mode: "random_only"
+  top_n: 10
+  subset_seed: 0

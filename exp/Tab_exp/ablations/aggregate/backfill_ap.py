@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ABLATIONS = HERE.parent
 sys.path.insert(0, str(ABLATIONS))
 from common.metrics import average_precision, positive_scores  # noqa: E402
-from common.runner import RESULT_COLUMNS  # noqa: E402
+from common.runner import RESULT_COLUMNS, _file_lock  # noqa: E402
 from paired_test import FNAME  # noqa: E402
 
 COL = "average_precision"
@@ -68,6 +68,7 @@ def main():
         preds = index_predictions(res_file.parent)
         used = set()
         filled_here = 0
+        computed = {}  # key -> AP; written back under the runner's lock (see below)
         for i, r in df.iterrows():
             key = (r.model, int(r.seed), r.target, round(float(r.phase2_frac), 6), r.extraction)
             used.add(key)
@@ -95,16 +96,28 @@ def main():
             if abs(auc - r.auc) > AUC_TOL:
                 mismatches.append((arm, *key, f"AUC from file {auc:.6f} vs results.csv {r.auc:.6f}"))
                 continue
-            df.at[i, COL] = average_precision(y, proba, n_classes=2)
+            computed[key] = average_precision(y, proba, n_classes=2)
             filled_here += 1
-            print(f"  {arm} {key}: AP={df.at[i, COL]:.4f} (base rate {r.test_pos_rate:.4f}, "
+            print(f"  {arm} {key}: AP={computed[key]:.4f} (base rate {r.test_pos_rate:.4f}, "
                   f"AUC check Δ={auc - r.auc:+.1e})")
+        # a prediction file whose row is not written yet (run still finishing) shows up here
         orphans += [(arm, *k, f.name) for k, f in preds.items() if k not in used]
         n_filled += filled_here
         if filled_here and not a.dry_run:
-            cols = [c for c in RESULT_COLUMNS if c in df.columns] + \
-                   [c for c in df.columns if c not in RESULT_COLUMNS]
-            df[cols].to_csv(res_file, index=False)
+            # Runs may append rows while the APs above were computed (minutes): re-read the
+            # file under the runner's own lock and only fill empty cells of matching rows,
+            # so no row written in the meantime is lost.
+            with _file_lock(res_file):
+                cur = pd.read_csv(res_file)
+                if COL not in cur.columns:
+                    cur[COL] = np.nan
+                for i, r in cur.iterrows():
+                    key = (r.model, int(r.seed), r.target, round(float(r.phase2_frac), 6), r.extraction)
+                    if pd.isna(r[COL]) and key in computed:
+                        cur.at[i, COL] = computed[key]
+                cols = [c for c in RESULT_COLUMNS if c in cur.columns] + \
+                       [c for c in cur.columns if c not in RESULT_COLUMNS]
+                cur[cols].to_csv(res_file, index=False)
             print(f"-> {res_file.relative_to(ABLATIONS)}: {filled_here} rows filled")
 
     print(f"\nfilled {n_filled} rows, {n_kept} already had a value"

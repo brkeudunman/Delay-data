@@ -420,7 +420,11 @@ def main(arm_dir, argv=None):
         }
         with _file_lock(results_file):  # re-read: another process may have appended meanwhile
             cur = pd.read_csv(results_file) if results_file.exists() else pd.DataFrame(columns=RESULT_COLUMNS)
-            results = pd.concat([cur, pd.DataFrame([row])], ignore_index=True)[RESULT_COLUMNS]
+            results = pd.concat([cur, pd.DataFrame([row])], ignore_index=True)
+            # known columns first, then any column this code version doesn't know (written
+            # by a newer runner): never drop data another version added to the file
+            extra = [c for c in results.columns if c not in RESULT_COLUMNS]
+            results = results[[c for c in RESULT_COLUMNS if c in results.columns] + extra]
             results.to_csv(results_file, index=False)
         marker.unlink(missing_ok=True)
         del model

@@ -37,7 +37,20 @@ ARMS = {
     "llm_top5_datafree": "06.1 LLM top-5 (data-free)",
     "llm_top5_datainformed": "06.2 LLM top-5 (data-informed)",
     "baseline_all_features": "01 all features (legacy cfg)",
+    "random_subset": "07 random subset",
 }
+PRIMARY_TARGET = "abs"
+# Feature-set arms compared across targets, and the extraction each target's 02-04 use.
+COMPARE_ARMS = ["baseline_matched_training", "shap_only", "shap_plus_huim", "huim_only"]
+TARGET_EXT = {"abs": "02_2020_train", "late": "03_2020_train_late"}
+RANDOM_ARM = "random_subset"   # extraction = random_k{k}_s{subset_seed}
+# fixed feature sets placed within the random-subset distribution of the same size k
+RANDOM_REFS = {10: [("shap_only", "02_2020_train", "02 SHAP top-10"),
+                    ("llm_top10", "llm_feature_importance_datafree", "06 LLM top-10")],
+               5: [("shap_top5", "02_2020_train", "02b SHAP top-5"),
+                   ("llm_top5_datafree", "llm_feature_importance_datafree", "06.1 LLM top-5 (data-free)"),
+                   ("llm_top5_datainformed", "llm_feature_importance_datainformed",
+                    "06.2 LLM top-5 (data-informed)")]}
 MODELS = ["MLP", "AutoInt", "ResNet", "FTTransformer", "LightGBM", "XGBoost", "CatBoost"]
 
 # Where the SHAP ranking / HUIM patterns of arms 02-04 come from. The primary
@@ -202,6 +215,116 @@ def delta_display(d: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
     return out
 
 
+def target_comparison(s: pd.DataFrame, d: pd.DataFrame) -> list[str]:
+    """abs vs the other targets: AUC and PR-AUC (with base rates) side by side per feature
+    set x model and phase2_frac, plus Δ SHAP selection / Δ HUIM per target. Each target's
+    arms 02-04 use that target's own extraction (TARGET_EXT)."""
+    others = [t for t in s["target"].unique() if t != PRIMARY_TARGET and t in TARGET_EXT]
+    if not others:
+        return []
+    targets = [PRIMARY_TARGET] + sorted(others)
+
+    def rows_for(tgt):
+        x = s[(s.target == tgt) & s.arm.isin(COMPARE_ARMS)]
+        return x[(x.arm == "baseline_matched_training") | (x.extraction == TARGET_EXT[tgt])]
+
+    sub = {t: rows_for(t).set_index(["phase2_frac", "arm", "model"]) for t in targets}
+    keys = sorted(set().union(*[set(v.index) for v in sub.values()]),
+                  key=lambda k: (k[0], COMPARE_ARMS.index(k[1]), MODELS.index(k[2]) if k[2] in MODELS else 99))
+
+    def cell(t, k, m):
+        if k not in sub[t].index:
+            return ""
+        r = sub[t].loc[k]
+        if r.n_seeds < MIN_SEEDS:
+            return LOW_N
+        return fmt(r[f"{m}_mean"], r[f"{m}_std"], r.n_seeds)
+
+    out = ["## Target comparison: abs vs late\n",
+           "Same arms and training, different label: `abs` = |ARR_DELAY| > 15 (primary; ~80% "
+           "of its positives are early arrivals, see `target_breakdown.md`), `late` = "
+           "ARR_DELAY > 15. Arms 02–04 use each target's own extraction "
+           f"({', '.join(f'{t}: `{TARGET_EXT[t]}`' for t in targets)}). AP = PR-AUC; its "
+           "chance level is the base rate.\n"]
+    for p2 in sorted({k[0] for k in keys}):
+        rows = []
+        for k in [k for k in keys if k[0] == p2]:
+            r = {"feature set": ARMS.get(k[1], k[1]), "model": k[2]}
+            for t in targets:
+                r[f"AUC {t}"] = cell(t, k, "auc")
+            for t in targets:
+                r[f"AP {t}"] = cell(t, k, "average_precision")
+                base = sub[t].loc[k, "test_pos_rate"] if k in sub[t].index else np.nan
+                r[f"base {t}"] = "" if pd.isna(base) else f"{base:.3f}"
+            rows.append(r)
+        out += [f"### phase2_frac {p2}\n", md_table(pd.DataFrame(rows)), ""]
+
+    if len(d):
+        dd = {t: d[(d.target == t) & (d.extraction == TARGET_EXT[t])].set_index(["phase2_frac", "model"])
+              for t in targets}
+        dkeys = sorted(set().union(*[set(v.index) for v in dd.values()]),
+                       key=lambda k: (k[0], MODELS.index(k[1]) if k[1] in MODELS else 99))
+        rows = []
+        for k in dkeys:
+            r = {"phase2_frac": k[0], "model": k[1]}
+            for name, col in (("Δ SHAP sel", "Δ SHAP sel (02−01b)"), ("Δ HUIM", "Δ HUIM (03−02)")):
+                for t in targets:
+                    if k not in dd[t].index:
+                        v = ""
+                    elif 0 < dd[t].loc[k, col + " n"] < MIN_SEEDS:
+                        v = LOW_N
+                    else:
+                        v = dd[t].loc[k, col]
+                        v = "" if pd.isna(v) else f"{v:+.4f}"
+                    r[f"{name} {t}"] = v
+            rows.append(r)
+        if rows:
+            out += ["### Seed-matched AUC deltas per target\n",
+                    "Δ SHAP sel = 02 − 01b, Δ HUIM = 03 − 02, each within its own target.\n",
+                    md_table(pd.DataFrame(rows)), ""]
+    return out
+
+
+def random_subset_section(s: pd.DataFrame) -> list[str]:
+    """Distribution of AUC over random k-feature subsets (one search per subset) and where
+    the fixed SHAP / LLM feature sets of the same size fall in it."""
+    r = s[(s.arm == RANDOM_ARM) & (s.target == PRIMARY_TARGET)].copy()
+    if r.empty:
+        return []
+    parsed = r["extraction"].str.extract(r"random_k(?P<k>\d+)_s(?P<subset>\d+)")
+    r["k"] = parsed["k"].astype(int)
+    ref_all = s[s.target == PRIMARY_TARGET]
+    rows = []
+    for (k, p2, model), g in r.groupby(["k", "phase2_frac", "model"]):
+        vals = g["auc_mean"].to_numpy()
+        row = {"k": k, "p2_frac": p2, "model": model, "subsets": len(vals),
+               "mean": f"{vals.mean():.4f}", "std": f"{vals.std(ddof=1):.4f}" if len(vals) > 1 else "",
+               "min": f"{vals.min():.4f}", "max": f"{vals.max():.4f}"}
+        for arm, ext, label in RANDOM_REFS.get(k, []):
+            x = ref_all[(ref_all.arm == arm) & (ref_all.extraction == ext) &
+                        (ref_all.model == model) & np.isclose(ref_all.phase2_frac, p2)]
+            if len(x) and x.n_seeds.iloc[0] >= MIN_SEEDS:
+                v = x.auc_mean.iloc[0]
+                pct = 100 * ((vals < v).sum() + 0.5 * (vals == v).sum()) / len(vals)
+                row[label] = f"{v:.4f} (p{pct:.0f})"
+            else:
+                row[label] = ""
+        rows.append(row)
+    rows.sort(key=lambda x: (-x["k"], x["p2_frac"], MODELS.index(x["model"]) if x["model"] in MODELS else 99))
+    by_k = {}
+    for x in rows:
+        by_k.setdefault(x["k"], []).append(x)
+    out = ["## Random-subset baseline\n",
+           "AUC of models trained on random k-feature subsets of the 19 features (training "
+           "seed 42, one Phase-1 search per subset), summarised over subsets. Fixed feature sets "
+           "of the same size are shown as `AUC (pNN)`: their mean AUC over 3 seeds and its "
+           "percentile rank among the random subsets. The spread includes search variance, "
+           "since every subset gets its own hyperparameter search.\n"]
+    for k in sorted(by_k, reverse=True):
+        out += [f"### k = {k}\n", md_table(pd.DataFrame(by_k[k]).drop(columns="k")), ""]
+    return out
+
+
 def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
     """<arm>/RESULTS.md: this arm's rows (all targets / phase2_frac / extractions) and
     the Phase-1 parameters stored in its best_params.json."""
@@ -296,15 +419,23 @@ def main():
     d = deltas(df)
     d.to_csv(OUT / "deltas.csv", index=False)
 
-    is_other = s["extraction"] == OTHER_YEAR_EXT
-    is_legacy = s["extraction"] == LEGACY_EXT
-    is_ref = s["arm"] == "baseline_matched_training"
-    is_main = ~is_other & ~is_legacy
+    # Every section below the header and up to the bake-off is about the primary target
+    # (abs) only; other targets get their own comparison section, random subsets theirs.
+    is_abs = s["target"] == PRIMARY_TARGET
+    is_random = s["arm"] == RANDOM_ARM
+    is_other = is_abs & (s["extraction"] == OTHER_YEAR_EXT)
+    is_legacy = is_abs & (s["extraction"] == LEGACY_EXT)
+    is_ref = is_abs & (s["arm"] == "baseline_matched_training")
+    is_main = is_abs & ~is_random & ~(s["extraction"].isin([OTHER_YEAR_EXT, LEGACY_EXT]))
+    d_abs = d[d["target"] == PRIMARY_TARGET] if len(d) else d
     dcols = ["target", "phase2_frac", "model", "AUC 01b", "AUC 02", "AUC 03", "AUC 04",
              "Δ SHAP sel (02−01b)", "Δ HUIM (03−02)", "Δ total (03−01b)", "Δ HUIM-only (04−01b)"]
+    df_abs = df[df["target"] == PRIMARY_TARGET]
+    n_rest = len(df) - len(df_abs)
+    rest = (f" (+ {n_rest} runs on other targets: target comparison section)" if n_rest else "")
     md = ["# Ablation results\n",
-          f"Generated by `aggregate.py` from {df['source'].nunique()} arm result files, "
-          f"{len(df)} runs. Test set hash(es): {sorted(df['test_hash'].unique())}. "
+          f"Generated by `aggregate.py` from {df_abs['source'].nunique()} arm result files, "
+          f"{len(df_abs)} runs{rest}. Test set hash(es): {sorted(df_abs['test_hash'].unique())}. "
           "Values are mean ± std over seeds (std omitted for a single seed). "
           "AUC is computed from predicted probabilities. AP = average precision (PR-AUC) of "
           "the positive class; its chance level is the base rate (test positive rate), shown "
@@ -323,7 +454,7 @@ def main():
                "Δ SHAP sel isolates feature selection; Δ HUIM isolates adding the HUIM pattern "
                "columns on top of the same SHAP features. Empty cells: that arm has not run yet; "
                f"`{LOW_N}`: fewer than {MIN_SEEDS} seeds, not reported.\n",
-               md_table(delta_display(d[d.extraction == PRIMARY_EXT], dcols)), ""]
+               md_table(delta_display(d_abs[d_abs.extraction == PRIMARY_EXT], dcols)), ""]
     if is_other.any():
         sec = is_other | is_legacy | is_ref
         md += ["## Patterns mined on another year (2024)\n", OTHER_YEAR_NOTE + "\n",
@@ -334,7 +465,9 @@ def main():
                md_table(disp[sec.to_numpy()].drop(columns="extraction")), ""]
         if len(d):
             md += ["### Seed-matched AUC deltas with 2024 patterns\n",
-                   md_table(delta_display(d[d.extraction == OTHER_YEAR_EXT], dcols)), ""]
+                   md_table(delta_display(d_abs[d_abs.extraction == OTHER_YEAR_EXT], dcols)), ""]
+    md += target_comparison(s, d)
+    md += random_subset_section(s)
     bake = HERE / "representation" / "bakeoff" / "RESULTS_GBDT.md"
     if bake.exists():
         body = bake.read_text(encoding="utf-8").split("\n", 1)[1]

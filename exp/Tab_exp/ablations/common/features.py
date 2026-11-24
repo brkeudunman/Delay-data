@@ -8,6 +8,8 @@ shap_only       top_shap_n features of <extraction_dir>/shap_feature_importance.
 llm_only        top_n features of `importance_file` (same Feature-ranked CSV shape)
 shap_plus_huim  top_shap_n SHAP features + top driver/protector HUIM patterns
 huim_only       HUIM patterns only
+random_only     top_n features drawn at random (features.subset_seed) from all features;
+                extraction = random_k{top_n}_s{subset_seed}, logged to <arm>/subsets.json
 
 HUIM columns are float 0/1 in both modes (so 03 vs 04 differ only by the SHAP
 features). Patterns that never fire in TRAIN are dropped: they carry no
@@ -15,6 +17,9 @@ information and a zero-variance float column becomes NaN in mambular's scaler.
 Patterns are matched against the raw schema, so a pattern may reference a column
 that is excluded as a feature (e.g. FL_DAY).
 """
+import json
+import os
+import time
 from pathlib import Path
 
 import numpy as np
@@ -62,7 +67,13 @@ def _load_patterns(ext: Path, fcfg: dict) -> list[str]:
     d = _top_patterns(ext / DRIVERS_FILE, fcfg["top_drivers_n"])
     p = _top_patterns(ext / PROTECTORS_FILE, fcfg["top_protectors_n"])
     print(f"  HUIM: {len(d)} drivers + {len(p)} protectors from {ext}")
-    return d + p
+    # A pattern can be both a top driver and a top protector (e.g. delay-cost utilities,
+    # where very frequent items dominate both classes): one column per pattern, otherwise
+    # duplicate column names break the frame. No-op for the SHAP extractions (no overlap).
+    both = [x for x in p if x in set(d)]
+    if both:
+        print(f"  HUIM: {len(both)} patterns are both drivers and protectors, kept once: {both}")
+    return list(dict.fromkeys(d + p))
 
 
 def huim_col(pattern: str) -> str:
@@ -117,6 +128,39 @@ def _encode(splits, cat_cols, cont_cols):
             df[cont_cols] = scaler.transform(df[cont_cols])
 
 
+def random_subset(cat_cols, cont_cols, top_n: int, subset_seed: int):
+    """top_n features drawn from sorted(cat + cont) with default_rng(subset_seed); the
+    cat / cont split and column order of the schema are kept."""
+    pool = sorted(cat_cols + cont_cols)
+    if not 0 < top_n <= len(pool):
+        raise ValueError(f"top_n={top_n} must be in 1..{len(pool)}")
+    chosen = set(np.random.default_rng(subset_seed).choice(pool, top_n, replace=False).tolist())
+    return [c for c in cat_cols if c in chosen], [c for c in cont_cols if c in chosen]
+
+
+def _log_subset(arm_dir: Path, name: str, kcat, kcont):
+    """Record the drawn features in <arm>/subsets.json (read-modify-write under an
+    O_EXCL lock file: GPU and CPU queue lanes may run this arm at the same time)."""
+    path, lock = arm_dir / "subsets.json", arm_dir / "subsets.json.lock"
+    t0 = time.time()
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            break
+        except FileExistsError:
+            if time.time() - t0 > 60:  # stale lock from a killed process
+                lock.unlink(missing_ok=True)
+            time.sleep(0.2)
+    try:
+        cur = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        entry = {"cat": list(kcat), "cont": list(kcont)}
+        if cur.get(name) != entry:
+            cur[name] = entry
+            path.write_text(json.dumps(dict(sorted(cur.items())), indent=2), encoding="utf-8")
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def build_features(cfg: dict, arm_dir: Path, df_train, df_val, df_test, cat_cols, cont_cols, schema):
     """Mutates the split frames in place; returns X_train, X_val, X_test, info."""
     fcfg = cfg["features"]
@@ -134,13 +178,22 @@ def build_features(cfg: dict, arm_dir: Path, df_train, df_val, df_test, cat_cols
         kcat, kcont = _top_ranked(_resolve(arm_dir, fcfg["importance_file"]), fcfg["top_n"], cat_cols, cont_cols)
         huim = []
         info["extraction"] = Path(fcfg["importance_file"]).stem
+    elif mode == "random_only":
+        k, sseed = int(fcfg["top_n"]), int(fcfg["subset_seed"])
+        kcat, kcont = random_subset(cat_cols, cont_cols, k, sseed)
+        huim = []
+        # REQUIRED: one name per subset -> own skip key, best_params entry, predictions file
+        info["extraction"] = f"random_k{k}_s{sseed}"
+        _log_subset(arm_dir, info["extraction"], kcat, kcont)
+        print(f"  random subset {info['extraction']}: {len(kcat)} cat + {len(kcont)} cont")
     elif mode in ("shap_plus_huim", "huim_only"):
         huim = _add_huim(splits, _load_patterns(ext, fcfg), schema, fcfg["n_bins"])
         var = df_train[huim].var()
         dropped = [c for c in huim if var[c] <= 1e-8]
         huim = [c for c in huim if c not in dropped]
         info["huim_dropped"] = dropped
-        print(f"  HUIM: {len(huim)} kept, {len(dropped)} dropped (never fire in train): {dropped}")
+        print(f"  HUIM: {len(huim)} kept, {len(dropped)} dropped (constant in train: never or "
+              f"always fire): {dropped}")
         if mode == "shap_plus_huim":
             kcat, kcont = _top_ranked(ext / SHAP_FILE, fcfg["top_shap_n"], cat_cols, cont_cols)
         else:

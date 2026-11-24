@@ -13,7 +13,9 @@ conservative SE since seeds share the test set).
 
     uv run python exp/Tab_exp/ablations/paired_test.py                       # default pairs
     uv run python exp/Tab_exp/ablations/paired_test.py --pair 03_shap_plus_huim 01b_baseline_matched_training
-Output: aggregate/paired_tests.{csv,md}
+    uv run python exp/Tab_exp/ablations/paired_test.py --target late
+Output: aggregate/paired_tests.{csv,md} for abs, aggregate/paired_tests_<target>.{csv,md}
+otherwise. Arms are only ever paired within one target (same labels, same test hash).
 """
 import argparse
 import re
@@ -121,11 +123,13 @@ def main():
     df = pd.DataFrame(res)
     out = HERE / "aggregate"
     out.mkdir(exist_ok=True)
-    df.to_csv(out / "paired_tests.csv", index=False)
+    stem = "paired_tests" if a.target == "abs" else f"paired_tests_{a.target}"
+    df.to_csv(out / f"{stem}.csv", index=False)
     g = df.groupby(["arm_a", "arm_b", "extraction", "model", "phase2_frac"])
     summ = g.agg(n_seeds=("seed", "nunique"), delta_mean=("delta", "mean"), delta_std=("delta", "std"),
                  se_mean=("se", "mean"), p_max=("p", "max")).reset_index()
-    lines = ["# Paired DeLong tests (same test rows)\n",
+    title = "" if a.target == "abs" else f", target `{a.target}`"
+    lines = [f"# Paired DeLong tests (same test rows){title}\n",
              f"test_hash {test_hash}, n_test {len(y)}. `p_max` = largest per-seed p-value; "
              "`delta_std` = spread of ΔAUC across seeds (training noise), `se_mean` = DeLong SE "
              "(test-sampling noise).\n",
@@ -135,7 +139,7 @@ def main():
         lines.append(f"| {r.arm_a} | {r.arm_b} | {r.extraction} | {r.model} | {r.phase2_frac} | {r.n_seeds} | "
                      f"{r.delta_mean:+.4f} | {'' if pd.isna(r.delta_std) else f'{r.delta_std:.4f}'} | "
                      f"{r.se_mean:.4f} | {r.p_max:.2g} |")
-    (out / "paired_tests.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
