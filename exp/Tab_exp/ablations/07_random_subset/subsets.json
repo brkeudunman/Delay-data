@@ -1,0 +1,270 @@
+{
+  "random_k10_s0": {
+    "cat": [
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "CRS_ARR_TIME_MIN",
+      "CRS_ELAPSED_TIME",
+      "O_PRCP",
+      "D_TEMP",
+      "D_PRCP",
+      "O_LONGITUDE",
+      "D_LATITUDE",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k10_s1": {
+    "cat": [
+      "OP_CARRIER_FL_NUM",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_ARR_TIME_MIN",
+      "CRS_ELAPSED_TIME",
+      "O_TEMP",
+      "O_PRCP",
+      "O_WSPD",
+      "D_WSPD",
+      "D_LATITUDE",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k10_s2": {
+    "cat": [
+      "OP_CARRIER",
+      "OP_CARRIER_FL_NUM",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "CRS_ELAPSED_TIME",
+      "O_TEMP",
+      "O_PRCP",
+      "D_TEMP",
+      "D_PRCP",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k10_s3": {
+    "cat": [
+      "OP_CARRIER_FL_NUM",
+      "FL_WEEK",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "CRS_ARR_TIME_MIN",
+      "CRS_ELAPSED_TIME",
+      "O_TEMP",
+      "O_WSPD",
+      "D_TEMP",
+      "O_LATITUDE"
+    ]
+  },
+  "random_k10_s4": {
+    "cat": [
+      "OP_CARRIER",
+      "OP_CARRIER_FL_NUM",
+      "FL_WEEK",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "O_WSPD",
+      "D_TEMP",
+      "D_PRCP",
+      "O_LATITUDE",
+      "O_LONGITUDE"
+    ]
+  },
+  "random_k10_s5": {
+    "cat": [
+      "FL_WEEK",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_ARR_TIME_MIN",
+      "O_TEMP",
+      "O_WSPD",
+      "D_TEMP",
+      "D_PRCP",
+      "D_WSPD",
+      "O_LONGITUDE",
+      "D_LATITUDE"
+    ]
+  },
+  "random_k10_s6": {
+    "cat": [
+      "OP_CARRIER",
+      "OP_CARRIER_FL_NUM",
+      "FL_WEEK",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "O_PRCP",
+      "O_WSPD",
+      "D_TEMP",
+      "O_LATITUDE",
+      "D_LATITUDE",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k10_s7": {
+    "cat": [
+      "OP_CARRIER",
+      "ORIGIN_INDEX",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_ARR_TIME_MIN",
+      "D_TEMP",
+      "D_PRCP",
+      "D_WSPD",
+      "O_LATITUDE",
+      "O_LONGITUDE",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k10_s8": {
+    "cat": [
+      "OP_CARRIER",
+      "OP_CARRIER_FL_NUM",
+      "FL_WEEK",
+      "ORIGIN_INDEX",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_ELAPSED_TIME",
+      "O_PRCP",
+      "O_WSPD",
+      "D_PRCP",
+      "D_LATITUDE"
+    ]
+  },
+  "random_k10_s9": {
+    "cat": [
+      "OP_CARRIER",
+      "OP_CARRIER_FL_NUM",
+      "ORIGIN_INDEX",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "O_TEMP",
+      "O_WSPD",
+      "D_WSPD",
+      "O_LATITUDE",
+      "O_LONGITUDE"
+    ]
+  },
+  "random_k5_s0": {
+    "cat": [
+      "OP_CARRIER_FL_NUM",
+      "FL_WEEK"
+    ],
+    "cont": [
+      "D_WSPD",
+      "D_LATITUDE",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k5_s1": {
+    "cat": [
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_ARR_TIME_MIN",
+      "O_TEMP",
+      "D_TEMP",
+      "D_PRCP"
+    ]
+  },
+  "random_k5_s2": {
+    "cat": [
+      "OP_CARRIER_FL_NUM",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "D_TEMP",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k5_s3": {
+    "cat": [
+      "OP_CARRIER_FL_NUM",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "CRS_DEP_TIME_MIN",
+      "CRS_ELAPSED_TIME",
+      "D_LATITUDE"
+    ]
+  },
+  "random_k5_s4": {
+    "cat": [
+      "OP_CARRIER"
+    ],
+    "cont": [
+      "O_TEMP",
+      "O_PRCP",
+      "D_WSPD",
+      "O_LONGITUDE"
+    ]
+  },
+  "random_k5_s5": {
+    "cat": [
+      "FL_WEEK",
+      "ORIGIN_INDEX"
+    ],
+    "cont": [
+      "CRS_ARR_TIME_MIN",
+      "D_WSPD",
+      "O_LATITUDE"
+    ]
+  },
+  "random_k5_s6": {
+    "cat": [],
+    "cont": [
+      "O_PRCP",
+      "O_WSPD",
+      "D_PRCP",
+      "D_WSPD",
+      "D_LONGITUDE"
+    ]
+  },
+  "random_k5_s7": {
+    "cat": [
+      "OP_CARRIER",
+      "FL_WEEK"
+    ],
+    "cont": [
+      "O_PRCP",
+      "O_WSPD",
+      "O_LATITUDE"
+    ]
+  },
+  "random_k5_s8": {
+    "cat": [
+      "OP_CARRIER",
+      "DEST_INDEX"
+    ],
+    "cont": [
+      "O_TEMP",
+      "O_WSPD",
+      "D_LATITUDE"
+    ]
+  },
+  "random_k5_s9": {
+    "cat": [],
+    "cont": [
+      "CRS_ELAPSED_TIME",
+      "O_PRCP",
+      "O_LATITUDE",
+      "D_LATITUDE",
+      "D_LONGITUDE"
+    ]
+  }
+}

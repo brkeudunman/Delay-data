@@ -28,9 +28,61 @@ SHAP ranking / HUIM patterns mined on the **2020 training days** (primary). Resu
 | XGBoost | 0.5905 ± 0.0005 | 0.5883 ± 0.0002 | 0.5231 ± 0.0154 | 0.4989 ± 0.0003 | 0.4237 | 42,43,44 |
 | CatBoost | 0.5910 ± 0.0000 | 0.5878 ± 0.0003 | 0.5329 ± 0.0011 | 0.4989 ± 0.0002 | 0.4237 | 42,43,44 |
 
+## target `late`, phase2_frac 0.1
+
+| model | AUC | accuracy | macro-F1 | AP | base rate | seeds |
+|---|---|---|---|---|---|---|
+| MLP | 0.6084 ± 0.0015 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1206 ± 0.0017 | 0.0844 | 42,43,44 |
+| AutoInt | 0.6067 ± 0.0025 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1195 ± 0.0018 | 0.0844 | 42,43,44 |
+| ResNet | 0.6066 ± 0.0007 | 0.9156 ± 0.0000 | 0.4780 ± 0.0001 | 0.1196 ± 0.0005 | 0.0844 | 42,43,44 |
+| FTTransformer | 0.6096 ± 0.0017 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1213 ± 0.0011 | 0.0844 | 42,43,44 |
+| LightGBM | 0.6108 ± 0.0004 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1217 ± 0.0005 | 0.0844 | 42,43,44 |
+| XGBoost | 0.6121 ± 0.0009 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1224 ± 0.0003 | 0.0844 | 42,43,44 |
+| CatBoost | 0.6108 ± 0.0008 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1220 ± 0.0001 | 0.0844 | 42,43,44 |
+
+## target `late`, phase2_frac 1.0
+
+| model | AUC | accuracy | macro-F1 | AP | base rate | seeds |
+|---|---|---|---|---|---|---|
+| MLP | 0.6144 ± 0.0006 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1235 ± 0.0004 | 0.0844 | 42,43,44 |
+| AutoInt | 0.6106 ± 0.0037 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1224 ± 0.0013 | 0.0844 | 42,43,44 |
+| ResNet | 0.6132 ± 0.0009 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1234 ± 0.0005 | 0.0844 | 42,43,44 |
+| FTTransformer | 0.6140 ± 0.0012 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1234 ± 0.0009 | 0.0844 | 42,43,44 |
+| LightGBM | 0.6156 ± 0.0012 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1236 ± 0.0006 | 0.0844 | 42,43,44 |
+| XGBoost | 0.6130 ± 0.0020 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1228 ± 0.0007 | 0.0844 | 42,43,44 |
+| CatBoost | 0.6128 ± 0.0023 | 0.9156 ± 0.0000 | 0.4780 ± 0.0000 | 0.1229 ± 0.0009 | 0.0844 | 42,43,44 |
+
 ## Patterns mined on another year (2024)
 
 Same arm, but the SHAP ranking / HUIM patterns come from **2024** (the method's original source) instead of the 2020 training days. The models are still trained and tested on 2020; this checks whether patterns from another year still help.
+
+### target `abs`, phase2_frac 0.1
+
+| model | AUC | accuracy | macro-F1 | AP | base rate | seeds |
+|---|---|---|---|---|---|---|
+| MLP | 0.5675 ± 0.0006 | 0.5825 ± 0.0005 | 0.4781 ± 0.0050 | 0.4851 ± 0.0007 | 0.4237 | 42,43,44 |
+| AutoInt | 0.5661 ± 0.0013 | 0.5829 ± 0.0012 | 0.4674 ± 0.0192 | 0.4844 ± 0.0006 | 0.4237 | 42,43,44 |
+| ResNet | 0.5660 ± 0.0013 | 0.5844 ± 0.0006 | 0.4559 ± 0.0022 | 0.4843 ± 0.0011 | 0.4237 | 42,43,44 |
+| FTTransformer | 0.5659 ± 0.0005 | 0.5827 ± 0.0012 | 0.4690 ± 0.0130 | 0.4842 ± 0.0011 | 0.4237 | 42,43,44 |
+| LightGBM | 0.5673 ± 0.0004 | 0.5812 ± 0.0046 | 0.4322 ± 0.0605 | 0.4854 ± 0.0013 | 0.4237 | 42,43,44 |
+| XGBoost | 0.5675 ± 0.0002 | 0.5828 ± 0.0007 | 0.4552 ± 0.0400 | 0.4856 ± 0.0006 | 0.4237 | 42,43,44 |
+| CatBoost | 0.5677 ± 0.0001 | 0.5828 ± 0.0011 | 0.4786 ± 0.0046 | 0.4862 ± 0.0004 | 0.4237 | 42,43,44 |
+
+### target `abs`, phase2_frac 1.0
+
+| model | AUC | accuracy | macro-F1 | AP | base rate | seeds |
+|---|---|---|---|---|---|---|
+| MLP | 0.5695 ± 0.0007 | 0.5837 ± 0.0003 | 0.4800 ± 0.0030 | 0.4880 ± 0.0010 | 0.4237 | 42,43,44 |
+| AutoInt | 0.5673 ± 0.0011 | 0.5839 ± 0.0008 | 0.4609 ± 0.0167 | 0.4855 ± 0.0009 | 0.4237 | 42,43,44 |
+| ResNet | 0.5674 ± 0.0020 | 0.5835 ± 0.0022 | 0.4715 ± 0.0130 | 0.4859 ± 0.0012 | 0.4237 | 42,43,44 |
+| FTTransformer | 0.5688 ± 0.0003 | 0.5833 ± 0.0006 | 0.4779 ± 0.0008 | 0.4876 ± 0.0004 | 0.4237 | 42,43,44 |
+| LightGBM | 0.5687 ± 0.0003 | 0.5834 ± 0.0005 | 0.4833 ± 0.0034 | 0.4883 ± 0.0002 | 0.4237 | 42,43,44 |
+| XGBoost | 0.5687 ± 0.0002 | 0.5836 ± 0.0003 | 0.4835 ± 0.0018 | 0.4880 ± 0.0004 | 0.4237 | 42,43,44 |
+| CatBoost | 0.5688 ± 0.0002 | 0.5833 ± 0.0001 | 0.4865 ± 0.0026 | 0.4883 ± 0.0003 | 0.4237 | 42,43,44 |
+
+## 2024 patterns, lower-ranked (baseline)
+
+**Baseline rows** ("lower-ranked patterns"): arms 03/04 run on `01_2024_baseline` before the pattern-ranking fix. Its CSVs were sorted by utility as *text*, so instead of the top 20 they used the drivers ranked 54–73 (of 9,565) and the protectors ranked 8,024–8,040 (of 69,061). Same mining, same SHAP features (03), same training: the difference to the 2024 rows isolates the effect of picking the top-utility patterns.
 
 ### target `abs`, phase2_frac 0.1
 
@@ -64,16 +116,30 @@ Same arm, but the SHAP ranking / HUIM patterns come from **2024** (the method's 
 | AutoInt | abs | 2020 train | {"n_layers": 10, "lr": 0.001, "d_model": 64} | 0.5934 |
 | ResNet | abs | 2020 train | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5937 |
 | FTTransformer | abs | 2020 train | {"n_layers": 6, "lr": 0.001, "d_model": 128} | 0.595 |
-| MLP | abs | 2024 | {"n_layers": 2, "lr": 0.001, "d_model": 256} | 0.5579 |
-| AutoInt | abs | 2024 | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5558 |
-| ResNet | abs | 2024 | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5567 |
-| FTTransformer | abs | 2024 | {"n_layers": 2, "lr": 0.001, "d_model": 256} | 0.5571 |
-| LightGBM | abs | 2024 | {"num_leaves": 15, "min_child_samples": 20, "learning_rate": 0.1, "colsample_bytree": 0.7} | 0.558 |
-| XGBoost | abs | 2024 | {"min_child_weight": 10, "max_depth": 10, "learning_rate": 0.03, "colsample_bytree": 0.7} | 0.558 |
-| CatBoost | abs | 2024 | {"rsm": 0.7, "learning_rate": 0.1, "l2_leaf_reg": 10, "depth": 8} | 0.5575 |
+| MLP | abs | 2024 (lower-ranked baseline) | {"n_layers": 2, "lr": 0.001, "d_model": 256} | 0.5579 |
+| AutoInt | abs | 2024 (lower-ranked baseline) | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5558 |
+| ResNet | abs | 2024 (lower-ranked baseline) | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5567 |
+| FTTransformer | abs | 2024 (lower-ranked baseline) | {"n_layers": 2, "lr": 0.001, "d_model": 256} | 0.5571 |
+| LightGBM | abs | 2024 (lower-ranked baseline) | {"num_leaves": 15, "min_child_samples": 20, "learning_rate": 0.1, "colsample_bytree": 0.7} | 0.558 |
+| XGBoost | abs | 2024 (lower-ranked baseline) | {"min_child_weight": 10, "max_depth": 10, "learning_rate": 0.03, "colsample_bytree": 0.7} | 0.558 |
+| CatBoost | abs | 2024 (lower-ranked baseline) | {"rsm": 0.7, "learning_rate": 0.1, "l2_leaf_reg": 10, "depth": 8} | 0.5575 |
 | LightGBM | abs | 2020 train | {"num_leaves": 63, "min_child_samples": 20, "learning_rate": 0.3, "colsample_bytree": 1.0} | 0.5996 |
 | XGBoost | abs | 2020 train | {"min_child_weight": 10, "max_depth": 10, "learning_rate": 0.3, "colsample_bytree": 0.7} | 0.5982 |
 | CatBoost | abs | 2020 train | {"rsm": 0.7, "learning_rate": 0.1, "l2_leaf_reg": 10, "depth": 8} | 0.5997 |
+| LightGBM | abs | 2024 | {"num_leaves": 63, "min_child_samples": 100, "learning_rate": 0.1, "colsample_bytree": 0.7} | 0.5755 |
+| XGBoost | abs | 2024 | {"min_child_weight": 10, "max_depth": 6, "learning_rate": 0.3, "colsample_bytree": 0.7} | 0.5747 |
+| CatBoost | abs | 2024 | {"rsm": 0.7, "learning_rate": 0.3, "l2_leaf_reg": 10, "depth": 6} | 0.5746 |
+| LightGBM | late | 03_2020_train_late | {"num_leaves": 63, "min_child_samples": 100, "learning_rate": 0.1, "colsample_bytree": 0.7} | 0.6303 |
+| XGBoost | late | 03_2020_train_late | {"min_child_weight": 1, "max_depth": 4, "learning_rate": 0.03, "colsample_bytree": 0.7} | 0.6298 |
+| CatBoost | late | 03_2020_train_late | {"rsm": 0.7, "learning_rate": 0.03, "l2_leaf_reg": 1, "depth": 4} | 0.6296 |
+| MLP | abs | 2024 | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5746 |
+| AutoInt | abs | 2024 | {"n_layers": 2, "lr": 0.0001, "d_model": 128} | 0.5704 |
+| ResNet | abs | 2024 | {"n_layers": 2, "lr": 0.0001, "d_model": 256} | 0.5709 |
+| FTTransformer | abs | 2024 | {"n_layers": 10, "lr": 1e-05, "d_model": 128} | 0.5732 |
+| MLP | late | 03_2020_train_late | {"n_layers": 6, "lr": 0.001, "d_model": 128} | 0.6293 |
+| AutoInt | late | 03_2020_train_late | {"n_layers": 10, "lr": 0.001, "d_model": 64} | 0.6232 |
+| ResNet | late | 03_2020_train_late | {"n_layers": 6, "lr": 0.001, "d_model": 128} | 0.6233 |
+| FTTransformer | late | 03_2020_train_late | {"n_layers": 6, "lr": 0.0001, "d_model": 128} | 0.6255 |
 
 `results_legacy.csv` holds this arm's results from before the shared runner (hard-label AUC, one seed, no effective search); they are not comparable.
 
