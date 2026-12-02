@@ -315,7 +315,7 @@ def random_subset_section(s: pd.DataFrame) -> list[str]:
     for x in rows:
         by_k.setdefault(x["k"], []).append(x)
     out = ["## Random-subset baseline\n",
-           "AUC of models trained on random k-feature subsets of the 19 features (training "
+           "AUC of models trained on random k-feature subsets of the 18 features (training "
            "seed 42, one Phase-1 search per subset), summarised over subsets. Fixed feature sets "
            "of the same size are shown as `AUC (pNN)`: their mean AUC over 3 seeds and its "
            "percentile rank among the random subsets. The spread includes search variance, "
