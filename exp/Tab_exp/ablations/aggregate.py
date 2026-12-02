@@ -38,10 +38,11 @@ ARMS = {
     "llm_top5_datainformed": "06.2 LLM top-5 (data-informed)",
     "baseline_all_features": "01 all features (legacy cfg)",
     "random_subset": "07 random subset",
+    "all_plus_huim": "08 all features + HUIM",
 }
 PRIMARY_TARGET = "abs"
 # Feature-set arms compared across targets, and the extraction each target's 02-04 use.
-COMPARE_ARMS = ["baseline_matched_training", "shap_only", "shap_plus_huim", "huim_only"]
+COMPARE_ARMS = ["baseline_matched_training", "shap_only", "shap_plus_huim", "huim_only", "all_plus_huim"]
 TARGET_EXT = {"abs": "02_2020_train", "late": "03_2020_train_late"}
 RANDOM_ARM = "random_subset"   # extraction = random_k{k}_s{subset_seed}
 # fixed feature sets placed within the random-subset distribution of the same size k

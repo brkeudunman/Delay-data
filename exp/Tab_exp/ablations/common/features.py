@@ -8,6 +8,8 @@ shap_only       top_shap_n features of <extraction_dir>/shap_feature_importance.
 llm_only        top_n features of `importance_file` (same Feature-ranked CSV shape)
 shap_plus_huim  top_shap_n SHAP features + top driver/protector HUIM patterns
 huim_only       HUIM patterns only
+all_plus_huim   all raw features + top driver/protector HUIM patterns (vs `all`: do the
+                patterns add information beyond the raw features?)
 random_only     top_n features drawn at random (features.subset_seed) from all features;
                 extraction = random_k{top_n}_s{subset_seed}, logged to <arm>/subsets.json
 
@@ -186,7 +188,7 @@ def build_features(cfg: dict, arm_dir: Path, df_train, df_val, df_test, cat_cols
         info["extraction"] = f"random_k{k}_s{sseed}"
         _log_subset(arm_dir, info["extraction"], kcat, kcont)
         print(f"  random subset {info['extraction']}: {len(kcat)} cat + {len(kcont)} cont")
-    elif mode in ("shap_plus_huim", "huim_only"):
+    elif mode in ("shap_plus_huim", "huim_only", "all_plus_huim"):
         huim = _add_huim(splits, _load_patterns(ext, fcfg), schema, fcfg["n_bins"])
         var = df_train[huim].var()
         dropped = [c for c in huim if var[c] <= 1e-8]
@@ -196,6 +198,8 @@ def build_features(cfg: dict, arm_dir: Path, df_train, df_val, df_test, cat_cols
               f"always fire): {dropped}")
         if mode == "shap_plus_huim":
             kcat, kcont = _top_ranked(ext / SHAP_FILE, fcfg["top_shap_n"], cat_cols, cont_cols)
+        elif mode == "all_plus_huim":  # every raw feature + the patterns: do they add anything?
+            kcat, kcont = cat_cols, cont_cols
         else:
             kcat, kcont = [], []
     else:
