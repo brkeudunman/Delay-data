@@ -1,0 +1,5 @@
+source,model,seed,target,phase2_frac,extraction,pred_std
+03_shap_plus_huim,FTTransformer,42,late,0.1,03_2020_train_late,0.0
+03_shap_plus_huim,FTTransformer,42,late,1.0,03_2020_train_late,0.0
+03_shap_plus_huim,FTTransformer,43,abs,1.0,02_2020_train,0.0
+03_shap_plus_huim,FTTransformer,44,late,1.0,03_2020_train_late,8.947149559659826e-05

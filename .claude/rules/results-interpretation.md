@@ -39,5 +39,8 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   differences against the seed std (and sign consistency across seeds).
 - Bake-off (50k sample, all years, `representation/bakeoff/RESULTS_GBDT.md`): skrub + TabFM
   0.6336 ≫ raw + CatBoost 0.6009 ≈ skrub + LightGBM 0.5994 ≈ skrub + MLP 0.5982 > skrub + HUIM 0.5919.
+- **Collapsed fits are excluded**: 4 FT-Transformer runs in arm 03 (late s42 @0.1/@1.0,
+  s44 @1.0; abs s43 @1.0) predicted a constant (failed optimisation). They are listed in
+  `aggregate/degenerate_runs.csv` and left out of means / deltas / paired tests (not re-run).
 - Checkpoints are temporary (deleted after each run); predictions live in
   `<arm>/predictions/` (gitignored).

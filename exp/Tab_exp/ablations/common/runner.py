@@ -389,6 +389,10 @@ def main(arm_dir, argv=None):
             m = evaluate(model, X_test, y_test, n_classes,
                          chunk=t["predict_chunk"], batch_size=t["batch_size"])
             proba = m.pop("proba")
+            p_pos = proba[:, -1] if np.ndim(proba) == 2 else proba
+            if float(np.std(p_pos)) < 1e-3:  # see aggregate/find_degenerate.py
+                print(f"  WARNING {name}: constant test predictions (std {float(np.std(p_pos)):.1e}) — "
+                      "training collapsed to the prior; run aggregate/find_degenerate.py")
             if r.get("save_test_predictions", False):
                 # row order = df_test order (fixed by test_hash); used by paired_test.py
                 pdir = out_dir / "predictions"

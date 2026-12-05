@@ -39,6 +39,7 @@ ARMS = {
     "baseline_all_features": "01 all features (legacy cfg)",
     "random_subset": "07 random subset",
     "all_plus_huim": "08 all features + HUIM",
+    "encoding_swap": "09 encoding swap",
 }
 PRIMARY_TARGET = "abs"
 # Feature-set arms compared across targets, and the extraction each target's 02-04 use.
@@ -107,7 +108,44 @@ def load() -> pd.DataFrame:
     # its LEGACY_EXT rows are valid OTHER_YEAR_EXT rows (pattern order never mattered).
     reuse = (df["arm"] == "shap_only") & (df["extraction"] == LEGACY_EXT)
     df.loc[reuse, "extraction"] = OTHER_YEAR_EXT
-    return df
+    return drop_degenerate(df)
+
+
+DEGENERATE = OUT / "degenerate_runs.csv"   # written by aggregate/find_degenerate.py
+DEG_KEYS = ["source", "model", "seed", "target", "phase2_frac", "extraction"]
+EXCLUDED: pd.DataFrame = pd.DataFrame()   # filled by drop_degenerate, listed in ABLATIONS.md
+
+
+def drop_degenerate(df: pd.DataFrame) -> pd.DataFrame:
+    """Remove runs that collapsed to a constant prediction (failed optimisation, AUC ≈ 0.5)."""
+    global EXCLUDED
+    if not DEGENERATE.exists():
+        return df
+    deg = pd.read_csv(DEGENERATE)
+    if deg.empty:
+        return df
+    key = lambda d: list(zip(d["source"], d["model"], d["seed"].astype(int), d["target"],
+                             d["phase2_frac"].astype(float).round(6), d["extraction"].astype(str)))
+    bad = set(key(deg))
+    mask = pd.Series([k in bad for k in key(df)], index=df.index)
+    EXCLUDED = df.loc[mask, DEG_KEYS + ["auc"]].merge(deg[DEG_KEYS + ["pred_std"]].assign(
+        seed=deg["seed"].astype(int)), on=DEG_KEYS, how="left")
+    return df[~mask].copy()
+
+
+def excluded_section() -> list:
+    if EXCLUDED.empty:
+        return []
+    t = EXCLUDED.assign(auc=EXCLUDED["auc"].map("{:.4f}".format),
+                        pred_std=EXCLUDED["pred_std"].map("{:.1e}".format))
+    return ["## Excluded runs (collapsed training)\n",
+            "These fits never left the prior: every test row gets the same probability "
+            "(std of test predictions < 1e-3, healthy runs ≥ 0.014), so AUC ≈ 0.5. They measure a "
+            "failed optimisation, not the feature set, and are left out of every mean, delta and "
+            "paired test above. They are not re-run (re-rolling only failed seeds would bias the "
+            "arm upward); cells that drop below 3 seeds show `n<3`. Registry: "
+            "`degenerate_runs.csv` (`find_degenerate.py`).\n",
+            md_table(t.sort_values(DEG_KEYS)), ""]
 
 
 def fmt(m, s, n):
@@ -469,6 +507,7 @@ def main():
                    md_table(delta_display(d_abs[d_abs.extraction == OTHER_YEAR_EXT], dcols)), ""]
     md += target_comparison(s, d)
     md += random_subset_section(s)
+    md += excluded_section()
     bake = HERE / "representation" / "bakeoff" / "RESULTS_GBDT.md"
     if bake.exists():
         body = bake.read_text(encoding="utf-8").split("\n", 1)[1]

@@ -29,7 +29,8 @@ from scipy.stats import norm
 HERE = Path(__file__).resolve().parent
 DEFAULT_PAIRS = [("03_shap_plus_huim", "01b_baseline_matched_training"),
                  ("03_shap_plus_huim", "02_shap_only"),
-                 ("02_shap_only", "01b_baseline_matched_training")]
+                 ("02_shap_only", "01b_baseline_matched_training"),
+                 ("08_all_plus_huim", "01b_baseline_matched_training")]
 FNAME = re.compile(r"(?P<model>[^_]+(?:Transformer)?)__s(?P<seed>\d+)__(?P<target>[^_]+)__p(?P<p2>[\d.]+)__(?P<ext>.+)\.npy")
 
 
@@ -71,10 +72,27 @@ def delong(y, pa, pb):
     return out[0], out[1], delta, se, z, 2 * norm.sf(abs(z))
 
 
+def degenerate_keys() -> set:
+    """Runs that collapsed to a constant prediction (aggregate/find_degenerate.py): skipped."""
+    f = HERE / "aggregate" / "degenerate_runs.csv"
+    if not f.exists():
+        return set()
+    d = pd.read_csv(f)
+    return {(r.source, r.model, int(r.seed), r.target, round(float(r.phase2_frac), 6), str(r.extraction))
+            for r in d.itertuples(index=False)}
+
+
+DEGENERATE = degenerate_keys()
+
+
 def index_preds(arm_dir: Path):
     rows = []
     for f in (arm_dir / "predictions").glob("*.npy"):
         mt = FNAME.match(f.name)
+        if mt and (arm_dir.name, mt["model"], int(mt["seed"]), mt["target"],
+                   round(float(mt["p2"]), 6), mt["ext"]) in DEGENERATE:
+            print(f"skip degenerate run {arm_dir.name}/{f.name}")
+            continue
         if mt:
             rows.append({**mt.groupdict(), "seed": int(mt["seed"]), "path": f})
     return pd.DataFrame(rows)
