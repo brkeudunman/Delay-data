@@ -10,8 +10,8 @@ Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
 
 | ID | target | status |
 |---|---|---|
-| T1 | Do HUIM patterns add information beyond the raw features? | running |
-| T2 | Is SHAP / LLM feature selection better than chance? | decision needed |
+| T1 | Do HUIM patterns add information beyond the raw features? | answered: no (reports refresh with T2) |
+| T2 | Is SHAP / LLM feature selection better than chance? | queued (minimal scope) |
 | T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open |
 | T4 | Is the SHAP vs LLM gap about information or about encoding? | open |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | open |
@@ -26,19 +26,22 @@ patterns from `shap_huim_extractions/03_2020_train_late`. Compared with `01b`.
 **Why:** on `late`, 03 − 02 looked positive, but the late patterns re-introduce features the
 SHAP top-10 dropped. 08 − 01b holds the raw features fixed, so it measures the patterns only.
 
-**Status:** running since 2026-12-05 17:10 (queue `queue/run_08/`).
+**Status:** training complete 2026-12-05 (42 rows, `08_all_plus_huim/results.csv`).
 - [x] 0.1, all models, seeds 42/43/44
 - [x] 1.0, GBDTs, seeds 42/43/44; deep models seed 42
-- [ ] 1.0, deep models, seeds 43/44 (~1.6 GPU h)
-- [ ] final step: aggregate, paired DeLong on `late`, report
+- [x] 1.0, deep models, seeds 43/44
+- [ ] final step: aggregate, paired DeLong on `late`, report — runs in the main queue's
+      final checkpoint after T2 (the run_08 queue crashed on a state-file rename after training)
 
 Resume if interrupted (finished jobs are skipped):
 ```
 uv run python exp/Tab_exp/ablations/queue/run_queue.py --jobs exp/Tab_exp/ablations/queue/jobs_08.yaml --workdir exp/Tab_exp/ablations/queue/run_08
 ```
 
-**So far:** GBDTs |08 − 01b| ≤ 0.002 with mixed signs — no gain; the `late` 03 − 02 gain
-was feature recovery. Deep models +0.001 to +0.005, within seed noise so far.
+**Result (08 − 01b, mean of 3 seeds):** GBDTs −0.001 to +0.0003 at both fractions, mixed signs
+— no gain; FT-Transformer +0.002 (0.1) / +0.0001 (1.0). Only MLP and ResNet gain, +0.005 at
+1.0 (consistent across seeds), and they stay below the GBDTs. The `late` 03 − 02 gain for
+GBDTs was feature recovery, not pattern value.
 
 **Done when:** all 1.0 seeds are in, paired tests on `late` are regenerated, and the
 conclusion is in the rules file.
@@ -60,7 +63,10 @@ conclusion is in the rules file.
 except CatBoost k10 at 1.0 (2 / 10, see T3). The LLM sets beat most random subsets for
 GBDTs, but LLM top-10 beats only 1 of 5 for MLP and ResNet at 0.1.
 
-**Decision needed** (runs after T1; same GPU lane, main queue `queue/state.json`):
+**Decided 2026-12-05: minimal scope.** The 20 s5–s9 deep-model jobs are marked done/dropped in
+`queue/state.json` (backup kept outside the repo); the queue starts automatically after T1.
+
+Options considered (runs after T1; same GPU lane, main queue `queue/state.json`):
 - **Minimal, ~1.5 GPU h:** k5 s2–s4 at 1.0 → 5 subsets for deep models at both fractions.
   Enough for "SHAP beats chance".
 - **Full, ~31 GPU h:** s5–s9 for deep models → 10 subsets like the GBDTs. Needed to claim

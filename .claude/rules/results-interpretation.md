@@ -13,6 +13,10 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
 - **HUIM pattern columns add nothing measurable.** 03 − 02 (same SHAP features ± HUIM) is
   between −0.0015 and +0.003 for every model and both extractions, within seed noise
   (except AutoInt with 2024 patterns: −0.012). HUIM-only (04) is the worst arm.
+- **HUIM on top of all features (08, target `late`)**: 08 − 01b is −0.001 to +0.0003 for the
+  GBDTs and ≈0 for FT-Transformer at 1.0; only MLP/ResNet gain (+0.005 at 1.0, seed-consistent)
+  and still trail the GBDTs. The `late` 03 − 02 gain (+0.002–0.006, GBDTs) is feature recovery
+  — the late patterns re-add OP_CARRIER, longitudes, O_WSPD dropped by the SHAP top-10.
 - **2024-mined patterns** (`01_2024_baseline`) never beat all features (03 − 01b < 0 for all
   mambular models). **2020-train patterns** help only weak models: MLP +0.017 (mostly from
   the SHAP selection, 02 − 01b = +0.014); with GBDTs the 2020 SHAP top-10 is ~0.002–0.009
