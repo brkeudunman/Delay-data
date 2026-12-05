@@ -17,8 +17,14 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   mambular models). **2020-train patterns** help only weak models: MLP +0.017 (mostly from
   the SHAP selection, 02 − 01b = +0.014); with GBDTs the 2020 SHAP top-10 is ~0.002–0.009
   *below* all features.
-- **LLM top-10** matches SHAP top-10 on AutoInt/FT (0.627 vs 0.626) but trails it with GBDTs
-  (0.636 vs 0.645). Top-5 sets cost 2–4 points.
+- **LLM top-10 vs SHAP top-10** (2020-train SHAP, seed-paired): ties on AutoInt/FT at 0.1
+  (0.627 vs 0.625, 0.625 vs 0.626); trails with LightGBM/XGBoost (0.631/0.634 vs 0.640/0.642)
+  and MLP/ResNet (−0.03 to −0.04); CatBoost ≈ tie (0.636 vs 0.637). At `phase2_frac` 1.0
+  SHAP leads everywhere (FT +0.016, MLP/ResNet +0.05) **except CatBoost, where LLM wins**
+  (0.6745 vs 0.6559, all 3 seeds). **LLM top-5** (either prompt) trails SHAP top-5 for every
+  model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. Confound: SHAP picks
+  continuous coordinates, the LLM picks categorical airport indices (same information,
+  different encoding).
 - **Noise:** seed-to-seed std is 0.001–0.010 AUC; the DeLong SE on 2.5M test rows is ~0.0002.
   Training noise dominates, so per-seed DeLong p-values overstate significance — judge
   differences against the seed std (and sign consistency across seeds).
