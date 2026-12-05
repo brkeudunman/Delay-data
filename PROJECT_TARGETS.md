@@ -13,8 +13,8 @@ Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
 | T1 | Do HUIM patterns add information beyond the raw features? | answered: no (reports refresh with T2) |
 | T2 | Is SHAP / LLM feature selection better than chance? | answered: SHAP yes, LLM barely |
 | T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open |
-| T4 | Is the SHAP vs LLM gap about information or about encoding? | open |
-| T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | open |
+| T4 | Is the SHAP vs LLM gap about information or about encoding? | running (arm 09) |
+| T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | done: excluded |
 
 ---
 
@@ -31,7 +31,7 @@ SHAP top-10 dropped. 08 − 01b holds the raw features fixed, so it measures the
 - [x] 1.0, GBDTs, seeds 42/43/44; deep models seed 42
 - [x] 1.0, deep models, seeds 43/44
 - [x] final step: aggregate + report refreshed 2026-12-05 (main queue checkpoint)
-- [ ] `paired_test.py` has no 08 vs 01b pair yet — add it for a DeLong row
+- [x] 08 vs 01b added to `paired_test.py` defaults; `paired_tests_late.md` regenerated
 
 Resume if interrupted (finished jobs are skipped):
 ```
@@ -97,23 +97,39 @@ do not show this.
 ## T4 — Is the SHAP vs LLM gap about information or about encoding?
 
 SHAP picks continuous coordinates (O/D LATITUDE, LONGITUDE); the LLM picks categorical
-ORIGIN_INDEX / DEST_INDEX / OP_CARRIER — largely the same information in another encoding.
-This probably drives the large MLP / ResNet gaps (SHAP +0.03 to +0.09).
+ORIGIN_INDEX / DEST_INDEX. In 2020 every airport index maps to exactly one coordinate pair
+(316 airports, checked), so the two are the **same information in another encoding**.
 
-- [ ] Optional check: swap coordinates ↔ airport indices in one set and retrain.
-- [ ] State the confound in the write-up either way.
+**Arm:** `09_encoding_swap` (see its README), two information-equivalent variants:
+- `llm10_plus_coords` = LLM top-10 + 4 coordinates → 09 − 06 isolates adding coordinates;
+- `shap5_index` = SHAP top-5 with O_LAT + O_LON → ORIGIN_INDEX → 09 − 02b isolates removing them.
 
-**Done when:** the write-up states the confound, with or without the swap check.
+**Status:** queued 2026-12-05 (`queue/jobs_09.yaml`, workdir `queue/run_09`; ~11 GPU h,
+~3.5 CPU h): all 7 models, seeds 42/43/44, `phase2_frac` 0.1 then 1.0.
+- [ ] runs complete
+- [ ] 09 − 06 and 09 − 02b per model, seed-paired; conclusion in the rules file
 
-## T5 — Fix or exclude the FT-Transformer collapse in arm 03 on `late`
+**Done when:** both deltas are reported and the SHAP vs LLM wording says how much of the
+gap is encoding.
 
-FT-Transformer in 03 on `late` scores 0.584 (0.1) and 0.563 (1.0), against ~0.624 in 02.
-This makes its 03 − 02 and 08 − 03 on `late` meaningless.
+## T5 — FT-Transformer collapse in arm 03 — done 2026-12-05
 
-- [ ] Investigate (training log, early stopping, prediction spread), or exclude it from
-      those comparisons with a note.
+**Cause:** 4 FT-Transformer fits in arm 03 (10 layers, lr 1e-3, d_model 128) never left the
+prior: train loss stayed at the base-rate entropy (0.290 vs 0.288 for 8.4 % positives) and
+every test row got the same probability (std ≤ 9e-5; healthy runs ≥ 0.0146). Runs: `late`
+s42 @0.1, s42 @1.0, s44 @1.0, and `abs` s43 @1.0. Not a feature effect: the same params
+train normally in arm 08 and on other seeds.
 
-**Done when:** the `late` tables either have a valid FT-Transformer row or mark it excluded.
+**Fix:** `aggregate/find_degenerate.py` writes `aggregate/degenerate_runs.csv`; `aggregate.py`
+and `paired_test.py` exclude those runs and ABLATIONS.md lists them. They are not re-run
+(re-rolling only failed seeds would bias the arm upward); cells below 3 seeds show `n<3`.
+The runner now prints a WARNING when a fit returns constant predictions.
+
+**Effect:** FT-Transformer 03 − 02 on `late` becomes +0.0018 (0.1, 2 seeds) and −0.0003
+(1.0, 1 seed), in line with the other models; the earlier −0.04 / −0.06 were the collapses.
+
+Also found: arm 03 × FT-Transformer × `abs` × 1.0 never had a seed 44 run (main table).
+Run started 2026-12-05 (planned seed, not a replacement).
 
 ---
 
