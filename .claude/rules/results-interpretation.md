@@ -29,6 +29,11 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. Confound: SHAP picks
   continuous coordinates, the LLM picks categorical airport indices (same information,
   different encoding).
+- **Random-subset baseline (07, seed 42; 10 subsets GBDTs, 5 deep models):** SHAP top-k beats
+  every random subset of the same size for almost all deep-model cells (+0.01 to +0.08 over
+  the random median) and 8–10 of 10 for GBDTs, except CatBoost k10 at 1.0 (2 of 10). LLM sets
+  are ≈ the random median for MLP / ResNet and above chance mainly on AutoInt / FT and GBDTs.
+  One training seed per subset: report ranks and margins, not p-values.
 - **Noise:** seed-to-seed std is 0.001–0.010 AUC; the DeLong SE on 2.5M test rows is ~0.0002.
   Training noise dominates, so per-seed DeLong p-values overstate significance — judge
   differences against the seed std (and sign consistency across seeds).

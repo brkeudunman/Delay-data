@@ -11,7 +11,7 @@ Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
 | ID | target | status |
 |---|---|---|
 | T1 | Do HUIM patterns add information beyond the raw features? | answered: no (reports refresh with T2) |
-| T2 | Is SHAP / LLM feature selection better than chance? | queued (minimal scope) |
+| T2 | Is SHAP / LLM feature selection better than chance? | answered: SHAP yes, LLM barely |
 | T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open |
 | T4 | Is the SHAP vs LLM gap about information or about encoding? | open |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | open |
@@ -30,8 +30,8 @@ SHAP top-10 dropped. 08 − 01b holds the raw features fixed, so it measures the
 - [x] 0.1, all models, seeds 42/43/44
 - [x] 1.0, GBDTs, seeds 42/43/44; deep models seed 42
 - [x] 1.0, deep models, seeds 43/44
-- [ ] final step: aggregate, paired DeLong on `late`, report — runs in the main queue's
-      final checkpoint after T2 (the run_08 queue crashed on a state-file rename after training)
+- [x] final step: aggregate + report refreshed 2026-12-05 (main queue checkpoint)
+- [ ] `paired_test.py` has no 08 vs 01b pair yet — add it for a DeLong row
 
 Resume if interrupted (finished jobs are skipped):
 ```
@@ -57,11 +57,16 @@ conclusion is in the rules file.
 |---|---|
 | GBDTs, 0.1 and 1.0 | 10 / 10 — complete |
 | deep models, 0.1 | 5 / 10 |
-| deep models, 1.0 | k10: 5 / 10; k5: 2 / 10 (+ MLP of s2) |
+| deep models, 1.0 | 5 / 10 (completed 2026-12-05) |
 
 **So far:** SHAP beats every random subset for deep models and 8–10 of 10 for GBDTs,
 except CatBoost k10 at 1.0 (2 / 10, see T3). The LLM sets beat most random subsets for
 GBDTs, but LLM top-10 beats only 1 of 5 for MLP and ResNet at 0.1.
+
+**Result (seed 42, deep models now 5 subsets at both fractions):** SHAP beats all 5 random
+subsets in 12 of 16 deep-model cells and 4 of 5 in the rest, 0.011–0.082 above the random
+median. The LLM sets sit near the random median for MLP / ResNet (beat 1–4 of 5, −0.019 to
++0.008) and above all 5 only on AutoInt / FT (at 0.1, and at k10 for 1.0). GBDTs: see the 10-subset ranks above.
 
 **Decided 2026-12-05: minimal scope.** The 20 s5–s9 deep-model jobs are marked done/dropped in
 `queue/state.json` (backup kept outside the repo); the queue starts automatically after T1.
