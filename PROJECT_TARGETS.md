@@ -12,8 +12,8 @@ Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
 |---|---|---|
 | T1 | Do HUIM patterns add information beyond the raw features? | answered: no (reports refresh with T2) |
 | T2 | Is SHAP / LLM feature selection better than chance? | answered: SHAP yes, LLM barely |
-| T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open |
-| T4 | Is the SHAP vs LLM gap about information or about encoding? | running (arm 09) |
+| T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open (narrowed by T4) |
+| T4 | Is the SHAP vs LLM gap about information or about encoding? | answered: encoding |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | done: excluded |
 
 ---
@@ -89,6 +89,13 @@ At 1.0, CatBoost on the SHAP top-10 scores 0.6559, below the LLM top-10 (0.6745,
 seeds), below all features (0.6768), and above only 2 of 10 random subsets. The other GBDTs
 do not show this.
 
+- **Narrowed by T4 (2026-12-06):** the reversal is about the coordinates. Adding O/D
+  LATITUDE + LONGITUDE to the LLM top-10 lowers CatBoost at 1.0 from 0.6745 to 0.6590
+  (−0.016, all seeds), although they repeat information already in ORIGIN_INDEX /
+  DEST_INDEX; the same addition helps LightGBM / XGBoost (+0.011 / +0.009). At 0.1 it does
+  not hurt CatBoost (+0.003). Candidate causes: CatBoost's reused Phase-1 params (tuned at
+  0.1) interacting with the redundant continuous columns at 1.0, or the coordinates
+  displacing the airport indices' target statistics in CatBoost's splits.
 - [ ] Compute a CatBoost SHAP top-10 (CPU, short) and train CatBoost on it.
 - [ ] Explain or report the reversal.
 
@@ -104,13 +111,34 @@ ORIGIN_INDEX / DEST_INDEX. In 2020 every airport index maps to exactly one coord
 - `llm10_plus_coords` = LLM top-10 + 4 coordinates → 09 − 06 isolates adding coordinates;
 - `shap5_index` = SHAP top-5 with O_LAT + O_LON → ORIGIN_INDEX → 09 − 02b isolates removing them.
 
-**Status:** queued 2026-12-05 (`queue/jobs_09.yaml`, workdir `queue/run_09`; ~11 GPU h,
-~3.5 CPU h): all 7 models, seeds 42/43/44, `phase2_frac` 0.1 then 1.0.
-- [ ] runs complete
-- [ ] 09 − 06 and 09 − 02b per model, seed-paired; conclusion in the rules file
+**Status:** done 2026-12-06 (`09_encoding_swap/results.csv`, 84 rows, no collapsed fits).
 
-**Done when:** both deltas are reported and the SHAP vs LLM wording says how much of the
-gap is encoding.
+**Result — the SHAP vs LLM gap is an encoding effect, not better feature selection.**
+Adding the coordinates to the LLM top-10 (no new information) reproduces the SHAP − LLM gap
+almost exactly (mean over seeds, AUC):
+
+| model | 0.1: SHAP10 − LLM10 | 0.1: LLM10+coords − LLM10 | 1.0: SHAP10 − LLM10 | 1.0: LLM10+coords − LLM10 |
+|---|---|---|---|---|
+| LightGBM | +0.009 | +0.010 | +0.011 | +0.011 |
+| XGBoost | +0.008 | +0.009 | +0.010 | +0.009 |
+| CatBoost | +0.002 | +0.003 | −0.019 | −0.016 |
+| FT-Transformer | +0.001 | +0.001 | +0.016 | +0.008 |
+| AutoInt | −0.002 | −0.001 | +0.005 | +0.009 |
+| ResNet | +0.033 | +0.034 | +0.055 | +0.062 |
+| MLP | +0.038 | +0.037 | +0.046 | +0.059 |
+
+Every per-seed delta has the same sign as its mean. The reverse swap agrees: replacing
+O_LATITUDE + O_LONGITUDE in the SHAP top-5 by ORIGIN_INDEX costs MLP −0.035 / −0.048,
+ResNet −0.022 / −0.029 and the GBDTs −0.006 to −0.009 (0.1 / 1.0), while AutoInt and
+FT-Transformer gain at 1.0 (+0.012, +0.011): attention models handle the index embedding
+well, MLP-type models and trees prefer the continuous coordinates.
+
+Only FT-Transformer at 1.0 keeps half of the gap (+0.008 of +0.016) after the swap.
+CatBoost at 1.0 is the exception in the other direction: adding the coordinates *costs*
+0.016 on all three seeds, which is the T3 reversal (see there).
+
+- [x] runs complete
+- [x] 09 − 06 and 09 − 02b per model, seed-paired; conclusion in the rules file
 
 ## T5 — FT-Transformer collapse in arm 03 — done 2026-12-05
 

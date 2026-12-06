@@ -65,7 +65,7 @@ test_hash 7cab2c005e188b58, n_test 2547088. `p_max` = largest per-seed p-value; 
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | CatBoost | 0.1 | 3 | -0.0095 | 0.0005 | 0.0002 | 0 |
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | CatBoost | 1.0 | 3 | +0.0009 | 0.0017 | 0.0002 | 0.82 |
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | FTTransformer | 0.1 | 3 | -0.0050 | 0.0010 | 0.0002 | 1.4e-57 |
-| 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | FTTransformer | 1.0 | 2 | -0.0642 | 0.1129 | 0.0003 | 0 |
+| 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | FTTransformer | 1.0 | 2 | +0.0120 | 0.0052 | 0.0003 | 4.8e-208 |
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | LightGBM | 0.1 | 3 | -0.0019 | 0.0008 | 0.0002 | 8.7e-20 |
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | LightGBM | 1.0 | 3 | +0.0013 | 0.0002 | 0.0002 | 1.2e-14 |
 | 03_shap_plus_huim | 01b_baseline_matched_training | 02_2020_train | MLP | 0.1 | 3 | +0.0170 | 0.0082 | 0.0002 | 0 |
@@ -93,7 +93,7 @@ test_hash 7cab2c005e188b58, n_test 2547088. `p_max` = largest per-seed p-value; 
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | CatBoost | 0.1 | 3 | -0.0007 | 0.0005 | 0.0001 | 0.00051 |
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | CatBoost | 1.0 | 3 | +0.0219 | 0.0003 | 0.0002 | 0 |
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | FTTransformer | 0.1 | 3 | -0.0028 | 0.0016 | 0.0002 | 3.2e-19 |
-| 03_shap_plus_huim | 02_shap_only | 02_2020_train | FTTransformer | 1.0 | 2 | -0.0910 | 0.1181 | 0.0003 | 0 |
+| 03_shap_plus_huim | 02_shap_only | 02_2020_train | FTTransformer | 1.0 | 2 | -0.0076 | 0.0003 | 0.0002 | 0 |
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | LightGBM | 0.1 | 3 | -0.0001 | 0.0008 | 0.0001 | 0.017 |
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | LightGBM | 1.0 | 3 | +0.0004 | 0.0002 | 0.0000 | 0.00052 |
 | 03_shap_plus_huim | 02_shap_only | 02_2020_train | MLP | 0.1 | 3 | +0.0026 | 0.0052 | 0.0002 | 0.63 |

@@ -26,9 +26,14 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   and MLP/ResNet (−0.03 to −0.04); CatBoost ≈ tie (0.636 vs 0.637). At `phase2_frac` 1.0
   SHAP leads everywhere (FT +0.016, MLP/ResNet +0.05) **except CatBoost, where LLM wins**
   (0.6745 vs 0.6559, all 3 seeds). **LLM top-5** (either prompt) trails SHAP top-5 for every
-  model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. Confound: SHAP picks
-  continuous coordinates, the LLM picks categorical airport indices (same information,
-  different encoding).
+  model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. **The gap is an encoding
+  effect (09, T4):** SHAP picks continuous coordinates, the LLM categorical airport indices
+  (same information — one coordinate pair per airport). Adding the 4 coordinates to the LLM
+  top-10 reproduces the SHAP − LLM gap for every model (MLP/ResNet +0.03–0.06, LightGBM/
+  XGBoost +0.01; FT at 1.0 half), and swapping O_LAT/O_LON → ORIGIN_INDEX in SHAP top-5
+  costs MLP/ResNet 0.02–0.05 and GBDTs ~0.006 but helps AutoInt/FT at 1.0 (+0.01). So
+  SHAP's advantage over LLM-Select is mostly picking an MLP-friendly encoding, not better
+  information. CatBoost at 1.0 loses 0.016 when the coordinates are added (the reversal).
 - **Random-subset baseline (07, seed 42; 10 subsets GBDTs, 5 deep models):** SHAP top-k beats
   every random subset of the same size for almost all deep-model cells (+0.01 to +0.08 over
   the random median) and 8–10 of 10 for GBDTs, except CatBoost k10 at 1.0 (2 of 10). LLM sets

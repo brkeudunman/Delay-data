@@ -177,6 +177,13 @@ def summary(df: pd.DataFrame) -> pd.DataFrame:
         columns=["arm_order", "model_order"])
 
 
+# Arms with several feature-set variants in the main tables (extraction = variant name).
+VARIANT_LABEL = {
+    "llm10_plus_coords": " — LLM top-10 + coordinates",
+    "shap5_index": " — SHAP top-5, ORIGIN_INDEX for coordinates",
+}
+
+
 def pivot(s: pd.DataFrame) -> pd.DataFrame:
     """Rows: feature set (arm + extraction); columns: models; cells: AUC mean ± std, best in bold."""
     rows = []
@@ -187,6 +194,8 @@ def pivot(s: pd.DataFrame) -> pd.DataFrame:
             name += " — 2024 patterns"
         elif ext == LEGACY_EXT:
             name += LEGACY_LABEL
+        elif ext in VARIANT_LABEL:
+            name += VARIANT_LABEL[ext]
         r = {"feature set": name}
         if multi:
             r["target/p2"] = f"{tgt}/{p2}"
@@ -394,8 +403,12 @@ def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
         if len(other):
             lines.append("SHAP ranking / HUIM patterns mined on the **2020 training days** "
                          "(primary). Results with patterns mined on 2024 are in the last section.\n")
-        for (tgt, p2), h in main.groupby(["target", "phase2_frac"]):
-            lines += [f"## target `{tgt}`, phase2_frac {p2}\n", table(h), ""]
+        n_ext = main.groupby(["target", "phase2_frac"])["extraction"].nunique()
+        for (tgt, p2, ext), h in main.groupby(["target", "phase2_frac", "extraction"]):
+            head = f"## target `{tgt}`, phase2_frac {p2}"
+            if n_ext[(tgt, p2)] > 1:
+                head += f" — variant `{ext}`"
+            lines += [head + "\n", table(h), ""]
         if len(other):
             lines += ["## Patterns mined on another year (2024)\n",
                       "Same arm, but the SHAP ranking / HUIM patterns come from **2024** "
