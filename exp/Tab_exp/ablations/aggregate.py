@@ -40,6 +40,7 @@ ARMS = {
     "random_subset": "07 random subset",
     "all_plus_huim": "08 all features + HUIM",
     "encoding_swap": "09 encoding swap",
+    "catboost_shap": "10 CatBoost SHAP top-10",
 }
 PRIMARY_TARGET = "abs"
 # Feature-set arms compared across targets, and the extraction each target's 02-04 use.

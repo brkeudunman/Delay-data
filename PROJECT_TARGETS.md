@@ -12,9 +12,10 @@ Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
 |---|---|---|
 | T1 | Do HUIM patterns add information beyond the raw features? | answered: no (reports refresh with T2) |
 | T2 | Is SHAP / LLM feature selection better than chance? | answered: SHAP yes, LLM barely |
-| T3 | Why does CatBoost prefer the LLM set to the SHAP set? | open (narrowed by T4) |
+| T3 | Why does CatBoost prefer the LLM set to the SHAP set? | answered: tree cap, not features |
 | T4 | Is the SHAP vs LLM gap about information or about encoding? | answered: encoding |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | done: excluded |
+| T6 | GBDT results at 1.0 are cut off by the 2000-tree cap | open: decide whether to rerun |
 
 ---
 
@@ -89,17 +90,50 @@ At 1.0, CatBoost on the SHAP top-10 scores 0.6559, below the LLM top-10 (0.6745,
 seeds), below all features (0.6768), and above only 2 of 10 random subsets. The other GBDTs
 do not show this.
 
-- **Narrowed by T4 (2026-12-06):** the reversal is about the coordinates. Adding O/D
-  LATITUDE + LONGITUDE to the LLM top-10 lowers CatBoost at 1.0 from 0.6745 to 0.6590
-  (−0.016, all seeds), although they repeat information already in ORIGIN_INDEX /
-  DEST_INDEX; the same addition helps LightGBM / XGBoost (+0.011 / +0.009). At 0.1 it does
-  not hurt CatBoost (+0.003). Candidate causes: CatBoost's reused Phase-1 params (tuned at
-  0.1) interacting with the redundant continuous columns at 1.0, or the coordinates
-  displacing the airport indices' target statistics in CatBoost's splits.
-- [ ] Compute a CatBoost SHAP top-10 (CPU, short) and train CatBoost on it.
-- [ ] Explain or report the reversal.
+**Answer (2026-12-06, arm `10_catboost_check`, see its README): the training budget.**
+The losing runs were tuned in Phase 1 (10 % of train) to lr 0.03 / depth 6, the winner to
+lr 0.1 / depth 8. At lr 0.03 CatBoost on the full split stops at the 2000-tree cap. Refit
+with the same params (seed 42, 1.0), the sets tie: SHAP top-10 0.6774, LLM top-10 0.6759,
+LLM + coords 0.6770 (lr 0.1 / depth 8); 0.6558 / 0.6590 / 0.6591 at lr 0.03 (all capped).
+The "coordinates cost CatBoost 0.016" note from T4 is the same artifact.
+
+Also: CatBoost's own SHAP top-10 (indices first) gives CatBoost 0.6450 at 0.1, +0.008 over
+the MLP ranking and level with all features; LightGBM / XGBoost do slightly better with the
+MLP ranking. A SHAP ranking is specific to the model it explains.
+
+- [x] Compute a CatBoost SHAP top-10 (CPU, short) and train CatBoost on it.
+- [x] Explain or report the reversal.
 
 **Done when:** the reversal is explained or stated openly in the write-up.
+
+## T6 — GBDT results at 1.0 are cut off by the 2000-tree cap
+
+Found by T3. `common/gbdt.MAX_ROUNDS` = 2000; Phase 1 (10 % of train) mostly picks lr 0.03,
+which on the full split needs more trees. All features, 01b params, seed 42, 1.0
+(`10_catboost_check/cap_check.py`):
+
+| model | cap 2000 | cap 10,000 (trees used) |
+|---|---|---|
+| LightGBM | 0.6682 (capped) | 0.6763 (4252) |
+| CatBoost | 0.6776 | 0.6817 (4845, 66 min) |
+| XGBoost | 0.6828 (early-stopped at 1698) | not affected |
+
+Effect: LightGBM / CatBoost numbers at 1.0 with lr 0.03 are lower bounds (−0.004 to −0.008
+or more), and arm-to-arm differences at 1.0 for these two models mix feature effects with
+how far each run got. 0.1 results and XGBoost are not affected; deep models are not affected.
+
+Options:
+- **Report it** (no compute): state the cap in the write-up, lean on 0.1 and XGBoost for
+  GBDT comparisons at 1.0.
+- **Rerun at 1.0 with a higher cap** (e.g. 10,000): raising MAX_ROUNDS changes the Phase-1
+  signature, so keep Phase-1 params fixed (copy them) and refit only Phase 2. LightGBM is
+  ~6 min per fit; CatBoost up to ~1 h. All arms × 3 seeds ≈ 100+ CatBoost fits, so likely
+  restrict to the arms the thesis cites (01b, 02, 03, 06, 08, 09).
+
+- [ ] decide: report only, or rerun (which arms)
+
+**Done when:** either the caveat is in the rules file and write-up, or the affected 1.0 GBDT
+rows are rerun and the reports regenerated.
 
 ## T4 — Is the SHAP vs LLM gap about information or about encoding?
 
@@ -134,8 +168,10 @@ FT-Transformer gain at 1.0 (+0.012, +0.011): attention models handle the index e
 well, MLP-type models and trees prefer the continuous coordinates.
 
 Only FT-Transformer at 1.0 keeps half of the gap (+0.008 of +0.016) after the swap.
-CatBoost at 1.0 is the exception in the other direction: adding the coordinates *costs*
-0.016 on all three seeds, which is the T3 reversal (see there).
+CatBoost at 1.0 looked like the exception (adding the coordinates seemed to *cost* 0.016 on
+all three seeds). T3 showed this is a parameter artifact: 06 and 09 were tuned to different
+learning rates and the lr 0.03 run hit the 2000-tree cap. With equal params the gap is
++0.001.
 
 - [x] runs complete
 - [x] 09 − 06 and 09 − 02b per model, seed-paired; conclusion in the rules file
