@@ -111,6 +111,25 @@ METRICS = ["auc", "accuracy", "f1_macro", "average_precision"]
 # "n<3" in the markdown, NaN in deltas.csv); ablation_table.csv keeps them with n_seeds.
 MIN_SEEDS = 3
 LOW_N = f"n<{MIN_SEEDS}"
+# T6, decided 2026-12-13: report, not rerun. common/gbdt.MAX_ROUNDS = 2000 stops LightGBM /
+# CatBoost on the full training split (phase2_frac 1.0) before early stopping, so those cells
+# are lower bounds and carry CAP_MARK. results.csv does not log the trees used, so every such
+# cell is marked. XGBoost early-stops before the cap; 0.1 fits and deep models are unaffected.
+CAPPED_MODELS = {"LightGBM", "CatBoost"}
+CAP_MARK = "†"
+CAP_NOTE = (f"{CAP_MARK} LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training "
+            "stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a "
+            "10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → "
+            "0.6817 (`followups/10_catboost_check/cap_check.py`). Their arm-to-arm differences at "
+            "1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost "
+            "(not capped) or at 0.1 (T6: reported, not rerun).")
+
+
+def cap(cell: str, model, p2) -> str:
+    """Append CAP_MARK to a reported value of a capped model at phase2_frac 1.0."""
+    if cell and cell != LOW_N and model in CAPPED_MODELS and np.isclose(float(p2), 1.0):
+        return f"{cell} {CAP_MARK}"
+    return cell
 
 
 def result_files() -> list[Path]:
@@ -237,7 +256,7 @@ def pivot(s: pd.DataFrame) -> pd.DataFrame:
             elif x.n_seeds.iloc[0] < MIN_SEEDS:
                 cell = LOW_N
             else:
-                cell = fmt(x.auc_mean.iloc[0], x.auc_std.iloc[0], x.n_seeds.iloc[0])
+                cell = cap(fmt(x.auc_mean.iloc[0], x.auc_std.iloc[0], x.n_seeds.iloc[0]), m, p2)
             r[m] = f"**{cell}**" if cell and m == best else cell
         rows.append(r)
     return pd.DataFrame(rows)
@@ -418,11 +437,12 @@ def followup_cells(df, spec, model, tgt, p2) -> tuple[str, str]:
         return "", ""
     auc = LOW_N if len(f) < MIN_SEEDS else fmt(f.mean(), f.std(), len(f))
     common = a.index.intersection(f.index)
+    auc = cap(auc, model, p2)
     if len(common) < MIN_SEEDS:
         return auc, LOW_N if len(common) else ""
     diff = f[common] - a[common]
     mixed = not (np.sign(diff) == np.sign(diff.mean())).all()
-    return auc, f"{diff.mean():+.4f}" + (" (mixed)" if mixed else "")
+    return auc, cap(f"{diff.mean():+.4f}" + (" (mixed)" if mixed else ""), model, p2)
 
 
 def followups_for(arm, ext) -> list:
@@ -446,7 +466,8 @@ def followup_section(s: pd.DataFrame, df: pd.DataFrame) -> list[str]:
             for p2 in p2s:
                 x = sa[(sa.model == model) & np.isclose(sa.phase2_frac, p2)]
                 r[f"{ARMS[arm]} @{p2}"] = ("" if x.empty else LOW_N if x.n_seeds.iloc[0] < MIN_SEEDS
-                                           else fmt(x.auc_mean.iloc[0], x.auc_std.iloc[0], x.n_seeds.iloc[0]))
+                                           else cap(fmt(x.auc_mean.iloc[0], x.auc_std.iloc[0],
+                                                        x.n_seeds.iloc[0]), model, p2))
                 r[f"{label} @{p2}"], r[f"Δ @{p2}"] = followup_cells(df, spec, model, PRIMARY_TARGET, p2)
             if any(r[f"{label} @{p}"] for p in p2s):
                 rows.append(r)
@@ -458,7 +479,7 @@ def followup_section(s: pd.DataFrame, df: pd.DataFrame) -> list[str]:
             "different feature set built to explain an arm's result. Columns: the arm's AUC, "
             "the follow-up's AUC and Δ = follow-up − arm (seed-matched mean over seeds 42/43/44; "
             "\"(mixed)\" = per-seed signs disagree). Target `abs`. The same columns appear in "
-            f"each arm's `RESULTS.md`. Folders: `{FOLLOWUP_DIR}/`.\n"] + out
+            f"each arm's `RESULTS.md`. Folders: `{FOLLOWUP_DIR}/`.\n", CAP_NOTE + "\n"] + out
 
 
 def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
@@ -476,10 +497,14 @@ def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
                  "AUC from predicted probabilities. `phase2_frac` = share of the training "
                  "split used for the final fit (0.1 or 1.0).\n"]
         notes = []  # follow-up notes, written once below the tables that carry their columns
+        has_cap = []  # set by table() when a cell carries CAP_MARK; CAP_NOTE goes after the tables
 
         def table(h, followups=()):
-            cols = {"model": h["model"],
-                    "AUC": [fmt(x, y, n) for x, y, n in zip(h.auc_mean, h.auc_std, h.n_seeds)]}
+            auc = [cap(fmt(x, y, n), m, p) for x, y, n, m, p in
+                   zip(h.auc_mean, h.auc_std, h.n_seeds, h.model, h.phase2_frac)]
+            if any(CAP_MARK in c for c in auc):
+                has_cap.append(True)
+            cols = {"model": h["model"], "AUC": auc}
             for spec in followups:  # follow-up AUC + Δ right after this arm's AUC
                 cells = [followup_cells(df, spec, m, t, p) for m, t, p in
                          zip(h["model"], h["target"], h["phase2_frac"])]
@@ -526,6 +551,8 @@ def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
             lines += ["## 2024 patterns, lower-ranked (baseline)\n", LEGACY_NOTE + "\n"]
             for (tgt, p2), h in legacy.groupby(["target", "phase2_frac"]):
                 lines += [f"### target `{tgt}`, phase2_frac {p2}\n", table(h), ""]
+        if has_cap:
+            lines += [CAP_NOTE + "\n"]
         bp = d / "best_params.json"
         if bp.exists():
             lines.append("## Phase-1 selection (shared by all seeds and phase2_frac values)\n")
@@ -568,7 +595,8 @@ def main():
         "arm": s["arm"].map(ARMS).fillna(s["arm"]), "extraction": s["extraction"],
         "model": s["model"], "target": s["target"], "p2_frac": s["phase2_frac"],
         **{{"auc": "AUC", "average_precision": "AP"}.get(m, m):
-           [fmt(x, y, n) for x, y, n in zip(s[f"{m}_mean"], s[f"{m}_std"], s["n_seeds"])]
+           [cap(fmt(x, y, n), mo, p) if m == "auc" else fmt(x, y, n) for x, y, n, mo, p in
+            zip(s[f"{m}_mean"], s[f"{m}_std"], s["n_seeds"], s["model"], s["phase2_frac"])]
            for m in METRICS},
         "base rate": [f"{v:.4f}" for v in s["test_pos_rate"]],
         "seeds": s["seeds"],
@@ -604,11 +632,13 @@ def main():
           "tested on 2020; arms 02–04 use SHAP rankings / HUIM patterns mined on the 2020 "
           "training days. Results with patterns mined on 2024 are in a separate section "
           "at the end. Follow-up analyses (09, 10) are not ablations; their results are shown as "
-          "extra columns next to the arm they relate to (last section, and each arm's RESULTS.md).\n",
+          "extra columns next to the arm they relate to (last section, and each arm's RESULTS.md). "
+          f"{CAP_MARK} marks LightGBM / CatBoost at phase2_frac 1.0: lower bounds (2000-tree cap, "
+          "T6); this applies to their 1.0 rows in every table, marked or not.\n",
           "## Side by side: AUC per feature set (rows) and model (columns)\n",
           f"mean ± std over seeds; **bold** = best model for that feature set; `{LOW_N}`: "
           f"fewer than {MIN_SEEDS} seeds, not reported (see the all-metrics table).\n",
-          md_table(pivot(s[is_main])), "",
+          md_table(pivot(s[is_main])), "", CAP_NOTE + "\n",
           "## Arm × model (all metrics)\n",
           md_table(disp[is_main.to_numpy()].drop(columns="extraction")), ""]
     if len(d):

@@ -1,6 +1,6 @@
 # Project targets
 
-What the tabular study must still deliver, as of 2026-12-05. Each target is a research
+What the tabular study must still deliver, as of 2026-12-13. Each target is a research
 question with a **done when** line; tick it only when its results are committed and
 written into `.claude/rules/results-interpretation.md`.
 
@@ -16,7 +16,7 @@ Numbers: 2020, target `abs`, unless noted. Follow-up analyses (09, 10) live in
 | T3 | Why does CatBoost prefer the LLM set to the SHAP set? | answered: tree cap, not features |
 | T4 | Is the SHAP vs LLM gap about information or about encoding? | answered: encoding |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | done: excluded |
-| T6 | GBDT results at 1.0 are cut off by the 2000-tree cap | open: decide whether to rerun |
+| T6 | GBDT results at 1.0 are cut off by the 2000-tree cap | decided: report only (caveat in reports + rules; write-up pending) |
 
 ---
 
@@ -131,7 +131,11 @@ Options:
   ~6 min per fit; CatBoost up to ~1 h. All arms × 3 seeds ≈ 100+ CatBoost fits, so likely
   restrict to the arms the thesis cites (01b, 02, 03, 06, 08, 09).
 
-- [ ] decide: report only, or rerun (which arms)
+- [x] decide: report only, or rerun (which arms) — **2026-12-13: report only**, no reruns
+- [x] caveat in the rules file (`results-interpretation.md`)
+- [x] caveat in the generated reports: `aggregate.py` marks every LightGBM / CatBoost AUC
+  at 1.0 with † and adds the note to `ABLATIONS.md` and each arm's `RESULTS.md`
+- [ ] caveat in the thesis write-up (GBDT comparisons at 1.0 lean on XGBoost and on 0.1)
 
 **Done when:** either the caveat is in the rules file and write-up, or the affected 1.0 GBDT
 rows are rerun and the reports regenerated.

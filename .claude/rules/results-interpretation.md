@@ -37,11 +37,13 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
 - **SHAP rankings are model-specific (follow-up 10, T3):** CatBoost's own TreeSHAP top-10 (indices
   first) gives CatBoost 0.6450 at 0.1, +0.008 over the MLP ranking and level with all
   features; LightGBM / XGBoost do slightly better with the MLP ranking.
-- **GBDT tree cap at 1.0 (T6, open):** `gbdt.MAX_ROUNDS` = 2000 cuts off LightGBM and
-  CatBoost at lr 0.03 (the usual Phase-1 pick) on the full split: all features seed 42,
-  LightGBM 0.6682 → 0.6763 and CatBoost 0.6776 → 0.6817 with a 10,000 cap. Their 1.0
-  numbers are lower bounds and arm differences between runs tuned to different learning
-  rates are confounded. XGBoost (early-stops ~1700), 0.1 results and deep models unaffected.
+- **GBDT tree cap at 1.0 (T6, decided 2026-12-13: reported, not rerun):** `gbdt.MAX_ROUNDS`
+  = 2000 cuts off LightGBM and CatBoost on the full split (lr 0.03, the usual Phase-1 pick,
+  and even lr 0.1 CatBoost reached 1995): all features seed 42, LightGBM 0.6682 → 0.6763
+  and CatBoost 0.6776 → 0.6817 with a 10,000 cap. Treat every LightGBM / CatBoost number
+  at 1.0 as a **lower bound** (marked † in all generated reports; `results.csv` does not log
+  trees used, so all are marked) and their arm differences at 1.0 as confounded. Compare
+  GBDTs at 1.0 with XGBoost (early-stops ~1700) or at 0.1; deep models are unaffected.
 - **Random-subset baseline (07, seed 42; 10 subsets GBDTs, 5 deep models):** SHAP top-k beats
   every random subset of the same size for almost all deep-model cells (+0.01 to +0.08 over
   the random median) and 8–10 of 10 for GBDTs, except CatBoost k10 at 1.0 (2 of 10; affected by the tree cap, T6). LLM sets
