@@ -35,9 +35,12 @@ Colab hardware. `colab_runs.jsonl` still records which rows came from Colab.
 
 ## Constraints
 
-- `mambular==1.5.1`, `pretab==0.0.1`, `lightning==2.6.1` pinned as in `uv.lock`:
-  `pretab_patch` / `mambular_patch` patch their internals. torch and numpy come from
-  Colab's preinstalled build; the versions used are recorded per run.
+- The runner runs in a Python 3.12 venv built with `uv sync --locked` from the repo's
+  `uv.lock`: every library version equals the local runs (`pretab_patch` / `mambular_patch`
+  patch mambular/pretab internals). Changed 2026-12-13 after the first Colab test: the
+  original plan pip-installed `mambular==1.5.1` etc. into Colab's own Python and kept its
+  torch/numpy, but Colab's Python is 3.13, where pip refuses mambular (Requires-Python
+  `<=3.13`) and its numpy `<=1.26.4` has no wheels. The versions used are recorded per run.
 - Colab free RAM is ~12.7 GB; an FT-Transformer search on HUIM features peaks at 6–8 GB.
 - One Colab session per arm at a time: the runner's `.running__*` PID markers mean
   nothing across machines.
@@ -68,8 +71,9 @@ Notebook cells:
    (`MLP,AutoInt,ResNet,FTTransformer`), `PHASE2_FRAC` (`0.1`), `REUSE_PARAMS` (`True`),
    `EXTRA_SET` (list of `key=value`, e.g. extraction dir or random-subset seed),
    `REPO_REF` (branch or commit, default `main`), `DRIVE_ROOT` (`MyDrive/aeolus`).
-2. **Install** the pinned libraries; print GPU name and library versions.
-3. **Mount Drive, clone the fork** at `REPO_REF` (uses Colab secret `GH_TOKEN` if set, for a private repo).
+2. **Mount Drive, clone the fork** at `REPO_REF` (uses Colab secret `GH_TOKEN` if set, for a private repo).
+3. **Install**: `uv sync --locked` in the clone (Python from `.python-version`); print the
+   venv's Python, torch version and GPU.
 4. **Data**: copy `DRIVE_ROOT/data/Flight_tab_2020.csv` + `data_info_2020.yaml` to `/content/data`.
 5. **Run folder** `DRIVE_ROOT/runs/<arm>/`: on first use seed it with the repo's
    `results.csv` and `best_params.json` (finished rows are skipped, `--reuse-params`
@@ -78,7 +82,7 @@ Notebook cells:
    --out-dir <run folder> --set paths.data_dir=/content/data [--set ...] [--reuse-params]`
    as a subprocess, output streamed. `test_hash` against the committed `test_hashes.json`
    stops the run if the Drive CSV differs from the local one.
-7. **Record**: append to `<run folder>/colab_env.jsonl` (GPU, torch/numpy/mambular versions,
+7. **Record**: append to `<run folder>/colab_env.jsonl` (GPU, Python, torch/numpy/mambular versions of the venv,
    repo commit, timestamp, command); copy `test_hashes.json`, `_ytest/*.npy` (test labels
    `paired_test.py` reads) and (arm 07) `subsets.json` into the run folder; show the rows
    added in this session.

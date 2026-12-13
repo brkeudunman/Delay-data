@@ -1,5 +1,6 @@
 import json
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -10,6 +11,7 @@ import pandas as pd
 import pytest
 
 import colab_session as cs
+from uvproject import make_lock_stale, write_locked_project
 
 COLAB_DIR = Path(__file__).resolve().parents[1]
 REPO_DIR = Path(__file__).resolve().parents[5]
@@ -186,14 +188,56 @@ def test_run_streamed_non_ascii_with_narrow_console(tmp_path):
     assert b"done" in proc.stdout
 
 
+@pytest.fixture(scope="module")
+def locked_venv(tmp_path_factory):
+    proj = write_locked_project(tmp_path_factory.mktemp("proj"))
+    return proj, cs.install_env(proj)
+
+
+def test_install_env_builds_venv_from_lock(locked_venv):
+    proj, py = locked_venv
+    assert Path(py).is_file()
+    assert proj / ".venv" in Path(py).parents
+    assert cs.venv_info(py)["python"].startswith("3.12.")  # from .python-version
+
+
+def test_install_env_stale_lock_stops_with_uv_error(tmp_path, capsys):
+    proj = write_locked_project(tmp_path / "proj")
+    make_lock_stale(proj)
+    with pytest.raises(SystemExit, match="uv sync failed"):
+        cs.install_env(proj)
+    assert "lockfile" in capsys.readouterr().out.lower()  # uv's reason is shown, not swallowed
+
+
+def test_uv_command(monkeypatch):
+    monkeypatch.setattr(cs.shutil, "which", lambda name: "/opt/bin/uv")
+    assert cs.uv_command() == ["/opt/bin/uv"]
+    calls = []
+    monkeypatch.setattr(cs.shutil, "which", lambda name: None)
+    monkeypatch.setattr(cs.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    assert cs.uv_command() == [sys.executable, "-m", "uv"]
+    assert calls == [[sys.executable, "-m", "pip", "install", "-q", "uv"]]
+
+
+def test_venv_info_reads_the_given_python(locked_venv):
+    _, py = locked_venv
+    info = cs.venv_info(py)
+    assert info["versions"]["pandas"] is None  # this kernel has pandas; the empty venv has not
+    assert info["gpu"] == "unknown"           # no torch there
+    assert cs.venv_info(sys.executable)["versions"]["pandas"] == pd.__version__
+
+
 def test_env_record_keys(tmp_path):
-    rec = cs.env_record(REPO_DIR, ["py", "run.py"], 0)
-    assert set(rec) == {"timestamp", "gpu", "commit", "cmd", "returncode", "versions"}
+    rec = cs.env_record(REPO_DIR, [sys.executable, "run.py"], 0)
+    assert set(rec) == {"timestamp", "python", "gpu", "commit", "cmd", "returncode", "versions"}
     assert set(rec["versions"]) == {"torch", "numpy", "pandas", "mambular", "pretab", "lightning", "scikit-learn"}
     assert rec["versions"]["pandas"] == pd.__version__
+    assert rec["python"] == platform.python_version()
     assert re.fullmatch(r"[0-9a-f]{40}", rec["commit"])
-    assert (rec["cmd"], rec["returncode"]) == (["py", "run.py"], 0)
-    assert cs.env_record(tmp_path, [], 1)["commit"] == "unknown"
+    assert (rec["cmd"], rec["returncode"]) == ([sys.executable, "run.py"], 0)
+    bad = cs.env_record(tmp_path, [str(tmp_path / "no_python")], 1)
+    assert (bad["commit"], bad["gpu"], bad["python"]) == ("unknown", "unknown", None)
+    assert set(bad["versions"]) == set(rec["versions"])
 
 
 def test_append_jsonl(tmp_path):

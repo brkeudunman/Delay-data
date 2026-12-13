@@ -35,8 +35,11 @@ The token never appears in the notebook, the output, or the cloned repo's remote
 3. Edit the parameters cell: `SEEDS`, `TARGET`, `MODELS`, `PHASE2_FRAC`, `REUSE_PARAMS`,
    `EXTRA_SET` (runner overrides without `--set`, e.g. `["features.top_n=5", "features.subset_seed=3"]`
    for arm 07), `REPO_REF` (branch or commit).
-4. Runtime → Run all. If the install cell says numpy/torch changed, restart the session once
-   (Runtime → Restart session) and Run all again.
+4. Runtime → Run all. The install cell builds `REPO_DIR/.venv` from the repo's `uv.lock` with
+   Python 3.12 (`.python-version`), a few minutes the first time in a session; the runner runs
+   there, with the same library versions as local runs. Colab's own Python (3.13) cannot install
+   mambular 1.5.1 (it allows Python `<=3.13`, read by pip as 3.13.0 only, and numpy `<=1.26.4`,
+   which has no 3.13 wheels).
 5. When it is done, run the last cell (flushes and unmounts Drive). To run more seeds after
    that, Run all again: the run cell refuses to start while Drive is unmounted.
 

@@ -1,10 +1,11 @@
 """
 colab_session.py — what a Colab notebook (colab/notebooks/<arm>.ipynb) does after cloning
-the repo: copy the data from Drive, prepare the arm's Drive run folder, run the shared
-runner per seed, and record the environment. Kept here, not in the notebook cells, so it
-is tested locally (colab/tests/test_colab_session.py).
+the repo: build the locked Python environment, copy the data from Drive, prepare the arm's
+Drive run folder, run the shared runner per seed, and record the environment. Kept here, not
+in the notebook cells, so it is tested locally (colab/tests/test_colab_session.py).
 
-Imports nothing heavy at module level (torch only inside env_record).
+Runs in Colab's own kernel and never imports torch: the runner and its libraries live in the
+venv that install_env builds, so everything about them is read through that venv's python.
 """
 from __future__ import annotations
 
@@ -15,7 +16,6 @@ import shutil
 import subprocess
 import sys
 import time
-from importlib import metadata
 from pathlib import Path
 
 import pandas as pd
@@ -25,6 +25,49 @@ from naming import ABLATIONS_DIR
 DATA_FILES = ("Flight_tab_2020.csv", "data_info_2020.yaml")
 VERSIONED = ("torch", "numpy", "pandas", "mambular", "pretab", "lightning", "scikit-learn")
 SUMMARY_COLUMNS = ["model", "seed", "target", "phase2_frac", "extraction", "auc"]
+# Run by the venv's python: its Python version, GPU as torch sees it, library versions.
+VENV_INFO = """import importlib.metadata as m, json, platform, sys
+def version(pkg):
+    try:
+        return m.version(pkg)
+    except m.PackageNotFoundError:
+        return None
+try:
+    import torch
+    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
+except ImportError:
+    gpu = "unknown"
+print(json.dumps({"python": platform.python_version(), "gpu": gpu,
+                  "versions": {p: version(p) for p in sys.argv[1:]}}))"""
+
+
+def uv_command() -> list[str]:
+    """How to call uv: Colab's own if it is on PATH, else pip-install it into this kernel."""
+    found = shutil.which("uv")
+    if found:
+        return [found]
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
+    return [sys.executable, "-m", "uv"]
+
+
+def install_env(repo_dir: Path) -> str:
+    """Build repo_dir/.venv from the repo's uv.lock with the Python in .python-version (3.12),
+    so the runner gets exactly the library versions of local runs; return the venv's python.
+    Colab's own Python cannot be used: on 3.13, pip refuses mambular (Requires-Python <=3.13)
+    and its numpy<=1.26.4 has no 3.13 wheels. uv's output is shown, so a failure says why."""
+    rc = run_streamed([*uv_command(), "sync", "--locked", "--directory", str(repo_dir)])
+    if rc != 0:
+        raise SystemExit(f"uv sync failed (exit {rc}): see uv's message above.")
+    return str(repo_dir / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+
+
+def venv_info(python: str) -> dict:
+    """Python version, GPU (as torch sees it) and VERSIONED library versions of `python`."""
+    try:
+        proc = subprocess.run([python, "-c", VENV_INFO, *VERSIONED], capture_output=True, text=True)
+        return json.loads(proc.stdout)
+    except (OSError, ValueError):  # no such python, or it crashed
+        return {"python": None, "gpu": "unknown", "versions": {p: None for p in VERSIONED}}
 
 
 def copy_data(drive_data_dir: Path, local_dir: Path) -> Path:
@@ -126,24 +169,13 @@ def copy_side_files(arm_dir: Path, run_dir: Path) -> list[str]:
     return actions
 
 
-def _version(pkg: str) -> str | None:
-    try:
-        return metadata.version(pkg)
-    except metadata.PackageNotFoundError:
-        return None
-
-
 def env_record(repo_dir: Path, cmd: list[str], returncode: int) -> dict:
-    """Which hardware, library versions and commit produced a run (-> colab_env.jsonl)."""
-    try:
-        import torch
-        gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
-    except ImportError:
-        gpu = "unknown"
+    """Which hardware, Python, library versions and commit produced a run (-> colab_env.jsonl).
+    Read from the python that ran the runner (cmd[0]), not from this kernel."""
     git = subprocess.run(["git", "-C", str(repo_dir), "rev-parse", "HEAD"], capture_output=True, text=True)
     commit = git.stdout.strip() if git.returncode == 0 else "unknown"
-    return {"timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), "gpu": gpu, "commit": commit,
-            "cmd": list(cmd), "returncode": returncode, "versions": {p: _version(p) for p in VERSIONED}}
+    return {"timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), **venv_info(cmd[0]), "commit": commit,
+            "cmd": list(cmd), "returncode": returncode}
 
 
 def append_jsonl(path: Path, record: dict) -> None:

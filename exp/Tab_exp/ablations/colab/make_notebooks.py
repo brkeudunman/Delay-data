@@ -26,11 +26,6 @@ RUNNER_IMPORT = "from common.runner import main"
 REPO_URL = "https://github.com/brkeudunman/Delay-data.git"
 DEFAULT_MODELS = "MLP,AutoInt,ResNet,FTTransformer"
 ARM_DEFAULTS = {"followups/10_catboost_check": {"MODELS": "LightGBM,XGBoost,CatBoost"}}
-# Versions from uv.lock. mambular/pretab/lightning matter most: common/*_patch.py patch their
-# internals. torch and numpy stay Colab's own.
-PINS = ["mambular==1.5.1", "pretab==0.0.1", "lightning==2.6.1", "scikit-learn==1.8.0",
-        "lightgbm==4.7.0", "xgboost==3.4.1", "catboost==1.2.10", "pandas>=2.0.3,<3.0.0",
-        "psutil", "pyyaml"]
 
 
 def discover_arms(ablations_dir: Path = ABLATIONS_DIR) -> list[str]:
@@ -59,7 +54,9 @@ def _intro(arm_rel: str, description: str) -> str:
 **Each run:**
 1. Runtime → Change runtime type → GPU.
 2. Edit the parameters cell below, then Runtime → Run all.
-3. If the install cell says so, restart the session once (Runtime → Restart session) and Run all again.
+
+The install cell builds a Python 3.12 environment from the repo's `uv.lock` (a few minutes the
+first time in a session): the runner gets the same library versions as local runs.
 
 Results go to `MyDrive/aeolus/runs/{run_folder_name(arm_rel)}/`. Each finished model is saved
 right away: after a disconnect, Run all again and finished models are skipped. Run one Colab
@@ -85,21 +82,7 @@ REPO_DIR = "/content/Delay-data"
 DATA_DIR = "/content/data"  # local copy of the data: faster to read than Drive"""
 
 
-INSTALL = f"""# 2. Install pinned libraries (restart once if asked)
-import subprocess, sys
-PINS = {json.dumps(PINS)}
-
-def _versions():  # read in a fresh process: this kernel keeps what it already imported
-    code = "import importlib.metadata as m; print(m.version('numpy'), m.version('torch'))"
-    return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True).stdout.strip()
-
-_before = _versions()
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PINS], check=True)
-if _versions() != _before:
-    raise SystemExit("numpy/torch changed: Runtime > Restart session, then Runtime > Run all again.")
-print("libraries ready; numpy, torch =", _before)"""
-
-CLONE = """# 3. Mount Drive and clone the repo
+CLONE = """# 2. Mount Drive and clone the repo
 import os, shutil, stat, subprocess, sys
 from google.colab import drive
 drive.mount("/content/drive")
@@ -126,23 +109,28 @@ subprocess.run(["git", "-C", REPO_DIR, "checkout", "-q", REPO_REF], check=True)
 print("repo:", subprocess.run(["git", "-C", REPO_DIR, "log", "-1", "--format=%h %s"],
                               capture_output=True, text=True).stdout.strip())"""
 
-PREPARE = """# 4. Copy the data and prepare the Drive run folder
-import sys, time
+INSTALL = """# 3. Install: Python 3.12 + the repo's uv.lock, in REPO_DIR/.venv (Colab's own Python is not used)
+import sys
 from pathlib import Path
 sys.path.insert(0, f"{REPO_DIR}/exp/Tab_exp/ablations/colab")
 for _m in ("colab_session", "naming"):
     sys.modules.pop(_m, None)  # a fresh clone may have changed them
 import colab_session as cs
+print("installing from uv.lock (a few minutes the first time in a session) ...", flush=True)
+VENV_PY = cs.install_env(Path(REPO_DIR))
+_info = cs.venv_info(VENV_PY)
+print(f"python {_info['python']}, torch {_info['versions']['torch']}, GPU: {_info['gpu']}")
+if _info["gpu"] == "cpu":
+    print("WARNING: torch sees no GPU. Runtime > Change runtime type > GPU (the deep models need it).")"""
+
+PREPARE = """# 4. Copy the data and prepare the Drive run folder
+import time
 from naming import run_folder_name
 ARM_DIR = Path(REPO_DIR) / ARM
 RUN_DIR = Path(DRIVE_ROOT) / "runs" / run_folder_name(Path(ARM).relative_to("exp/Tab_exp/ablations").as_posix())
 cs.copy_data(Path(DRIVE_ROOT) / "data", Path(DATA_DIR))
 for _action in cs.prepare_run_folder(RUN_DIR, ARM_DIR):
     print(_action)
-try:
-    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout.strip())
-except (OSError, subprocess.CalledProcessError):
-    print("WARNING: no GPU. Runtime > Change runtime type > GPU (the deep models need it).")
 print("run folder:", RUN_DIR)
 SESSION_START = time.strftime("%Y-%m-%d %H:%M:%S")"""
 
@@ -150,7 +138,8 @@ RUN = """# 5. Run the arm, one seed at a time (runner output streams below)
 cs.require_drive(Path(DRIVE_ROOT))  # stops if Drive was unmounted (e.g. by the last cell)
 for seed in SEEDS:
     cmd = cs.build_command(ARM_DIR, RUN_DIR, Path(DATA_DIR), seed=seed, target=TARGET, models=MODELS,
-                           phase2_frac=PHASE2_FRAC, reuse_params=REUSE_PARAMS, extra_set=EXTRA_SET)
+                           phase2_frac=PHASE2_FRAC, reuse_params=REUSE_PARAMS, extra_set=EXTRA_SET,
+                           python=VENV_PY)
     print("\\n$", " ".join(cmd[1:]), flush=True)
     rc = cs.run_streamed(cmd)
     cs.copy_side_files(ARM_DIR, RUN_DIR)
@@ -175,7 +164,7 @@ def _cell(kind: str, src: str) -> dict:
 
 def build_notebook(arm_rel: str, description: str) -> dict:
     cells = [_cell("markdown", _intro(arm_rel, description))]
-    cells += [_cell("code", s) for s in (_params(arm_rel), INSTALL, CLONE, PREPARE, RUN, SUMMARY, FLUSH)]
+    cells += [_cell("code", s) for s in (_params(arm_rel), CLONE, INSTALL, PREPARE, RUN, SUMMARY, FLUSH)]
     return {"cells": cells,
             "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
                          "kernelspec": {"name": "python3", "display_name": "Python 3"},

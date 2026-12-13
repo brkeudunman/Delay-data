@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 import make_notebooks as mk
+from uvproject import write_locked_project
 
 COLAB_DIR = Path(__file__).resolve().parents[1]
 ARMS = ["01b_baseline_matched_training", "02_shap_only", "02b_shap_top5", "03_shap_plus_huim",
@@ -49,7 +50,7 @@ FAKE_RUN = textwrap.dedent("""
         w.writerow([a.models, a.seed, a.target, 0.1, "x", 0.6, time.strftime("%Y-%m-%d %H:%M:%S")])
 """)
 
-# Runs the notebook's code cells in order (install cell skipped) with google.colab faked.
+# Runs the notebook's code cells in order with google.colab faked (the install cell runs uv for real).
 DRIVER = textwrap.dedent("""
     import json, os, sys, types
     cfg = json.load(open(sys.argv[1]))
@@ -68,8 +69,6 @@ DRIVER = textwrap.dedent("""
     sys.modules["google.colab"] = colab
     ns = {}
     for i, src in enumerate(cfg["cells"]):
-        if "Install" in src.splitlines()[0]:
-            continue
         exec(src, ns)
         if i == 0:
             ns.update(cfg["overrides"])
@@ -85,8 +84,8 @@ def git(*args, cwd):
 
 
 def fake_repo(tmp_path: Path) -> Path:
-    """A git repo with the real colab helpers and a fake 03_shap_plus_huim/run.py."""
-    repo = tmp_path / "origin"
+    """A git repo with the real colab helpers, a fake 03_shap_plus_huim/run.py and a tiny uv.lock."""
+    repo = write_locked_project(tmp_path / "origin")
     abl = repo / "exp" / "Tab_exp" / "ablations"
     (abl / "colab").mkdir(parents=True)
     for f in ("colab_session.py", "naming.py"):
@@ -156,6 +155,8 @@ def test_notebook_runs_end_to_end(tmp_path):
     env = [json.loads(ln) for ln in (run_dir / "colab_env.jsonl").read_text().splitlines()]
     assert [e["returncode"] for e in env] == [0, 0]
     assert "features.top_n=5" in env[0]["cmd"]
+    assert clone / ".venv" in Path(env[0]["cmd"][0]).parents  # the runner ran in the locked venv
+    assert env[0]["python"].startswith("3.12.")
     assert json.loads((run_dir / "test_hashes.json").read_text()) == {"k": {"test_hash": "h"}}
     assert (tmp_path / "data" / "Flight_tab_2020.csv").exists()
     out = proc.stdout
