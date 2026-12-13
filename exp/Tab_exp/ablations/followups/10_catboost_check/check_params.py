@@ -10,8 +10,8 @@ This refits CatBoost with BOTH parameter sets on each feature set, exactly as th
 Phase 2 does (same split, features, val sample, seed), and records AUC and the best
 iteration (== MAX_ROUNDS - 1 means the iteration cap, not early stopping, ended training).
 
-    uv run python exp/Tab_exp/ablations/10_catboost_check/check_params.py --set-name shap10 --params a --seed 42
-    uv run python exp/Tab_exp/ablations/10_catboost_check/check_params.py --summary
+    uv run python exp/Tab_exp/ablations/followups/10_catboost_check/check_params.py --set-name shap10 --params a --seed 42
+    uv run python exp/Tab_exp/ablations/followups/10_catboost_check/check_params.py --summary
 
 One JSON per run in params_check/; --summary writes params_check.md.
 """
@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ABL = HERE.parent
+ABL = HERE.parents[1]
 sys.path.insert(0, str(ABL))
 
 from common import data as D  # noqa: E402
@@ -35,9 +35,9 @@ from common.runner import load_config, parse_args  # noqa: E402
 SETS = {
     "shap10": ("02_shap_only", []),
     "llm10": ("06_llm_top10", []),
-    "llm10_coords": ("09_encoding_swap", []),
+    "llm10_coords": ("followups/09_encoding_swap", []),
     "all": ("01b_baseline_matched_training", []),
-    "catboost_shap10": ("10_catboost_check", []),
+    "catboost_shap10": ("followups/10_catboost_check", []),
 }
 # Phase-1 winners seen in best_params.json (all with rsm 0.7)
 PARAMS = {

@@ -35,7 +35,7 @@ COLS = ["source", "model", "seed", "target", "phase2_frac", "extraction", "pred_
 
 def main():
     rows, n = [], 0
-    for f in sorted(ABLATIONS.glob("*/predictions/*.npy")):
+    for f in sorted(ABLATIONS.glob("*/predictions/*.npy")) + sorted(ABLATIONS.glob("followups/*/predictions/*.npy")):
         mt = FNAME.match(f.name)
         if not mt:
             continue
@@ -44,7 +44,7 @@ def main():
         n += 1
         sd = float(p.std())
         if sd < STD_TOL:
-            rows.append({"source": f.parent.parent.name, "model": mt["model"], "seed": int(mt["seed"]),
+            rows.append({"source": f.parent.parent.relative_to(ABLATIONS).as_posix(), "model": mt["model"], "seed": int(mt["seed"]),
                          "target": mt["target"], "phase2_frac": float(mt["p2"]), "extraction": mt["ext"],
                          "pred_std": sd})
     out = pd.DataFrame(rows, columns=COLS).sort_values(COLS[:6]) if rows else pd.DataFrame(columns=COLS)

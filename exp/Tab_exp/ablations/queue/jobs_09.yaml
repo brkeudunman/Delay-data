@@ -5,7 +5,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -14,7 +14,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -33,7 +33,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -42,7 +42,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -60,7 +60,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -73,7 +73,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -92,7 +92,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -105,7 +105,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -123,7 +123,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -132,7 +132,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -152,7 +152,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -161,7 +161,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -181,7 +181,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -190,7 +190,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -209,7 +209,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -218,7 +218,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -237,7 +237,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -250,7 +250,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -270,7 +270,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -283,7 +283,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -303,7 +303,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -316,7 +316,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -335,7 +335,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -348,7 +348,7 @@ jobs:
   - features.top_n=4
   - --reuse-params
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -367,7 +367,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -378,7 +378,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -399,7 +399,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -410,7 +410,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -431,7 +431,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -442,7 +442,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -463,7 +463,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -474,7 +474,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -494,7 +494,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -505,7 +505,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -525,7 +525,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -536,7 +536,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -556,7 +556,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -571,7 +571,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -592,7 +592,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -607,7 +607,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -628,7 +628,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -643,7 +643,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - MLP
     - AutoInt
@@ -664,7 +664,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '42'
   - --target
@@ -679,7 +679,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -699,7 +699,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '43'
   - --target
@@ -714,7 +714,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost
@@ -734,7 +734,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/09_encoding_swap/run.py
+  - exp/Tab_exp/ablations/followups/09_encoding_swap/run.py
   - --seed
   - '44'
   - --target
@@ -749,7 +749,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 09_encoding_swap
+    arm: followups/09_encoding_swap
     models:
     - LightGBM
     - XGBoost

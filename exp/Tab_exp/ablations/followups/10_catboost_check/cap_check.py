@@ -5,8 +5,8 @@ Refits one GBDT on all features (01b, its Phase-1 params, seed 42, phase2_frac 1
 chosen cap and prints AUC and the best iteration. best_iteration ~= cap - 1 means early
 stopping never fired: the model was cut off, not converged.
 
-    uv run python exp/Tab_exp/ablations/10_catboost_check/cap_check.py LightGBM 2000
-    uv run python exp/Tab_exp/ablations/10_catboost_check/cap_check.py CatBoost 10000
+    uv run python exp/Tab_exp/ablations/followups/10_catboost_check/cap_check.py LightGBM 2000
+    uv run python exp/Tab_exp/ablations/followups/10_catboost_check/cap_check.py CatBoost 10000
 
 Results 2026-12-06 are in README.md.
 """
@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-ABL = Path(__file__).resolve().parents[1]
+ABL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ABL))
 from common import data as D, gbdt  # noqa: E402
 from common.features import build_features  # noqa: E402

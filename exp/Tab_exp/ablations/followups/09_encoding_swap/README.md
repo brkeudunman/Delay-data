@@ -22,7 +22,7 @@ takes the top `top_n` rows of a ranked Feature CSV.
 ## Run
 
 ```bash
-A=exp/Tab_exp/ablations/09_encoding_swap
+A=exp/Tab_exp/ablations/followups/09_encoding_swap
 uv run python $A/run.py --seed 42                                   # llm10_plus_coords
 uv run python $A/run.py --seed 42 --set features.importance_file=shap5_index.csv --set features.top_n=4
 ```

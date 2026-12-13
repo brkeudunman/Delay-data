@@ -42,6 +42,29 @@ ARMS = {
     "encoding_swap": "09 encoding swap",
     "catboost_shap": "10 CatBoost SHAP top-10",
 }
+# Follow-up analyses: not feature-set ablations but checks that explain results of the arms
+# above (folders in ablations/followups/). Each one is a *different* feature set, never a
+# corrected version of an arm, so it is shown as extra columns next to the arm it relates
+# to (follow-up AUC + seed-matched Δ follow-up − arm), never in place of the arm's numbers.
+FOLLOWUP_DIR = "followups"
+FOLLOWUP_ARMS = {"encoding_swap", "catboost_shap"}
+# (arm, arm extraction or None, follow-up arm, follow-up extraction or None, column label, note)
+FOLLOWUP_COLS = [
+    ("llm_top10", None, "encoding_swap", "llm10_plus_coords", "09: + coordinates",
+     "09 = this arm's LLM top-10 + O/D latitude and longitude (14 features). In 2020 each "
+     "airport index maps to one coordinate pair, so this adds no information, only the "
+     "continuous encoding (T4). CatBoost at 1.0: the two runs were tuned to different "
+     "learning rates and one hit the 2000-tree cap; with equal params Δ ≈ +0.001 (T3). "
+     "See `followups/09_encoding_swap/README.md`."),
+    ("shap_top5", "02_2020_train", "encoding_swap", "shap5_index", "09: ORIGIN_INDEX for coords",
+     "09 = this arm's SHAP top-5 with O_LATITUDE + O_LONGITUDE replaced by ORIGIN_INDEX "
+     "(4 features): same information, categorical encoding (T4). See "
+     "`followups/09_encoding_swap/README.md`."),
+    ("shap_only", "02_2020_train", "catboost_shap", None, "10: CatBoost-SHAP top-10",
+     "10 = top-10 by CatBoost TreeSHAP instead of this arm's MLP-SHAP ranking (GBDTs only, "
+     "T3). At 1.0 LightGBM / CatBoost hit the 2000-tree cap (T6), so 1.0 deltas for them "
+     "are not clean. See `followups/10_catboost_check/README.md`."),
+]
 PRIMARY_TARGET = "abs"
 # Feature-set arms compared across targets, and the extraction each target's 02-04 use.
 COMPARE_ARMS = ["baseline_matched_training", "shap_only", "shap_plus_huim", "huim_only", "all_plus_huim"]
@@ -90,13 +113,18 @@ MIN_SEEDS = 3
 LOW_N = f"n<{MIN_SEEDS}"
 
 
+def result_files() -> list[Path]:
+    """Arm folders (ablations/<arm>/) and follow-up analyses (ablations/followups/<name>/)."""
+    return sorted(HERE.glob("*/results.csv")) + sorted(HERE.glob(f"{FOLLOWUP_DIR}/*/results.csv"))
+
+
 def load() -> pd.DataFrame:
     frames = []
-    for f in sorted(HERE.glob("*/results.csv")):
+    for f in result_files():
         df = pd.read_csv(f)
         if "test_hash" not in df.columns:  # not a runner file
             continue
-        df["source"] = f.parent.name
+        df["source"] = f.parent.relative_to(HERE).as_posix()  # e.g. 02_shap_only, followups/09_...
         frames.append(df)
     if not frames:
         raise SystemExit("no results.csv from the runner found")
@@ -374,6 +402,65 @@ def random_subset_section(s: pd.DataFrame) -> list[str]:
     return out
 
 
+def _seed_auc(df, arm, ext, model, tgt, p2) -> pd.Series:
+    x = df[(df.arm == arm) & (df.model == model) & (df.target == tgt) & np.isclose(df.phase2_frac, p2)]
+    if ext:
+        x = x[x.extraction == ext]
+    return x.groupby("seed")["auc"].mean()
+
+
+def followup_cells(df, spec, model, tgt, p2) -> tuple[str, str]:
+    """(follow-up AUC mean ± std, seed-matched Δ follow-up − arm). "(mixed)" marks a Δ whose
+    per-seed signs disagree. Empty strings when the follow-up has no run for this cell."""
+    arm, ext, f_arm, f_ext = spec[:4]
+    a, f = _seed_auc(df, arm, ext, model, tgt, p2), _seed_auc(df, f_arm, f_ext, model, tgt, p2)
+    if f.empty:
+        return "", ""
+    auc = LOW_N if len(f) < MIN_SEEDS else fmt(f.mean(), f.std(), len(f))
+    common = a.index.intersection(f.index)
+    if len(common) < MIN_SEEDS:
+        return auc, LOW_N if len(common) else ""
+    diff = f[common] - a[common]
+    mixed = not (np.sign(diff) == np.sign(diff.mean())).all()
+    return auc, f"{diff.mean():+.4f}" + (" (mixed)" if mixed else "")
+
+
+def followups_for(arm, ext) -> list:
+    return [c for c in FOLLOWUP_COLS if c[0] == arm and (c[1] is None or c[1] == ext)]
+
+
+def followup_section(s: pd.DataFrame, df: pd.DataFrame) -> list[str]:
+    """Follow-up results as columns next to the arm they relate to (primary target)."""
+    out = []
+    for spec in FOLLOWUP_COLS:
+        arm, ext, f_arm, f_ext, label, note = spec
+        p2s = sorted(df[(df.arm == f_arm) & (df.target == PRIMARY_TARGET)].phase2_frac.unique())
+        if not p2s:
+            continue
+        sa = s[(s.arm == arm) & (s.target == PRIMARY_TARGET)]
+        if ext:
+            sa = sa[sa.extraction == ext]
+        rows = []
+        for model in MODELS:
+            r = {"model": model}
+            for p2 in p2s:
+                x = sa[(sa.model == model) & np.isclose(sa.phase2_frac, p2)]
+                r[f"{ARMS[arm]} @{p2}"] = ("" if x.empty else LOW_N if x.n_seeds.iloc[0] < MIN_SEEDS
+                                           else fmt(x.auc_mean.iloc[0], x.auc_std.iloc[0], x.n_seeds.iloc[0]))
+                r[f"{label} @{p2}"], r[f"Δ @{p2}"] = followup_cells(df, spec, model, PRIMARY_TARGET, p2)
+            if any(r[f"{label} @{p}"] for p in p2s):
+                rows.append(r)
+        out += [f"### {ARMS[arm]} → {label}\n", note + "\n", md_table(pd.DataFrame(rows)), ""]
+    if not out:
+        return []
+    return ["## Follow-up comparisons (columns next to their arm)\n",
+            "Follow-up analyses are not ablations and not corrected arm results: each is a "
+            "different feature set built to explain an arm's result. Columns: the arm's AUC, "
+            "the follow-up's AUC and Δ = follow-up − arm (seed-matched mean over seeds 42/43/44; "
+            "\"(mixed)\" = per-seed signs disagree). Target `abs`. The same columns appear in "
+            f"each arm's `RESULTS.md`. Folders: `{FOLLOWUP_DIR}/`.\n"] + out
+
+
 def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
     """<arm>/RESULTS.md: this arm's rows (all targets / phase2_frac / extractions) and
     the Phase-1 parameters stored in its best_params.json."""
@@ -382,21 +469,33 @@ def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
     src_of = df.groupby("arm")["source"].first().to_dict()
     for arm, g in s.groupby("arm", sort=False):
         d = HERE / src_of[arm]
+        up = "../" * len(Path(src_of[arm]).parts)
         lines = [f"# Results — {ARMS.get(arm, arm)}\n",
-                 "Generated by `../aggregate.py` from `results.csv` (do not edit by hand). "
+                 f"Generated by `{up}aggregate.py` from `results.csv` (do not edit by hand). "
                  "Test set: all 2,547,088 test-day rows of 2020. Mean ± std over seeds; "
                  "AUC from predicted probabilities. `phase2_frac` = share of the training "
                  "split used for the final fit (0.1 or 1.0).\n"]
-        def table(h):
-            return md_table(pd.DataFrame({
-                "model": h["model"],
-                "AUC": [fmt(x, y, n) for x, y, n in zip(h.auc_mean, h.auc_std, h.n_seeds)],
+        notes = []  # follow-up notes, written once below the tables that carry their columns
+
+        def table(h, followups=()):
+            cols = {"model": h["model"],
+                    "AUC": [fmt(x, y, n) for x, y, n in zip(h.auc_mean, h.auc_std, h.n_seeds)]}
+            for spec in followups:  # follow-up AUC + Δ right after this arm's AUC
+                cells = [followup_cells(df, spec, m, t, p) for m, t, p in
+                         zip(h["model"], h["target"], h["phase2_frac"])]
+                if any(c[0] for c in cells):
+                    cols[f"{spec[4]} (follow-up)"] = [c[0] for c in cells]
+                    cols[f"Δ ({spec[4].split(':')[0]} − this arm)"] = [c[1] for c in cells]
+                    if spec[5] not in notes:
+                        notes.append(spec[5])
+            cols.update({
                 "accuracy": [fmt(x, y, n) for x, y, n in zip(h.accuracy_mean, h.accuracy_std, h.n_seeds)],
                 "macro-F1": [fmt(x, y, n) for x, y, n in zip(h.f1_macro_mean, h.f1_macro_std, h.n_seeds)],
                 "AP": [fmt(x, y, n) for x, y, n in
                        zip(h.average_precision_mean, h.average_precision_std, h.n_seeds)],
                 "base rate": [f"{v:.4f}" for v in h["test_pos_rate"]],
-                "seeds": h["seeds"]}))
+                "seeds": h["seeds"]})
+            return md_table(pd.DataFrame(cols))
 
         legacy = g[g.extraction == LEGACY_EXT]
         main = g[~g.extraction.isin([OTHER_YEAR_EXT, LEGACY_EXT])]
@@ -409,7 +508,12 @@ def write_arm_results(s: pd.DataFrame, df: pd.DataFrame) -> list[Path]:
             head = f"## target `{tgt}`, phase2_frac {p2}"
             if n_ext[(tgt, p2)] > 1:
                 head += f" — variant `{ext}`"
-            lines += [head + "\n", table(h), ""]
+            lines += [head + "\n", table(h, followups_for(arm, ext)), ""]
+        if notes:
+            lines += ["**Follow-up columns** — a follow-up analysis, *not* a corrected result of "
+                      "this arm: a different feature set built to explain it. Δ = follow-up − "
+                      "this arm, seed-matched; \"(mixed)\" = per-seed signs disagree.\n"]
+            lines += [f"- {n}" for n in notes] + [""]
         if len(other):
             lines += ["## Patterns mined on another year (2024)\n",
                       "Same arm, but the SHAP ranking / HUIM patterns come from **2024** "
@@ -479,15 +583,19 @@ def main():
     is_other = is_abs & (s["extraction"] == OTHER_YEAR_EXT)
     is_legacy = is_abs & (s["extraction"] == LEGACY_EXT)
     is_ref = is_abs & (s["arm"] == "baseline_matched_training")
-    is_main = is_abs & ~is_random & ~(s["extraction"].isin([OTHER_YEAR_EXT, LEGACY_EXT]))
+    is_followup = s["arm"].isin(FOLLOWUP_ARMS)
+    is_main = (is_abs & ~is_random & ~is_followup
+               & ~(s["extraction"].isin([OTHER_YEAR_EXT, LEGACY_EXT])))
     d_abs = d[d["target"] == PRIMARY_TARGET] if len(d) else d
     dcols = ["target", "phase2_frac", "model", "AUC 01b", "AUC 02", "AUC 03", "AUC 04",
              "Δ SHAP sel (02−01b)", "Δ HUIM (03−02)", "Δ total (03−01b)", "Δ HUIM-only (04−01b)"]
     df_abs = df[df["target"] == PRIMARY_TARGET]
     n_rest = len(df) - len(df_abs)
     rest = (f" (+ {n_rest} runs on other targets: target comparison section)" if n_rest else "")
+    src = df_abs["source"].drop_duplicates()
+    n_fu = int(src.str.startswith(f"{FOLLOWUP_DIR}/").sum())
     md = ["# Ablation results\n",
-          f"Generated by `aggregate.py` from {df_abs['source'].nunique()} arm result files, "
+          f"Generated by `aggregate.py` from {len(src) - n_fu} arm and {n_fu} follow-up result files, "
           f"{len(df_abs)} runs{rest}. Test set hash(es): {sorted(df_abs['test_hash'].unique())}. "
           "Values are mean ± std over seeds (std omitted for a single seed). "
           "AUC is computed from predicted probabilities. AP = average precision (PR-AUC) of "
@@ -495,7 +603,8 @@ def main():
           "next to it. Models are always trained and "
           "tested on 2020; arms 02–04 use SHAP rankings / HUIM patterns mined on the 2020 "
           "training days. Results with patterns mined on 2024 are in a separate section "
-          "at the end.\n",
+          "at the end. Follow-up analyses (09, 10) are not ablations; their results are shown as "
+          "extra columns next to the arm they relate to (last section, and each arm's RESULTS.md).\n",
           "## Side by side: AUC per feature set (rows) and model (columns)\n",
           f"mean ± std over seeds; **bold** = best model for that feature set; `{LOW_N}`: "
           f"fewer than {MIN_SEEDS} seeds, not reported (see the all-metrics table).\n",
@@ -521,6 +630,7 @@ def main():
                    md_table(delta_display(d_abs[d_abs.extraction == OTHER_YEAR_EXT], dcols)), ""]
     md += target_comparison(s, d)
     md += random_subset_section(s)
+    md += followup_section(s, df)
     md += excluded_section()
     bake = HERE / "representation" / "bakeoff" / "RESULTS_GBDT.md"
     if bake.exists():

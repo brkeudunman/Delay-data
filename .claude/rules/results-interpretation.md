@@ -27,14 +27,14 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   SHAP leads everywhere (FT +0.016, MLP/ResNet +0.05); CatBoost's apparent LLM win (0.6745
   vs 0.6559) is a tuning artifact — with equal params the two tie (0.6759 vs 0.6774, T3). **LLM top-5** (either prompt) trails SHAP top-5 for every
   model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. **The gap is an encoding
-  effect (09, T4):** SHAP picks continuous coordinates, the LLM categorical airport indices
+  effect (follow-up 09, T4):** SHAP picks continuous coordinates, the LLM categorical airport indices
   (same information — one coordinate pair per airport). Adding the 4 coordinates to the LLM
   top-10 reproduces the SHAP − LLM gap for every model (MLP/ResNet +0.03–0.06, LightGBM/
   XGBoost +0.01; FT at 1.0 half), and swapping O_LAT/O_LON → ORIGIN_INDEX in SHAP top-5
   costs MLP/ResNet 0.02–0.05 and GBDTs ~0.006 but helps AutoInt/FT at 1.0 (+0.01). So
   SHAP's advantage over LLM-Select is mostly picking an MLP-friendly encoding, not better
   information. (CatBoost's −0.016 from adding coordinates at 1.0 is the same tuning artifact.)
-- **SHAP rankings are model-specific (10, T3):** CatBoost's own TreeSHAP top-10 (indices
+- **SHAP rankings are model-specific (follow-up 10, T3):** CatBoost's own TreeSHAP top-10 (indices
   first) gives CatBoost 0.6450 at 0.1, +0.008 over the MLP ranking and level with all
   features; LightGBM / XGBoost do slightly better with the MLP ranking.
 - **GBDT tree cap at 1.0 (T6, open):** `gbdt.MAX_ROUNDS` = 2000 cuts off LightGBM and

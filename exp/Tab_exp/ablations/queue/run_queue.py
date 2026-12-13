@@ -97,7 +97,7 @@ def save_state(st):
 # ── housekeeping ─────────────────────────────────────────────────────────────
 def cleanup_stale():
     removed = []
-    for m in ABL.glob("*/.running__*"):
+    for m in list(ABL.glob("*/.running__*")) + list(ABL.glob("followups/*/.running__*")):
         try:
             pid = int(m.read_text().split()[0])
         except (OSError, ValueError, IndexError):
@@ -105,7 +105,7 @@ def cleanup_stale():
         if pid <= 0 or not psutil.pid_exists(pid):
             m.unlink(missing_ok=True)
             removed.append(m.relative_to(ABL).as_posix())
-    for lk in list(ABL.glob("*/*.lock")) + list(ABL.glob("*.lock")):
+    for lk in list(ABL.glob("*/*.lock")) + list(ABL.glob("followups/*/*.lock")) + list(ABL.glob("*.lock")):
         if lk.parent in (HERE, WORK):  # the queue's own single-instance lock
             continue
         if time.time() - lk.stat().st_mtime > 15 * 60:

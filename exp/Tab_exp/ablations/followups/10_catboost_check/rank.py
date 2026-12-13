@@ -9,7 +9,7 @@ Params = 01b's Phase-1 CatBoost winner on all features (lr 0.03, depth 6, l2 1, 
 
 Writes catboost_shap_ranking.csv (Feature, Mean|SHAP|), read by this arm's config.yaml.
 
-    uv run python exp/Tab_exp/ablations/10_catboost_check/rank.py
+    uv run python exp/Tab_exp/ablations/followups/10_catboost_check/rank.py
 """
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ABL = HERE.parent
+ABL = HERE.parents[1]
 sys.path.insert(0, str(ABL))
 
 from common import data as D  # noqa: E402
