@@ -46,7 +46,7 @@ def runner_job(block, arm, lane, seed, p2, target, ext_name, extra=(), after=(),
             "--models", LANE_MODELS[lane], *extra, "--reuse-params"]
     if p2 != 0.1:
         args += ["--set", f"training.phase2_frac={p2}"]
-    jid = f"{block}__{arm}{tag}__{target}__{lane}__s{seed}__p{p2}"
+    jid = f"{block}__{Path(arm).name}{tag}__{target}__{lane}__s{seed}__p{p2}"
     jobs.append({"id": jid, "block": block, "lane": lane, "kind": "runner", "args": args,
                  "expect": {"arm": arm, "models": LANE_MODELS[lane].split(","), "seed": seed,
                             "target": target, "phase2_frac": p2, "extraction": ext_name},
@@ -160,8 +160,8 @@ if sys.argv[1:] == ["08"]:
 # `make_jobs.py 09` writes jobs_09.yaml only (run with --jobs jobs_09.yaml --workdir run_09).
 if sys.argv[1:] == ["09"]:
     jobs.clear()
-    variants = [("09_encoding_swap", "llm10_plus_coords", [], "_coords"),
-                ("09_encoding_swap", "shap5_index",
+    variants = [("followups/09_encoding_swap", "llm10_plus_coords", [], "_coords"),
+                ("followups/09_encoding_swap", "shap5_index",
                  ["--set", "features.importance_file=shap5_index.csv", "--set", "features.top_n=4"], "_index")]
     three_stage("9_encoding_swap", variants, "abs")
     ids = [j["id"] for j in jobs]

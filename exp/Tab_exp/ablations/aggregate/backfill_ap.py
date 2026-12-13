@@ -58,11 +58,11 @@ def main():
     labels = {}
     missing, orphans, mismatches, no_labels = [], [], [], []
     n_filled = n_kept = 0
-    for res_file in sorted(ABLATIONS.glob("*/results.csv")):
+    for res_file in sorted(ABLATIONS.glob("*/results.csv")) + sorted(ABLATIONS.glob("followups/*/results.csv")):
         df = pd.read_csv(res_file)
         if "test_hash" not in df.columns:  # not a runner file
             continue
-        arm = res_file.parent.name
+        arm = res_file.parent.relative_to(ABLATIONS).as_posix()
         if COL not in df.columns:
             df[COL] = np.nan
         preds = index_predictions(res_file.parent)

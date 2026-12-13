@@ -4,7 +4,8 @@ What the tabular study must still deliver, as of 2026-12-05. Each target is a re
 question with a **done when** line; tick it only when its results are committed and
 written into `.claude/rules/results-interpretation.md`.
 
-Numbers: 2020, target `abs`, unless noted. Source of truth for figures:
+Numbers: 2020, target `abs`, unless noted. Follow-up analyses (09, 10) live in
+`exp/Tab_exp/ablations/followups/`. Source of truth for figures:
 `exp/Tab_exp/ablations/aggregate/ABLATIONS.md`. Arm folders live in
 `exp/Tab_exp/ablations/`.
 
@@ -90,7 +91,7 @@ At 1.0, CatBoost on the SHAP top-10 scores 0.6559, below the LLM top-10 (0.6745,
 seeds), below all features (0.6768), and above only 2 of 10 random subsets. The other GBDTs
 do not show this.
 
-**Answer (2026-12-06, arm `10_catboost_check`, see its README): the training budget.**
+**Answer (2026-12-06, follow-up `followups/10_catboost_check`, see its README): the training budget.**
 The losing runs were tuned in Phase 1 (10 % of train) to lr 0.03 / depth 6, the winner to
 lr 0.1 / depth 8. At lr 0.03 CatBoost on the full split stops at the 2000-tree cap. Refit
 with the same params (seed 42, 1.0), the sets tie: SHAP top-10 0.6774, LLM top-10 0.6759,
@@ -110,7 +111,7 @@ MLP ranking. A SHAP ranking is specific to the model it explains.
 
 Found by T3. `common/gbdt.MAX_ROUNDS` = 2000; Phase 1 (10 % of train) mostly picks lr 0.03,
 which on the full split needs more trees. All features, 01b params, seed 42, 1.0
-(`10_catboost_check/cap_check.py`):
+(`followups/10_catboost_check/cap_check.py`):
 
 | model | cap 2000 | cap 10,000 (trees used) |
 |---|---|---|
@@ -141,11 +142,11 @@ SHAP picks continuous coordinates (O/D LATITUDE, LONGITUDE); the LLM picks categ
 ORIGIN_INDEX / DEST_INDEX. In 2020 every airport index maps to exactly one coordinate pair
 (316 airports, checked), so the two are the **same information in another encoding**.
 
-**Arm:** `09_encoding_swap` (see its README), two information-equivalent variants:
+**Follow-up:** `followups/09_encoding_swap` (see its README; explains 06 vs 02 / 02b, not an ablation), two information-equivalent variants:
 - `llm10_plus_coords` = LLM top-10 + 4 coordinates → 09 − 06 isolates adding coordinates;
 - `shap5_index` = SHAP top-5 with O_LAT + O_LON → ORIGIN_INDEX → 09 − 02b isolates removing them.
 
-**Status:** done 2026-12-06 (`09_encoding_swap/results.csv`, 84 rows, no collapsed fits).
+**Status:** done 2026-12-06 (`followups/09_encoding_swap/results.csv`, 84 rows, no collapsed fits).
 
 **Result — the SHAP vs LLM gap is an encoding effect, not better feature selection.**
 Adding the coordinates to the LLM top-10 (no new information) reproduces the SHAP − LLM gap

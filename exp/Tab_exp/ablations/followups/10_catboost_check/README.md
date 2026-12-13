@@ -60,7 +60,7 @@ The 1.0 rows carry the cap caveat above.
 ## Run
 
 ```bash
-A=exp/Tab_exp/ablations/10_catboost_check
+A=exp/Tab_exp/ablations/followups/10_catboost_check
 uv run python $A/rank.py                                    # -> catboost_shap_ranking.csv
 uv run python $A/run.py --seed 42 --models LightGBM,XGBoost,CatBoost [--set training.phase2_frac=1.0]
 uv run python $A/check_params.py --set-name shap10 --params b --seed 42; uv run python $A/check_params.py --summary

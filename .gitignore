@@ -2,12 +2,15 @@
 Datasets/Aeolus/*
 exp/Tab_exp/ablations/*/lightning_logs/*
 exp/Tab_exp/ablations/*/model_checkpoints/*
+exp/Tab_exp/ablations/followups/*/lightning_logs/*
+exp/Tab_exp/ablations/followups/*/model_checkpoints/*
 exp/Tab_exp/lightning_logs/*
 exp/Tab_exp/model_checkpoints/*
 
 __pycache__/
 *.lock
 exp/Tab_exp/ablations/*/predictions/
+exp/Tab_exp/ablations/followups/*/predictions/
 exp/Tab_exp/ablations/_ytest/
 .running__*
 exp/Tab_exp/ablations/representation/bakeoff/artifacts/
@@ -20,4 +23,4 @@ exp/Tab_exp/ablations/queue/queue_status.tmp
 
 exp/Tab_exp/ablations/queue/run_08/
 exp/Tab_exp/ablations/queue/run_09/
-exp/Tab_exp/ablations/10_catboost_check/logs/
+exp/Tab_exp/ablations/followups/10_catboost_check/logs/
