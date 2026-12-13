@@ -39,6 +39,7 @@ FAKE_RUN = textwrap.dedent("""
     print("fake runner", a.seed, a.set)
     if a.seed == "43":
         sys.exit(1)
+    Path(a.out_dir).mkdir(parents=True, exist_ok=True)  # like runner.py: out_dir.mkdir(parents=True)
     out = Path(a.out_dir) / "results.csv"
     new = not out.exists()
     with out.open("a", newline="") as f:
@@ -50,11 +51,14 @@ FAKE_RUN = textwrap.dedent("""
 
 # Runs the notebook's code cells in order (install cell skipped) with google.colab faked.
 DRIVER = textwrap.dedent("""
-    import json, sys, types
+    import json, os, sys, types
     cfg = json.load(open(sys.argv[1]))
+    def _unmount():
+        print("FLUSHED")
+        if cfg.get("rerun_after_unmount"):  # Drive disappears from the VM, like a real unmount
+            os.rename(cfg["overrides"]["DRIVE_ROOT"], cfg["overrides"]["DRIVE_ROOT"] + "_unmounted")
     colab = types.ModuleType("google.colab")
-    colab.drive = types.SimpleNamespace(mount=lambda p: print("MOUNT", p),
-                                        flush_and_unmount=lambda: print("FLUSHED"))
+    colab.drive = types.SimpleNamespace(mount=lambda p: print("MOUNT", p), flush_and_unmount=_unmount)
     def _get(key):
         if cfg["token"] is None:
             raise KeyError(key)
@@ -69,6 +73,9 @@ DRIVER = textwrap.dedent("""
         exec(src, ns)
         if i == 0:
             ns.update(cfg["overrides"])
+    if cfg.get("rerun_after_unmount"):  # user edits SEEDS and reruns only the run cell
+        ns["SEEDS"] = [44]
+        exec(next(s for s in cfg["cells"] if s.startswith("# 5.")), ns)
 """)
 
 
@@ -93,9 +100,11 @@ def fake_repo(tmp_path: Path) -> Path:
     return repo
 
 
-def run_notebook(tmp_path: Path, nb: dict, overrides: dict, token=None) -> subprocess.CompletedProcess:
+def run_notebook(tmp_path: Path, nb: dict, overrides: dict, token=None,
+                 rerun_after_unmount=False) -> subprocess.CompletedProcess:
     cfg_file, driver = tmp_path / "cfg.json", tmp_path / "driver.py"
-    cfg_file.write_text(json.dumps({"cells": code_cells(nb), "overrides": overrides, "token": token}))
+    cfg_file.write_text(json.dumps({"cells": code_cells(nb), "overrides": overrides, "token": token,
+                                    "rerun_after_unmount": rerun_after_unmount}))
     driver.write_text(DRIVER)
     return subprocess.run([sys.executable, str(driver), str(cfg_file)], capture_output=True, text=True,
                           cwd=tmp_path)
@@ -167,6 +176,20 @@ def test_notebook_stops_at_failed_seed(tmp_path):
     assert pd.read_csv(run_dir / "results.csv")["seed"].tolist() == [42]
     env = [json.loads(ln) for ln in (run_dir / "colab_env.jsonl").read_text().splitlines()]
     assert [e["returncode"] for e in env] == [0, 1]
+
+
+def test_rerun_after_unmount_stops(tmp_path):
+    """After the flush cell unmounted Drive, rerunning the run cell must not write to the VM disk."""
+    repo, drive = fake_repo(tmp_path), drive_with_data(tmp_path)
+    nb = mk.build_notebook("03_shap_plus_huim", "desc")
+    proc = run_notebook(tmp_path, nb, {"REPO_URL": str(repo), "REPO_DIR": str(tmp_path / "clone"),
+                                       "DRIVE_ROOT": str(drive), "DATA_DIR": str(tmp_path / "data")},
+                        rerun_after_unmount=True)
+    assert proc.returncode != 0
+    assert "not mounted" in proc.stdout + proc.stderr
+    assert not drive.exists()                       # nothing recreated where Drive used to be
+    rows = pd.read_csv(tmp_path / "drive_unmounted" / "runs" / "03_shap_plus_huim" / "results.csv")
+    assert rows["seed"].tolist() == [42]
 
 
 def test_failed_clone_hides_token(tmp_path):

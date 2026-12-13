@@ -56,9 +56,10 @@ def prepare_run_folder(run_dir: Path, arm_dir: Path) -> list[str]:
 def build_command(arm_dir: Path, run_dir: Path, data_dir: Path, seed: int, target: str, models: str,
                   phase2_frac: float, reuse_params: bool, extra_set: list[str],
                   python: str = sys.executable) -> list[str]:
+    # float(): PHASE2_FRAC = 1 must give key "1.0" like local runs (an int "1" would rerun and pair nothing)
     cmd = [python, str(arm_dir / "run.py"), "--seed", str(seed), "--target", target, "--models", models,
            "--out-dir", str(run_dir), "--set", f"paths.data_dir={data_dir.as_posix()}",
-           "--set", f"training.phase2_frac={phase2_frac}"]
+           "--set", f"training.phase2_frac={float(phase2_frac)}"]
     for kv in extra_set:
         cmd += ["--set", kv]
     if reuse_params:
@@ -74,13 +75,30 @@ def run_streamed(cmd: list[str]) -> int:
     return proc.returncode
 
 
+def require_drive(drive_root: Path) -> None:
+    """Stop before a run if Drive is not mounted (e.g. after the flush cell): the runner would
+    otherwise create the run folder on the VM's disk and lose it when the session ends."""
+    if not (drive_root / "data" / DATA_FILES[0]).exists():
+        raise SystemExit(f"Google Drive is not mounted, or DRIVE_ROOT is wrong ({drive_root}): "
+                         "run all cells from the top (Runtime > Run all).")
+
+
+def _add_new_keys(src: Path, dst: Path) -> None:
+    """Add src's JSON entries to dst. Entries already in dst (an earlier session) are kept."""
+    merged = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
+    for k, v in json.loads(src.read_text(encoding="utf-8")).items():
+        merged.setdefault(k, v)
+    dst.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+
+
 def copy_side_files(arm_dir: Path, run_dir: Path) -> list[str]:
-    """Copy what the runner writes into the clone rather than --out-dir, so it reaches Drive:
-    test_hashes.json (always, it may have grown), _ytest/*.npy (if missing), subsets.json (arm 07)."""
+    """Copy what the runner writes into the clone rather than --out-dir, so it reaches Drive.
+    A fresh clone lacks what earlier sessions logged, so JSON files are merged, not replaced:
+    test_hashes.json, subsets.json (arm 07); _ytest/*.npy are copied if missing."""
     actions = []
     if (ABLATIONS_DIR / "test_hashes.json").exists():
-        shutil.copy2(ABLATIONS_DIR / "test_hashes.json", run_dir / "test_hashes.json")
-        actions.append("copied test_hashes.json")
+        _add_new_keys(ABLATIONS_DIR / "test_hashes.json", run_dir / "test_hashes.json")
+        actions.append("updated test_hashes.json")
     ytest = ABLATIONS_DIR / "_ytest"
     for f in sorted(ytest.glob("*.npy")) if ytest.is_dir() else []:
         if not (run_dir / "_ytest" / f.name).exists():
@@ -88,8 +106,8 @@ def copy_side_files(arm_dir: Path, run_dir: Path) -> list[str]:
             shutil.copy2(f, run_dir / "_ytest" / f.name)
             actions.append(f"copied _ytest/{f.name}")
     if (arm_dir / "subsets.json").exists():
-        shutil.copy2(arm_dir / "subsets.json", run_dir / "subsets.json")
-        actions.append("copied subsets.json")
+        _add_new_keys(arm_dir / "subsets.json", run_dir / "subsets.json")
+        actions.append("updated subsets.json")
     return actions
 
 

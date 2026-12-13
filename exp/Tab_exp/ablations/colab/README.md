@@ -37,7 +37,8 @@ The token never appears in the notebook, the output, or the cloned repo's remote
    for arm 07), `REPO_REF` (branch or commit).
 4. Runtime → Run all. If the install cell says numpy/torch changed, restart the session once
    (Runtime → Restart session) and Run all again.
-5. When it is done, run the last cell (flushes Drive).
+5. When it is done, run the last cell (flushes and unmounts Drive). To run more seeds after
+   that, Run all again: the run cell refuses to start while Drive is unmounted.
 
 Each finished model is written to `MyDrive/aeolus/runs/<arm>/` right away. After a
 disconnect, Run all again: finished models are skipped and the run folder is never reset
@@ -63,9 +64,12 @@ The merge only adds: result rows with a new `(model, seed, target, phase2_frac,
 extraction)`, new `best_params.json` entries, missing `predictions/*.npy` and `_ytest/*.npy`
 files, new `subsets.json` / `test_hashes.json` entries and new `colab_runs.jsonl` lines.
 Merging the same folder twice changes nothing. A row or entry whose key exists with
-different values is reported and the repo's copy kept. A different `test_hash` (the Drive
-CSV is not the local CSV) stops the merge before anything is written. An arm whose
-`results.csv.lock` is held by a local run is skipped.
+different values is reported and the repo's copy kept (metrics are compared as numbers, so
+the last-digit float drift of the runner's CSV rewrite is not a conflict). A different
+`test_hash` (the Drive CSV is not the local CSV) stops the merge before anything is written.
+The merge takes the runner's own lock files on `results.csv`, `best_params.json` and
+`subsets.json`, so local runs can keep going; if one holds a lock for over a minute, that arm
+is skipped and the exit code is 1 (merge again later).
 
 ## Files
 

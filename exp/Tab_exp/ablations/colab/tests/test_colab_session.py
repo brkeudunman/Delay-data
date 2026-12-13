@@ -64,6 +64,41 @@ def test_build_command(tmp_path):
     assert cmd[cmd.index("--target") + 1] == "late"
 
 
+def test_build_command_int_phase2_frac(tmp_path):
+    """PHASE2_FRAC = 1 must give the same key ("1.0") as local runs, or the run repeats and pairs nothing."""
+    cmd = cs.build_command(tmp_path, tmp_path, tmp_path, seed=42, target="abs", models="MLP",
+                           phase2_frac=1, reuse_params=False, extra_set=[], python="py")
+    assert "training.phase2_frac=1.0" in cmd
+
+
+def test_require_drive(tmp_path):
+    with pytest.raises(SystemExit, match="not mounted"):
+        cs.require_drive(tmp_path / "drive")
+    (tmp_path / "drive" / "data").mkdir(parents=True)
+    (tmp_path / "drive" / "data" / "Flight_tab_2020.csv").write_text("a\n")
+    cs.require_drive(tmp_path / "drive")
+
+
+def test_copy_side_files_keeps_previous_session(tmp_path, monkeypatch):
+    """A fresh clone after a disconnect lacks the entries an earlier session wrote to Drive."""
+    abl = tmp_path / "ablations"
+    abl.mkdir()
+    (abl / "test_hashes.json").write_text('{"abs": {"test_hash": "a"}}')
+    arm_dir, run_dir = abl / "07_random_subset", tmp_path / "run"
+    arm_dir.mkdir()
+    run_dir.mkdir()
+    (arm_dir / "subsets.json").write_text('{"random_k5_s0": {"cat": ["A"]}}')
+    (run_dir / "subsets.json").write_text('{"random_k5_s3": {"cat": ["B"]}}')
+    (run_dir / "test_hashes.json").write_text('{"3class": {"test_hash": "c"}}')
+    monkeypatch.setattr(cs, "ABLATIONS_DIR", abl)
+
+    cs.copy_side_files(arm_dir, run_dir)
+
+    assert set(json.loads((run_dir / "subsets.json").read_text())) == {"random_k5_s0", "random_k5_s3"}
+    assert json.loads((run_dir / "test_hashes.json").read_text()) == {"3class": {"test_hash": "c"},
+                                                                      "abs": {"test_hash": "a"}}
+
+
 def test_copy_data_skips_same_size(tmp_path):
     drive, local = tmp_path / "drive", tmp_path / "local"
     drive.mkdir()
@@ -98,9 +133,9 @@ def test_copy_side_files(tmp_path, monkeypatch):
 
     cs.copy_side_files(arm_dir, run_dir)
 
-    assert (run_dir / "test_hashes.json").read_text() == '{"k": 1}'
+    assert json.loads((run_dir / "test_hashes.json").read_text()) == {"k": 1}
     assert (run_dir / "_ytest" / "abs__h.npy").exists()
-    assert (run_dir / "subsets.json").read_text() == '{"random_k5_s0": {}}'
+    assert json.loads((run_dir / "subsets.json").read_text()) == {"random_k5_s0": {}}
 
     (abl / "test_hashes.json").write_text('{"k": 1, "k2": 2}')  # registry grew during the session
     cs.copy_side_files(arm_dir, run_dir)

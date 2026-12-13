@@ -142,6 +142,7 @@ print("run folder:", RUN_DIR)
 SESSION_START = time.strftime("%Y-%m-%d %H:%M:%S")"""
 
 RUN = """# 5. Run the arm, one seed at a time (runner output streams below)
+cs.require_drive(Path(DRIVE_ROOT))  # stops if Drive was unmounted (e.g. by the last cell)
 for seed in SEEDS:
     cmd = cs.build_command(ARM_DIR, RUN_DIR, Path(DATA_DIR), seed=seed, target=TARGET, models=MODELS,
                            phase2_frac=PHASE2_FRAC, reuse_params=REUSE_PARAMS, extra_set=EXTRA_SET)

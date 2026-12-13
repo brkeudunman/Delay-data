@@ -22,9 +22,13 @@ Merge only after the Colab session has finished and Drive for desktop has synced
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import math
+import os
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -33,9 +37,48 @@ from naming import ABLATIONS_DIR, arm_rel_from_folder, run_folder_name
 
 # Same key the runner uses to skip finished runs (common/runner.py SKIP_KEY).
 SKIP_KEY = ["model", "seed", "target", "phase2_frac", "extraction"]
-# A row with a known key whose values here differ from the repo's is a conflict.
-COMPARE = ["auc", "accuracy", "f1_macro", "test_hash"]
-LOCKS = ("results.csv.lock", "best_params.json.lock")
+# A row with a known key whose values differ from the repo's is a conflict. Metrics are
+# compared as numbers: the runner rewrites results.csv through pandas' default float parser,
+# which can change the last digit (0.9151419189285961 -> 0.915141918928596).
+METRICS = ["auc", "accuracy", "f1_macro"]
+LOCKED_FILES = ("results.csv", "best_params.json", "subsets.json")  # the runner writes these under a lock
+LOCK_TIMEOUT = 60.0  # seconds to wait for a lock held by a local run before skipping the arm
+
+
+@contextlib.contextmanager
+def _lock(path: Path):
+    """The runner's lock protocol (common/runner.py _file_lock): an O_EXCL <file>.lock."""
+    lock = Path(str(path) + ".lock")
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if time.time() - t0 > LOCK_TIMEOUT:
+                raise TimeoutError(f"{lock.name} is held (a local run writing?): merge again later, "
+                                   "or delete it if no run is active")
+            time.sleep(0.2)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        lock.unlink(missing_ok=True)
+
+
+def _differs(old: pd.Series, new: pd.Series) -> bool:
+    if str(old.get("test_hash", "")) != str(new.get("test_hash", "")):
+        return True
+    for c in METRICS:
+        a, b = str(old.get(c, "")), str(new.get(c, ""))
+        if a == b:
+            continue
+        try:
+            if not math.isclose(float(a), float(b), rel_tol=1e-12, abs_tol=0.0):
+                return True
+        except ValueError:
+            return True
+    return False
 
 
 def _read_csv(path: Path) -> pd.DataFrame:
@@ -61,7 +104,7 @@ def merge_results(repo_df: pd.DataFrame, colab_df: pd.DataFrame) -> tuple[pd.Dat
         if old is None:
             new.append(r)
             repo_rows[key] = r
-        elif any(str(old.get(c, "")) != str(r.get(c, "")) for c in COMPARE):
+        elif _differs(old, r):
             conflicts.append(dict(zip(SKIP_KEY, key)))
     columns = list(repo_df.columns) + [c for c in colab_df.columns if c not in repo_df.columns]
     merged = pd.concat([repo_df, pd.DataFrame(new, columns=colab_df.columns)], ignore_index=True) if new else repo_df
@@ -92,27 +135,29 @@ def _copy_missing(src_dir: Path, dst_dir: Path, pattern: str, apply: bool) -> in
 def merge_arm(run_dir: Path, arm_dir: Path, ablations_dir: Path, apply: bool) -> dict:
     summary = {"arm": run_dir.name, "rows_added": 0, "conflicts": [], "params_added": 0,
                "params_conflicts": [], "files_copied": 0, "skipped_reason": ""}
-    held = [lk for lk in LOCKS if (arm_dir / lk).exists()]
-    if held:
-        summary["skipped_reason"] = f"local run holds {held[0]} (wait for it, or delete a stale lock)"
+    # Drive files first, outside the locks (Drive for desktop can be slow to read).
+    colab_df = _read_csv(run_dir / "results.csv") if (run_dir / "results.csv").exists() else None
+    colab_json = {n: _read_json(run_dir / n) for n in ("best_params.json", "subsets.json") if (run_dir / n).exists()}
+    try:
+        with contextlib.ExitStack() as locks:  # a local run cannot write these while we read-merge-write
+            for name in LOCKED_FILES:
+                locks.enter_context(_lock(arm_dir / name))
+            if colab_df is not None:
+                repo_csv = arm_dir / "results.csv"
+                repo_df = _read_csv(repo_csv) if repo_csv.exists() else pd.DataFrame()
+                merged, added, conflicts = merge_results(repo_df, colab_df)
+                summary["rows_added"], summary["conflicts"] = added, conflicts
+                if apply and added:
+                    merged.to_csv(repo_csv, index=False)
+            for name, colab in colab_json.items():
+                merged, added, conflicts = merge_json(_read_json(arm_dir / name), colab)
+                if name == "best_params.json":
+                    summary["params_added"], summary["params_conflicts"] = len(added), conflicts
+                if apply and added:
+                    _write_json(arm_dir / name, merged)
+    except TimeoutError as e:
+        summary["skipped_reason"] = str(e)
         return summary
-
-    if (run_dir / "results.csv").exists():
-        repo_csv = arm_dir / "results.csv"
-        repo_df = _read_csv(repo_csv) if repo_csv.exists() else pd.DataFrame()
-        merged, added, conflicts = merge_results(repo_df, _read_csv(run_dir / "results.csv"))
-        summary["rows_added"], summary["conflicts"] = added, conflicts
-        if apply and added:
-            merged.to_csv(repo_csv, index=False)
-
-    for name, key in (("best_params.json", "params"), ("subsets.json", None)):
-        if not (run_dir / name).exists():
-            continue
-        merged, added, conflicts = merge_json(_read_json(arm_dir / name), _read_json(run_dir / name))
-        if key:
-            summary["params_added"], summary["params_conflicts"] = len(added), conflicts
-        if apply and added:
-            _write_json(arm_dir / name, merged)
 
     summary["files_copied"] = (_copy_missing(run_dir / "predictions", arm_dir / "predictions", "*.npy", apply)
                                + _copy_missing(run_dir / "_ytest", ablations_dir / "_ytest", "*.npy", apply))
@@ -173,14 +218,18 @@ def main(argv: list[str] | None = None) -> int:
     if not _merge_test_hashes([d for d, _ in known], ablations_dir, a.apply):
         return 1
 
+    incomplete = bool(unknown)
     for d, arm_dir in unknown:
         print(f"{d.name}: unknown arm (no {arm_dir}); skipped")
     for d, arm_dir in known:
         if any(d.glob(".running__*")):
-            print(f"{d.name}: WARNING .running__ marker present: is a Colab session still running?")
+            print(f"{d.name}: WARNING .running__ marker on Drive: is a Colab session still running?")
+        if any(arm_dir.glob(".running__*")):
+            print(f"{d.name}: note: a local run is active on this arm; merging under its lock files")
         s = merge_arm(d, arm_dir, ablations_dir, a.apply)
         if s["skipped_reason"]:
             print(f"{d.name}: skipped, {s['skipped_reason']}")
+            incomplete = True
             continue
         print(f"{d.name}: +{s['rows_added']} rows, +{s['params_added']} params, +{s['files_copied']} files, "
               f"{len(s['conflicts'])} row conflicts, {len(s['params_conflicts'])} params conflicts")
@@ -188,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"    row conflict (repo row kept): {c}")
         for k in s["params_conflicts"]:
             print(f"    best_params conflict (repo entry kept): {k}")
-    return 1 if unknown else 0
+    return 1 if incomplete else 0
 
 
 if __name__ == "__main__":

@@ -191,13 +191,51 @@ def test_followup_folder_maps_to_arm(tmp_path):
     assert read(fu / "results.csv")["seed"].tolist() == ["42", "43"]
 
 
-def test_lock_skips_arm(tmp_path):
+def test_lock_skips_arm(tmp_path, monkeypatch):
+    monkeypatch.setattr(colab_merge, "LOCK_TIMEOUT", 0.2)
     abl, runs, arm_dir, run_dir = make_tree(tmp_path, [row()], [row(), row(seed=43)])
     (arm_dir / "results.csv.lock").write_text("")
     before = (arm_dir / "results.csv").read_bytes()
     summary = merge_arm(run_dir, arm_dir, abl, apply=True)
     assert "lock" in summary["skipped_reason"]
     assert (arm_dir / "results.csv").read_bytes() == before
+    assert cli(runs, abl, "--apply") == 1                          # incomplete merge is not success
+
+
+def test_no_lock_left_behind(tmp_path):
+    abl, runs, arm_dir, run_dir = make_tree(tmp_path, [row()], [row(), row(seed=43)])
+    write_json(run_dir / "best_params.json", {"MLP|late|x": {"params": {}}})
+    assert cli(runs, abl, "--apply") == 0
+    assert not list(arm_dir.glob("*.lock"))
+
+
+def test_row_written_by_local_run_during_merge_is_kept(tmp_path, monkeypatch):
+    """A local runner appends to the repo results.csv while the merge reads the (slow) Drive file."""
+    abl, runs, arm_dir, run_dir = make_tree(tmp_path, [row()], [row(), row(seed=43)])
+    real_read = colab_merge._read_csv
+
+    def read_with_concurrent_write(path):
+        if Path(path).parent == run_dir and Path(path).name == "results.csv":
+            cur = pd.read_csv(arm_dir / "results.csv")
+            pd.concat([cur, pd.DataFrame([row(model="ResNet")])]).to_csv(arm_dir / "results.csv", index=False)
+        return real_read(path)
+
+    monkeypatch.setattr(colab_merge, "_read_csv", read_with_concurrent_write)
+    merge_arm(run_dir, arm_dir, abl, apply=True)
+    merged = read(arm_dir / "results.csv")
+    assert sorted(zip(merged["model"], merged["seed"])) == [("MLP", "42"), ("MLP", "43"), ("ResNet", "42")]
+
+
+def test_runner_rewrite_drift_is_not_conflict(tmp_path):
+    """The runner rewrites the Drive CSV through pandas' default float parser, which can change
+    the last digit of existing values (0.9151419189285961 -> 0.915141918928596)."""
+    abl, runs, arm_dir, run_dir = make_tree(tmp_path, [row(accuracy=0.9151419189285961)], [])
+    cur = pd.read_csv(arm_dir / "results.csv")                    # runner.py: read, concat, to_csv
+    pd.concat([cur, pd.DataFrame([row(seed=43)])], ignore_index=True).to_csv(run_dir / "results.csv", index=False)
+    assert "0.915141918928596," in (run_dir / "results.csv").read_text()   # the drift is real
+    merged, added, conflicts = merge_results(read(arm_dir / "results.csv"), read(run_dir / "results.csv"))
+    assert (added, conflicts) == (1, [])
+    assert merged["accuracy"].tolist()[0] == "0.9151419189285961"   # repo text kept
 
 
 def test_repo_without_results_file(tmp_path):
