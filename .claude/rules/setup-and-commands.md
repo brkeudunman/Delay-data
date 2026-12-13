@@ -21,6 +21,11 @@ uv run python exp/Tab_exp/ablations/aggregate.py      # -> ablations/aggregate/A
 uv run python exp/Tab_exp/ablations/paired_test.py    # paired DeLong tests on saved predictions
 uv run python exp/Tab_exp/ablations/common/check_configs.py   # arms differ only in features?
 
+# Colab: one notebook per runner arm (ablations/colab/notebooks/), results come back via Google Drive
+uv run python exp/Tab_exp/ablations/colab/make_notebooks.py [--check]   # (re)generate after adding an arm
+uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs" [--apply]   # dry run unless --apply
+uv run --with pytest pytest exp/Tab_exp/ablations/colab/tests -q        # tests for colab/ only
+
 # SHAP + HUIM pattern extraction (produces the CSVs the ablations consume)
 uv run python exp/Tab_exp/shap_huim_extractions/02_2020_train/run.py     # 2020 train days only
 uv run python exp/Tab_exp/shap_huim_extractions/01_2024_baseline/run.py  # 2024 (legacy)
@@ -32,7 +37,7 @@ uv run python exp/Tab_exp/Deep_Model_Regressor.py    # regress exact DEP_DELAY (
 uv run python exp/Tab_exp/Deep_Model_LSS.py          # distributional (location-scale) delay, NLL
 ```
 
-There is **no test suite, linter, or build step** — this is a research repo. "Running" means executing an experiment `run.py` and inspecting its `results.csv` / generated figures. Self-checks for the runner's library patches: `uv run python exp/Tab_exp/ablations/common/verify_fast_loader.py --accelerator gpu`, and from `exp/Tab_exp/ablations/`: `uv run python -m common.pretab_patch`, `uv run python -m common.mambular_patch`.
+There is **no test suite, linter, or build step** — this is a research repo (the one exception: pytest tests for `exp/Tab_exp/ablations/colab/`, command above). "Running" means executing an experiment `run.py` and inspecting its `results.csv` / generated figures. Self-checks for the runner's library patches: `uv run python exp/Tab_exp/ablations/common/verify_fast_loader.py --accelerator gpu`, and from `exp/Tab_exp/ablations/`: `uv run python -m common.pretab_patch`, `uv run python -m common.mambular_patch`.
 
 Chain and network experiments are **Jupyter notebooks**, run them in Jupyter/VS Code:
 - `exp/Chain_exp/`: `LSTM.ipynb`, `GRU.ipynb`, `CNN_LSTM.ipynb`, `MogrifierLSTM.ipynb`

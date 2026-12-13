@@ -179,3 +179,5 @@ Notes:
 - `--target late|3class` selects other targets; results are kept per target.
 - The whole schedule (arms × seeds × fractions × targets) can also run unattended through
   the job queue: [`queue/README.md`](queue/README.md).
+- Any runner arm can also run on a Colab GPU from its generated notebook, with results
+  merged back from Google Drive: [`colab/README.md`](colab/README.md).
