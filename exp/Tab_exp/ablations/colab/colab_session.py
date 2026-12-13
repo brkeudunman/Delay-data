@@ -72,14 +72,21 @@ def build_command(arm_dir: Path, run_dir: Path, data_dir: Path, seed: int, targe
 def run_streamed(cmd: list[str]) -> int:
     """Run cmd, passing its output through as it arrives; return the exit code.
     Raw passthrough keeps progress-bar carriage returns, so Colab redraws one line instead of
-    printing every update; PYTHONUNBUFFERED makes the child's output arrive when printed."""
+    printing every update; PYTHONUNBUFFERED makes the child's output arrive when printed.
+    The child writes UTF-8 whatever the locale; characters this console cannot show are
+    replaced, never allowed to stop the run (a cp1254 Windows console crashed one)."""
     decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-    env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+    env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
+    out_enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+
+    def _write(text: str) -> None:
+        sys.stdout.write(text.encode(out_enc, errors="replace").decode(out_enc))
+        sys.stdout.flush()
+
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env) as proc:
         while chunk := proc.stdout.read1(8192):
-            sys.stdout.write(decoder.decode(chunk))
-            sys.stdout.flush()
-        sys.stdout.write(decoder.decode(b"", final=True))
+            _write(decoder.decode(chunk))
+        _write(decoder.decode(b"", final=True))
     return proc.returncode
 
 

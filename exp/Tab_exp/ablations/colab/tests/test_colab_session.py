@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import subprocess
 import sys
@@ -170,6 +171,19 @@ def test_run_streamed_child_unbuffered(capsys):
     """Output must arrive as it is printed, not in 8 KB bursts (GBDT runs have no flushing bars)."""
     cs.run_streamed([sys.executable, "-c", "import os; print(os.environ.get('PYTHONUNBUFFERED'))"])
     assert capsys.readouterr().out.strip() == "1"
+
+
+def test_run_streamed_non_ascii_with_narrow_console(tmp_path):
+    """Smoke run 3: the runner printed a character the console encoding (cp1254) could not
+    represent and the passthrough crashed the run. Non-ASCII output must never stop a run."""
+    child, parent = tmp_path / "child.py", tmp_path / "parent.py"
+    child.write_text('print("\\u00e9\\u2588 done")\n', encoding="utf-8")
+    parent.write_text("import sys\nsys.path.insert(0, sys.argv[1])\nimport colab_session as cs\n"
+                      "sys.exit(cs.run_streamed([sys.executable, sys.argv[2]]))\n", encoding="utf-8")
+    proc = subprocess.run([sys.executable, str(parent), str(COLAB_DIR), str(child)], capture_output=True,
+                          env={**os.environ, "PYTHONIOENCODING": "ascii"})
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert b"done" in proc.stdout
 
 
 def test_env_record_keys(tmp_path):
