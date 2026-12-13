@@ -54,7 +54,7 @@ TEST_HASH_REGISTRY = ABLATIONS_DIR / "test_hashes.json"
 
 RESULT_COLUMNS = [
     "arm", "model", "seed", "target", "phase2_frac", "n_train", "n_val", "n_test",
-    "test_pos_rate", "test_hash", "auc", "accuracy", "f1_macro",
+    "test_pos_rate", "test_hash", "auc", "accuracy", "f1_macro", "average_precision",
     # extras
     "auc_hard", "extraction", "n_features", "best_params", "phase1_sig", "timestamp",
 ]
@@ -389,6 +389,10 @@ def main(arm_dir, argv=None):
             m = evaluate(model, X_test, y_test, n_classes,
                          chunk=t["predict_chunk"], batch_size=t["batch_size"])
             proba = m.pop("proba")
+            p_pos = proba[:, -1] if np.ndim(proba) == 2 else proba
+            if float(np.std(p_pos)) < 1e-3:  # see aggregate/find_degenerate.py
+                print(f"  WARNING {name}: constant test predictions (std {float(np.std(p_pos)):.1e}) — "
+                      "training collapsed to the prior; run aggregate/find_degenerate.py")
             if r.get("save_test_predictions", False):
                 # row order = df_test order (fixed by test_hash); used by paired_test.py
                 pdir = out_dir / "predictions"
@@ -413,13 +417,18 @@ def main(arm_dir, argv=None):
             "n_test": len(X_test),
             "test_pos_rate": float((y_test == D.positive_class(target)).mean()),
             "test_hash": digest, "auc": auc_col, "accuracy": m["accuracy"], "f1_macro": m["f1_macro"],
+            "average_precision": m["average_precision"],
             "auc_hard": m["auc_hard"], "extraction": extraction, "n_features": X_test.shape[1],
             "best_params": json.dumps(bp, default=float), "phase1_sig": sig,
             "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         }
         with _file_lock(results_file):  # re-read: another process may have appended meanwhile
             cur = pd.read_csv(results_file) if results_file.exists() else pd.DataFrame(columns=RESULT_COLUMNS)
-            results = pd.concat([cur, pd.DataFrame([row])], ignore_index=True)[RESULT_COLUMNS]
+            results = pd.concat([cur, pd.DataFrame([row])], ignore_index=True)
+            # known columns first, then any column this code version doesn't know (written
+            # by a newer runner): never drop data another version added to the file
+            extra = [c for c in results.columns if c not in RESULT_COLUMNS]
+            results = results[[c for c in RESULT_COLUMNS if c in results.columns] + extra]
             results.to_csv(results_file, index=False)
         marker.unlink(missing_ok=True)
         del model

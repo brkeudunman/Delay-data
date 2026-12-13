@@ -1,0 +1,50 @@
+experiment:
+  name: "03_2020_train_late_delay_huim"
+  description: >
+    `late` target (ARR_DELAY > 15) extraction on the 2020 TRAIN split only, for the
+    TODO-6 target comparison. Same data split, MLP and SHAP settings as 02_2020_train;
+    differences: target late, SHAP explains P(late) (hard labels are ~all 0 at 8.4%
+    positives), and HUIM uses a delay-cost utility instead of |SHAP| (see README.md).
+    Runs through ../02_2020_train/run.py.
+
+data:
+  year: 2020
+  file: "Flight_tab_2020.csv"
+  yaml_info: "data_info_2020.yaml"
+  target: "late"         # ARR_DELAY > delay_threshold
+  delay_threshold: 15.0
+  train_days_max: 9      # rows after this day are discarded right after reading the CSV
+  fit_days_max: 7        # FL_DAY <= 7 -> fit ; 7 < FL_DAY <= 9 -> early-stop / explain
+  sample_frac: 0.1
+  seed: 42
+
+features:
+  exclude_cols: ["FLIGHTS", "FL_YEAR", "FL_MONTH", "FL_DAY"]
+
+mlp:                     # identical to 02_2020_train
+  d_model: 64
+  max_epochs: 50
+  lr: 1.0e-3
+  patience: 5
+  batch_size: 4096
+
+shap:                    # SHAP feature ranking (arms 02/03 with --target late)
+  bg_samples: 200
+  test_samples: 1000
+  output: "proba"        # P(late); "label" would be ~constant 0 for an 8.4%-positive target
+
+huim:
+  utility: "delay"       # drivers: ARR_DELAY of late flights; protectors: 15 - ARR_DELAY of the rest
+  n_bins: 5
+  shap_scale: 10000      # unused with utility: delay
+  min_util_percentile: 98      # of transaction utilities (as representation/bakeoff)
+  max_txn: 4000                # transactions per class, seeded sample (EFIM tractability)
+  item_exclude_cols: [OP_CARRIER_FL_NUM]   # high-cardinality, noisy items (as bakeoff)
+  max_pattern_size: 3          # longer patterns rarely fire as 0/1 columns (as bakeoff)
+
+outputs:
+  csvs_dir: "csvs"
+  txt_dir: "txt"
+
+paths:
+  data_dir: "C:/Users/user/Desktop/tez/git/Delay-data/Datasets/Aeolus/Flight_Tab/Tab"

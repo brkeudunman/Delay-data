@@ -1,0 +1,111 @@
+{
+  "config": {
+    "experiment": {
+      "name": "03_2020_train_late_delay_huim",
+      "description": "`late` target (ARR_DELAY > 15) extraction on the 2020 TRAIN split only, for the TODO-6 target comparison. Same data split, MLP and SHAP settings as 02_2020_train; differences: target late, SHAP explains P(late) (hard labels are ~all 0 at 8.4% positives), and HUIM uses a delay-cost utility instead of |SHAP| (see README.md). Runs through ../02_2020_train/run.py.\n"
+    },
+    "data": {
+      "year": 2020,
+      "file": "Flight_tab_2020.csv",
+      "yaml_info": "data_info_2020.yaml",
+      "target": "late",
+      "delay_threshold": 15.0,
+      "train_days_max": 9,
+      "fit_days_max": 7,
+      "sample_frac": 0.1,
+      "seed": 42
+    },
+    "features": {
+      "exclude_cols": [
+        "FLIGHTS",
+        "FL_YEAR",
+        "FL_MONTH",
+        "FL_DAY"
+      ]
+    },
+    "mlp": {
+      "d_model": 64,
+      "max_epochs": 50,
+      "lr": 0.001,
+      "patience": 5,
+      "batch_size": 4096
+    },
+    "shap": {
+      "bg_samples": 200,
+      "test_samples": 1000,
+      "output": "proba"
+    },
+    "huim": {
+      "utility": "delay",
+      "n_bins": 5,
+      "shap_scale": 10000,
+      "min_util_percentile": 98,
+      "max_txn": 4000,
+      "item_exclude_cols": [
+        "OP_CARRIER_FL_NUM"
+      ],
+      "max_pattern_size": 3
+    },
+    "outputs": {
+      "csvs_dir": "csvs",
+      "txt_dir": "txt"
+    },
+    "paths": {
+      "data_dir": "C:/Users/user/Desktop/tez/git/Delay-data/Datasets/Aeolus/Flight_Tab/Tab"
+    }
+  },
+  "target": "late",
+  "huim_utility": "delay",
+  "features": [
+    "OP_CARRIER",
+    "OP_CARRIER_FL_NUM",
+    "FL_WEEK",
+    "ORIGIN_INDEX",
+    "DEST_INDEX",
+    "CRS_DEP_TIME_MIN",
+    "CRS_ARR_TIME_MIN",
+    "CRS_ELAPSED_TIME",
+    "O_TEMP",
+    "O_PRCP",
+    "O_WSPD",
+    "D_TEMP",
+    "D_PRCP",
+    "D_WSPD",
+    "O_LATITUDE",
+    "O_LONGITUDE",
+    "D_LATITUDE",
+    "D_LONGITUDE"
+  ],
+  "rows": {
+    "sample": 125818,
+    "fit": 97756,
+    "early_stop": 28062,
+    "background": 200,
+    "explained": 1000
+  },
+  "fl_day_range": {
+    "fit": [
+      1,
+      7
+    ],
+    "explain": [
+      8,
+      9
+    ]
+  },
+  "mlp_early_stop_auc": 0.6356251375156611,
+  "mlp_early_stop_acc": 0.9233483001924311,
+  "n_drivers": 46876,
+  "n_protectors": 61055,
+  "min_util": {
+    "drivers": {
+      "percentile": 98,
+      "min_util": 1887
+    },
+    "protectors": {
+      "percentile": 98,
+      "min_util": 833
+    }
+  },
+  "seconds": 4118
+}

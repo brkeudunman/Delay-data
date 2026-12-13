@@ -13,7 +13,9 @@ conservative SE since seeds share the test set).
 
     uv run python exp/Tab_exp/ablations/paired_test.py                       # default pairs
     uv run python exp/Tab_exp/ablations/paired_test.py --pair 03_shap_plus_huim 01b_baseline_matched_training
-Output: aggregate/paired_tests.{csv,md}
+    uv run python exp/Tab_exp/ablations/paired_test.py --target late
+Output: aggregate/paired_tests.{csv,md} for abs, aggregate/paired_tests_<target>.{csv,md}
+otherwise. Arms are only ever paired within one target (same labels, same test hash).
 """
 import argparse
 import re
@@ -27,7 +29,8 @@ from scipy.stats import norm
 HERE = Path(__file__).resolve().parent
 DEFAULT_PAIRS = [("03_shap_plus_huim", "01b_baseline_matched_training"),
                  ("03_shap_plus_huim", "02_shap_only"),
-                 ("02_shap_only", "01b_baseline_matched_training")]
+                 ("02_shap_only", "01b_baseline_matched_training"),
+                 ("08_all_plus_huim", "01b_baseline_matched_training")]
 FNAME = re.compile(r"(?P<model>[^_]+(?:Transformer)?)__s(?P<seed>\d+)__(?P<target>[^_]+)__p(?P<p2>[\d.]+)__(?P<ext>.+)\.npy")
 
 
@@ -69,10 +72,27 @@ def delong(y, pa, pb):
     return out[0], out[1], delta, se, z, 2 * norm.sf(abs(z))
 
 
+def degenerate_keys() -> set:
+    """Runs that collapsed to a constant prediction (aggregate/find_degenerate.py): skipped."""
+    f = HERE / "aggregate" / "degenerate_runs.csv"
+    if not f.exists():
+        return set()
+    d = pd.read_csv(f)
+    return {(r.source, r.model, int(r.seed), r.target, round(float(r.phase2_frac), 6), str(r.extraction))
+            for r in d.itertuples(index=False)}
+
+
+DEGENERATE = degenerate_keys()
+
+
 def index_preds(arm_dir: Path):
     rows = []
     for f in (arm_dir / "predictions").glob("*.npy"):
         mt = FNAME.match(f.name)
+        if mt and (arm_dir.name, mt["model"], int(mt["seed"]), mt["target"],
+                   round(float(mt["p2"]), 6), mt["ext"]) in DEGENERATE:
+            print(f"skip degenerate run {arm_dir.name}/{f.name}")
+            continue
         if mt:
             rows.append({**mt.groupdict(), "seed": int(mt["seed"]), "path": f})
     return pd.DataFrame(rows)
@@ -121,11 +141,13 @@ def main():
     df = pd.DataFrame(res)
     out = HERE / "aggregate"
     out.mkdir(exist_ok=True)
-    df.to_csv(out / "paired_tests.csv", index=False)
+    stem = "paired_tests" if a.target == "abs" else f"paired_tests_{a.target}"
+    df.to_csv(out / f"{stem}.csv", index=False)
     g = df.groupby(["arm_a", "arm_b", "extraction", "model", "phase2_frac"])
     summ = g.agg(n_seeds=("seed", "nunique"), delta_mean=("delta", "mean"), delta_std=("delta", "std"),
                  se_mean=("se", "mean"), p_max=("p", "max")).reset_index()
-    lines = ["# Paired DeLong tests (same test rows)\n",
+    title = "" if a.target == "abs" else f", target `{a.target}`"
+    lines = [f"# Paired DeLong tests (same test rows){title}\n",
              f"test_hash {test_hash}, n_test {len(y)}. `p_max` = largest per-seed p-value; "
              "`delta_std` = spread of ΔAUC across seeds (training noise), `se_mean` = DeLong SE "
              "(test-sampling noise).\n",
@@ -135,7 +157,7 @@ def main():
         lines.append(f"| {r.arm_a} | {r.arm_b} | {r.extraction} | {r.model} | {r.phase2_frac} | {r.n_seeds} | "
                      f"{r.delta_mean:+.4f} | {'' if pd.isna(r.delta_std) else f'{r.delta_std:.4f}'} | "
                      f"{r.se_mean:.4f} | {r.p_max:.2g} |")
-    (out / "paired_tests.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

@@ -1,0 +1,18 @@
+experiment:
+  name: "encoding_swap"
+  description: >
+    Is the SHAP vs LLM gap about information or about encoding? In 2020 every airport index
+    maps to exactly one coordinate pair (316 airports), so ORIGIN_INDEX carries the same
+    information as (O_LATITUDE, O_LONGITUDE), and DEST_INDEX as (D_LATITUDE, D_LONGITUDE).
+    Two variants, each information-equivalent to an existing arm but in the other encoding:
+      llm10_plus_coords (default): LLM top-10 (06) + the 4 coordinates, 14 features.
+        09 - 06 = pure encoding effect of adding coordinates.
+      shap5_index: SHAP top-5 (02b) with O_LONGITUDE + O_LATITUDE -> ORIGIN_INDEX, 4 features.
+        09 - 02b = pure encoding effect of replacing coordinates by an index.
+    Pick the variant on the CLI:
+      --set features.importance_file=shap5_index.csv --set features.top_n=4
+
+features:
+  mode: "llm_only"   # = "top_n rows of a ranked Feature CSV"; extraction = file stem
+  top_n: 14
+  importance_file: "llm10_plus_coords.csv"

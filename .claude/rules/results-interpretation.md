@@ -13,16 +13,47 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
 - **HUIM pattern columns add nothing measurable.** 03 − 02 (same SHAP features ± HUIM) is
   between −0.0015 and +0.003 for every model and both extractions, within seed noise
   (except AutoInt with 2024 patterns: −0.012). HUIM-only (04) is the worst arm.
+- **HUIM on top of all features (08, target `late`)**: 08 − 01b is −0.001 to +0.0003 for the
+  GBDTs and ≈0 for FT-Transformer at 1.0; only MLP/ResNet gain (+0.005 at 1.0, seed-consistent)
+  and still trail the GBDTs. The `late` 03 − 02 gain (+0.002–0.006, GBDTs) is feature recovery
+  — the late patterns re-add OP_CARRIER, longitudes, O_WSPD dropped by the SHAP top-10.
 - **2024-mined patterns** (`01_2024_baseline`) never beat all features (03 − 01b < 0 for all
   mambular models). **2020-train patterns** help only weak models: MLP +0.017 (mostly from
   the SHAP selection, 02 − 01b = +0.014); with GBDTs the 2020 SHAP top-10 is ~0.002–0.009
   *below* all features.
-- **LLM top-10** matches SHAP top-10 on AutoInt/FT (0.627 vs 0.626) but trails it with GBDTs
-  (0.636 vs 0.645). Top-5 sets cost 2–4 points.
+- **LLM top-10 vs SHAP top-10** (2020-train SHAP, seed-paired): ties on AutoInt/FT at 0.1
+  (0.627 vs 0.625, 0.625 vs 0.626); trails with LightGBM/XGBoost (0.631/0.634 vs 0.640/0.642)
+  and MLP/ResNet (−0.03 to −0.04); CatBoost ≈ tie (0.636 vs 0.637). At `phase2_frac` 1.0
+  SHAP leads everywhere (FT +0.016, MLP/ResNet +0.05); CatBoost's apparent LLM win (0.6745
+  vs 0.6559) is a tuning artifact — with equal params the two tie (0.6759 vs 0.6774, T3). **LLM top-5** (either prompt) trails SHAP top-5 for every
+  model: 1–3 points on attention models and GBDTs, 5–9 on MLP/ResNet. **The gap is an encoding
+  effect (09, T4):** SHAP picks continuous coordinates, the LLM categorical airport indices
+  (same information — one coordinate pair per airport). Adding the 4 coordinates to the LLM
+  top-10 reproduces the SHAP − LLM gap for every model (MLP/ResNet +0.03–0.06, LightGBM/
+  XGBoost +0.01; FT at 1.0 half), and swapping O_LAT/O_LON → ORIGIN_INDEX in SHAP top-5
+  costs MLP/ResNet 0.02–0.05 and GBDTs ~0.006 but helps AutoInt/FT at 1.0 (+0.01). So
+  SHAP's advantage over LLM-Select is mostly picking an MLP-friendly encoding, not better
+  information. (CatBoost's −0.016 from adding coordinates at 1.0 is the same tuning artifact.)
+- **SHAP rankings are model-specific (10, T3):** CatBoost's own TreeSHAP top-10 (indices
+  first) gives CatBoost 0.6450 at 0.1, +0.008 over the MLP ranking and level with all
+  features; LightGBM / XGBoost do slightly better with the MLP ranking.
+- **GBDT tree cap at 1.0 (T6, open):** `gbdt.MAX_ROUNDS` = 2000 cuts off LightGBM and
+  CatBoost at lr 0.03 (the usual Phase-1 pick) on the full split: all features seed 42,
+  LightGBM 0.6682 → 0.6763 and CatBoost 0.6776 → 0.6817 with a 10,000 cap. Their 1.0
+  numbers are lower bounds and arm differences between runs tuned to different learning
+  rates are confounded. XGBoost (early-stops ~1700), 0.1 results and deep models unaffected.
+- **Random-subset baseline (07, seed 42; 10 subsets GBDTs, 5 deep models):** SHAP top-k beats
+  every random subset of the same size for almost all deep-model cells (+0.01 to +0.08 over
+  the random median) and 8–10 of 10 for GBDTs, except CatBoost k10 at 1.0 (2 of 10; affected by the tree cap, T6). LLM sets
+  are ≈ the random median for MLP / ResNet and above chance mainly on AutoInt / FT and GBDTs.
+  One training seed per subset: report ranks and margins, not p-values.
 - **Noise:** seed-to-seed std is 0.001–0.010 AUC; the DeLong SE on 2.5M test rows is ~0.0002.
   Training noise dominates, so per-seed DeLong p-values overstate significance — judge
   differences against the seed std (and sign consistency across seeds).
 - Bake-off (50k sample, all years, `representation/bakeoff/RESULTS_GBDT.md`): skrub + TabFM
   0.6336 ≫ raw + CatBoost 0.6009 ≈ skrub + LightGBM 0.5994 ≈ skrub + MLP 0.5982 > skrub + HUIM 0.5919.
+- **Collapsed fits are excluded**: 4 FT-Transformer runs in arm 03 (late s42 @0.1/@1.0,
+  s44 @1.0; abs s43 @1.0) predicted a constant (failed optimisation). They are listed in
+  `aggregate/degenerate_runs.csv` and left out of means / deltas / paired tests (not re-run).
 - Checkpoints are temporary (deleted after each run); predictions live in
   `<arm>/predictions/` (gitignored).

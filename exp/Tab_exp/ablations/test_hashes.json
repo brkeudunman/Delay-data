@@ -2,5 +2,9 @@
   "Flight_tab_2020.csv|target=abs|thr=15.0|train<=9|val<=12": {
     "test_hash": "7cab2c005e188b58",
     "first_arm": "baseline_all_features"
+  },
+  "Flight_tab_2020.csv|target=late|thr=15.0|train<=9|val<=12": {
+    "test_hash": "85b5d4f539810aa8",
+    "first_arm": "baseline_matched_training"
   }
 }

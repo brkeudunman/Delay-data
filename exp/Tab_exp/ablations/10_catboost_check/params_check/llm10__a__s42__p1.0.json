@@ -1,0 +1,27 @@
+{
+ "set": "llm10",
+ "params": "a",
+ "rsm": 0.7,
+ "learning_rate": 0.03,
+ "l2_leaf_reg": 1,
+ "depth": 6,
+ "seed": 42,
+ "phase2_frac": 1.0,
+ "n_features": 10,
+ "features": [
+  "OP_CARRIER",
+  "FL_WEEK",
+  "ORIGIN_INDEX",
+  "DEST_INDEX",
+  "CRS_DEP_TIME_MIN",
+  "CRS_ARR_TIME_MIN",
+  "CRS_ELAPSED_TIME",
+  "O_PRCP",
+  "O_WSPD",
+  "D_PRCP"
+ ],
+ "auc": 0.6590201655425192,
+ "best_iteration": 1999,
+ "max_rounds": 2000,
+ "minutes": 16.5
+}

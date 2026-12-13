@@ -1,0 +1,12 @@
+experiment:
+  name: "catboost_shap"
+  description: >
+    T3: CatBoost's own SHAP top-10 (rank.py: CatBoost fit on 2020 train days 1-7, mean |SHAP|
+    on days 8-9, same day protocol as 02_2020_train). 02 uses an MLP's SHAP ranking; if
+    CatBoost on its own top-10 matches the LLM top-10 (0.6745 at phase2_frac 1.0), the 02
+    reversal is a model-mismatch of the ranking. GBDTs only (see README).
+
+features:
+  mode: "llm_only"   # = "top_n rows of a ranked Feature CSV"; extraction = file stem
+  top_n: 10
+  importance_file: "catboost_shap_ranking.csv"

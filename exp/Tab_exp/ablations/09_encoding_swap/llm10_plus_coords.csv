@@ -1,0 +1,15 @@
+Feature,Note
+ORIGIN_INDEX,llm top-10
+O_PRCP,llm top-10
+O_WSPD,llm top-10
+OP_CARRIER,llm top-10
+CRS_DEP_TIME_MIN,llm top-10
+DEST_INDEX,llm top-10
+FL_WEEK,llm top-10
+CRS_ELAPSED_TIME,llm top-10
+CRS_ARR_TIME_MIN,llm top-10
+D_PRCP,llm top-10
+O_LATITUDE,coordinate of ORIGIN_INDEX
+O_LONGITUDE,coordinate of ORIGIN_INDEX
+D_LATITUDE,coordinate of DEST_INDEX
+D_LONGITUDE,coordinate of DEST_INDEX

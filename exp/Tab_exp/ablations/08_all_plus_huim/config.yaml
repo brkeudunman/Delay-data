@@ -1,0 +1,16 @@
+experiment:
+  name: "all_plus_huim"
+  description: >
+    All raw features + the top HUIM driver/protector patterns. Compared with 01b (all
+    features alone) it tests whether the patterns add information beyond the raw
+    features. Motivation: on `late`, 03 - 02 is positive, but the late patterns contain
+    features the SHAP top-10 dropped (OP_CARRIER, longitudes, O_WSPD), so 03 - 02 mixes
+    pattern value with feature recovery. 08 - 01b isolates the pattern value.
+    Late run: --target late --set features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+
+features:
+  mode: "all_plus_huim"
+  top_drivers_n: 20
+  top_protectors_n: 20
+  # relative to this arm dir; primary abs extraction by default (as 03/04)
+  extraction_dir: "../../shap_huim_extractions/02_2020_train/csvs"

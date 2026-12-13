@@ -24,9 +24,21 @@ Outputs (csvs/): shap_feature_importance.csv, huim_delay_drivers.csv,
 huim_delay_protectors.csv, huim_item_labels.csv, extraction_meta.json
             (txt/): shap_utility_positive.txt, shap_utility_negative.txt
 
+Configurable (all defaults reproduce the original abs extraction):
+  * data.target (abs | late, default abs) and data.delay_threshold (default 15).
+  * huim.utility: "shap" (default; item utility = |SHAP| x shap_scale on the explained
+    rows, positive / negative SHAP = drivers / protectors) or "delay" (delay-cost utility,
+    as in representation/bakeoff/huim/mine.py): every item of a POSITIVE flight carries
+    ARR_DELAY, every item of a NEGATIVE flight carries threshold - ARR_DELAY; transactions
+    come from the train-day sample, capped at huim.max_txn per class; items of
+    huim.item_exclude_cols are left out. huim.max_pattern_size drops longer patterns.
+  * --config PATH (default: ./config.yaml), --out-dir DIR (default: the config's folder),
+    so another extraction folder can reuse this script (see 03_2020_train_late/run.py).
+
 Run:
     uv run python exp/Tab_exp/shap_huim_extractions/02_2020_train/run.py
 """
+import argparse
 import json
 import sys
 import time
@@ -50,12 +62,25 @@ from common.seeding import set_seed  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
-cfg = yaml.safe_load((SCRIPT_DIR / "config.yaml").read_text(encoding="utf-8"))
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--config", default=str(SCRIPT_DIR / "config.yaml"))
+_ap.add_argument("--out-dir", help="folder for csvs/ and txt/ (default: the config's folder)")
+_args = _ap.parse_args()
+CONFIG_PATH = Path(_args.config).resolve()
+OUT_ROOT = Path(_args.out_dir).resolve() if _args.out_dir else CONFIG_PATH.parent
+cfg = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
 d, sh, hu, mcfg = cfg["data"], cfg["shap"], cfg["huim"], cfg["mlp"]
-CSVS_DIR = SCRIPT_DIR / cfg["outputs"]["csvs_dir"]
-TXT_DIR = SCRIPT_DIR / cfg["outputs"]["txt_dir"]
-CSVS_DIR.mkdir(exist_ok=True)
-TXT_DIR.mkdir(exist_ok=True)
+TARGET = d.get("target", "abs")
+THR = float(d.get("delay_threshold", 15.0))
+UTILITY = hu.get("utility", "shap")
+if TARGET not in ("abs", "late"):
+    raise ValueError(f"data.target must be abs or late (binary), got {TARGET!r}")
+if UTILITY not in ("shap", "delay"):
+    raise ValueError(f"huim.utility must be shap or delay, got {UTILITY!r}")
+CSVS_DIR = OUT_ROOT / cfg["outputs"]["csvs_dir"]
+TXT_DIR = OUT_ROOT / cfg["outputs"]["txt_dir"]
+CSVS_DIR.mkdir(parents=True, exist_ok=True)
+TXT_DIR.mkdir(parents=True, exist_ok=True)
 BIN_NAMES = {v: k for k, v in BIN_LABELS.items()}
 SEED = d["seed"]
 t0 = time.time()
@@ -66,7 +91,7 @@ def step(msg):
 
 
 # ── 1. data: train days only ─────────────────────────────────────────────────
-step("STEP 1: loading 2020, train days only")
+step(f"STEP 1: loading 2020, train days only (target={TARGET}, huim utility={UTILITY})")
 set_seed(SEED)
 # SHAP calls predict on small perturbed batches: without the PLE fix the encoding of a
 # row would depend on the other rows in that batch (see common/pretab_patch.py).
@@ -75,7 +100,7 @@ fast_loader.enable()
 loader_cfg = {
     "data": {"file": d["file"], "yaml_info": d["yaml_info"],
              "train_days_max": d["train_days_max"], "val_days_max": d["train_days_max"]},
-    "run": {"target": "abs", "delay_threshold": 15.0},
+    "run": {"target": TARGET, "delay_threshold": THR},
     "features": {"exclude_cols": cfg["features"]["exclude_cols"]},
     "paths": {"data_dir": cfg["paths"]["data_dir"]},
 }
@@ -184,9 +209,65 @@ def transactions(sign):
     return lines
 
 
-pos_file, neg_file = TXT_DIR / "shap_utility_positive.txt", TXT_DIR / "shap_utility_negative.txt"
-pos_file.write_text("\n".join(transactions(+1)))
-neg_file.write_text("\n".join(transactions(-1)))
+def delay_transactions():
+    """Delay-cost utility (huim.utility = delay): one transaction per flight of the
+    train-day sample, all its items (minus item_exclude_cols) carrying the same weight:
+    ARR_DELAY for positive flights (drivers), THR - ARR_DELAY for negative ones
+    (protectors). At most huim.max_txn transactions per class (seeded)."""
+    global item_id, item_label
+    excl = set(hu.get("item_exclude_cols", []))
+    cat_i = [c for c in cat_cols if c not in excl]
+    cont_i = [c for c in cont_cols if c not in excl]
+    rng = np.random.default_rng(SEED)
+    y = df[D.TARGET_COL].to_numpy()
+    arr = df["ARR_DELAY"].to_numpy()
+    if TARGET == "abs":  # positive = |ARR_DELAY| > THR, so the cost is the absolute deviation
+        arr = np.abs(arr)
+    max_txn = int(hu.get("max_txn", 0))
+    out = {}
+    for name, cls, weight in (("drivers", 1, arr), ("protectors", 0, THR - arr)):
+        idx = np.where(y == cls)[0]
+        if max_txn and len(idx) > max_txn:
+            idx = np.sort(rng.choice(idx, size=max_txn, replace=False))
+        out[name] = (idx, np.maximum(weight[idx].astype(int), 1))
+    rows = df.iloc[np.concatenate([out["drivers"][0], out["protectors"][0]])]
+    item_id, item_label, nxt = {}, {}, 1
+    for col in cat_i:
+        for v in sorted(rows[col].astype(str).unique()):
+            item_id[(col, v)] = nxt
+            item_label[nxt] = f"{col}={v}"
+            nxt += 1
+    for col in cont_i:
+        for b in range(hu["n_bins"]):
+            item_id[(col, b)] = nxt
+            item_label[nxt] = f"{col}={BIN_NAMES[b]}"
+            nxt += 1
+    print(f"  delay-cost items: {nxt - 1} ({len(cat_i)} cat + {len(cont_i)} cont columns; "
+          f"excluded {sorted(excl)})")
+    files = {}
+    for name, (idx, w) in out.items():
+        sub = df.iloc[idx]
+        bins = disc.transform(sub[cont_cols]).astype(int)
+        cat_vals = {c: sub[c].astype(str).to_numpy() for c in cat_i}
+        lines = []
+        for r in range(len(sub)):
+            items = [item_id[(c, cat_vals[c][r])] for c in cat_i] + \
+                    [item_id[(c, int(bins[r, cont_cols.index(c)]))] for c in cont_i]
+            u = int(w[r])
+            lines.append("\t".join(map(str, items)) + f":{u * len(items)}:" + "\t".join([str(u)] * len(items)))
+        files[name] = TXT_DIR / f"delay_utility_{name}.txt"
+        files[name].write_text("\n".join(lines))
+        print(f"    [{name}] {len(lines)} transactions (class {1 if name == 'drivers' else 0}), "
+              f"weight range [{w.min()}, {w.max()}]")
+    return files["drivers"], files["protectors"]
+
+
+if UTILITY == "shap":
+    pos_file, neg_file = TXT_DIR / "shap_utility_positive.txt", TXT_DIR / "shap_utility_negative.txt"
+    pos_file.write_text("\n".join(transactions(+1)))
+    neg_file.write_text("\n".join(transactions(-1)))
+else:
+    pos_file, neg_file = delay_transactions()
 
 # ── 6. EFIM ──────────────────────────────────────────────────────────────────
 step("STEP 6: EFIM mining")
@@ -218,6 +299,10 @@ def mine(path: Path, label: str):
         rows.append({"Pattern": " + ".join(item_label[i] for i in ids), "ItemIDs": ids,
                      "Utility": int(util), "Size": len(ids)})
     out = pd.DataFrame(rows).sort_values("Utility", ascending=False, kind="mergesort")
+    if hu.get("max_pattern_size"):
+        n0 = len(out)
+        out = out[out["Size"] <= hu["max_pattern_size"]]
+        print(f"  [{label}] kept {len(out)}/{n0} patterns with <= {hu['max_pattern_size']} items")
     print(out.head(10)[["Utility", "Pattern"]].to_string(index=False))
     return out, used
 
@@ -235,7 +320,7 @@ if not protectors.empty:
 pd.DataFrame([{"ItemID": k, "Label": v} for k, v in item_label.items()]).to_csv(
     CSVS_DIR / "huim_item_labels.csv", index=False)
 meta = {
-    "config": cfg, "features": features,
+    "config": cfg, "target": TARGET, "huim_utility": UTILITY, "features": features,
     "rows": {"sample": len(df), "fit": len(fit_raw), "early_stop": len(es_raw),
              "background": len(X_bg), "explained": len(X_explain)},
     "fl_day_range": {"fit": [int(fit_raw.FL_DAY.min()), int(fit_raw.FL_DAY.max())],
