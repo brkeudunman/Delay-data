@@ -48,7 +48,8 @@ GBDTs was feature recovery, not pattern value.
 **Done when:** all 1.0 seeds are in, paired tests on `late` are regenerated, and the
 conclusion is in the rules file.
 
-- [ ] Afterwards (with T2): update `exp/Tab_exp/ablations/SUM_best_results.md`.
+- [x] Afterwards (with T2): update `exp/Tab_exp/ablations/SUM_best_results.md` (and the
+  ablations `README.md`), done 2026-12-13.
 
 ## T2 — Is SHAP / LLM feature selection better than chance?
 

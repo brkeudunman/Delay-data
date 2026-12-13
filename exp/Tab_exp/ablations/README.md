@@ -2,9 +2,10 @@
 
 Which features — and which models — predict US domestic flight delay
 (`|ARR_DELAY| > 15 min`, binary) from the 2020 tabular data? The ablations vary the
-**feature set** (all features, SHAP-selected, SHAP + HUIM patterns, HUIM only,
-LLM-selected) and evaluate each with four mambular deep models (MLP, AutoInt, ResNet,
-FT-Transformer) and three GBDTs (LightGBM, XGBoost, CatBoost) under one protocol:
+**feature set** (all features, SHAP-selected top-10 / top-5, SHAP + HUIM patterns, HUIM
+only, all features + HUIM, LLM-selected, random subsets) and evaluate each with four mambular
+deep models (MLP, AutoInt, ResNet, FT-Transformer) and three GBDTs (LightGBM, XGBoost,
+CatBoost) under one protocol:
 
 - temporal split by day of month — train days 1–9, validation 10–12, test 13–31 (all
   2,547,088 test rows, identical for every arm);
@@ -13,7 +14,8 @@ FT-Transformer) and three GBDTs (LightGBM, XGBoost, CatBoost) under one protocol
 - seeds 42 / 43 / 44, reported as mean ± std; AUC from predicted probabilities.
 
 The shared, seeded runner and the library issues it handles are described in
-[`common/README.md`](common/README.md).
+[`common/README.md`](common/README.md). One-page summary of the results:
+[`SUM_best_results.md`](SUM_best_results.md).
 
 ## Arms
 
@@ -22,14 +24,21 @@ The shared, seeded runner and the library issues it handles are described in
 | `01b_baseline_matched_training` | all raw features — **reference** | [→](01b_baseline_matched_training/README.md) |
 | `01_baseline_all_features` | same features, original (non-comparable) training settings | [→](01_baseline_all_features/README.md) |
 | `02_shap_only` | top-10 SHAP features | [→](02_shap_only/README.md) |
+| `02b_shap_top5` | top-5 SHAP features (same size as the LLM top-5 arms) | [→](02b_shap_top5/README.md) |
 | `03_shap_plus_huim` | top-10 SHAP features + 40 HUIM pattern columns (proposed method) | [→](03_shap_plus_huim/README.md) |
 | `04_huim_only` | HUIM pattern columns only | [→](04_huim_only/README.md) |
 | `05_baseline_100_data` | LLM feature ranking (no training) feeding the 06 arms | [→](05_baseline_100_data/README.md) |
 | `06_llm_top10` | top-10 LLM-selected features | [→](06_llm_top10/README.md) |
 | `06_1_llm_top5_datafree` | top-5 LLM features, prompt without data | [→](06_1_llm_top5_datafree/README.md) |
 | `06_2_llm_top5_datainformed` | top-5 LLM features, prompt with 100 sample rows | [→](06_2_llm_top5_datainformed/README.md) |
+| `07_random_subset` | k = 10 / 5 features drawn at random from the 18 (chance baseline, T2); seed 42, one search per subset | [→](07_random_subset/RESULTS.md) |
+| `08_all_plus_huim` | all features + 40 HUIM pattern columns, run on `late` (T1) | [→](08_all_plus_huim/RESULTS.md) |
+| `followups/` | not ablations: 09 encoding swap (T4), 10 CatBoost check (T3, T6) | [→](followups/README.md) |
 | `representation/` | representation × head on a 50k all-years sample (bake-off, TabFM head) | [→](representation/README.md) |
 | `aggregate/` | generated tables over all arms, paired tests | [→](aggregate/README.md) |
+| `queue/` | job queue that runs all arms / seeds / fractions unattended | [→](queue/README.md) |
+
+T1–T6 are the research questions in [`../../../PROJECT_TARGETS.md`](../../../PROJECT_TARGETS.md).
 
 All models are trained and tested on 2020. 02 / 03 / 04 read their SHAP ranking and
 HUIM patterns from `features.extraction_dir` under `../shap_huim_extractions/`:
@@ -45,11 +54,12 @@ Each arm folder holds `config.yaml` (its feature set), `run.py`, `results.csv`,
 
 | feature set | best deep model | best GBDT |
 |---|---|---|
-| all features (01b) | 0.629 (AutoInt, FT) | **0.646** (CatBoost) |
-| SHAP top-10 (02) | 0.626 | 0.642 |
-| SHAP top-10 + HUIM (03) | 0.624 | 0.642 |
-| HUIM only (04) | 0.588 | 0.589 |
-| LLM top-10 (06) | 0.627 | 0.636 |
+| all features (01b) | 0.6289 (AutoInt) | **0.6459** (CatBoost) |
+| SHAP top-10 (02) | 0.6263 (FT-Transformer) | 0.6418 (XGBoost) |
+| SHAP top-5 (02b) | 0.6172 (MLP) | 0.6361 (CatBoost) |
+| SHAP top-10 + HUIM (03) | 0.6235 (FT-Transformer) | 0.6418 (XGBoost) |
+| HUIM only (04) | 0.5884 (MLP) | 0.5890 (CatBoost) |
+| LLM top-10 (06) | 0.6267 (AutoInt) | 0.6355 (CatBoost) |
 
 (02–04: SHAP ranking and HUIM patterns mined on the 2020 training days.)
 
@@ -57,27 +67,33 @@ Each arm folder holds `config.yaml` (its feature set), `run.py`, `results.csv`,
 
 | feature set | best deep model | best GBDT |
 |---|---|---|
-| all features (01b) | 0.663 (AutoInt) | **0.683** (XGBoost) |
-| SHAP top-10 (02) | 0.674 (FT-Transformer) | **0.683** (XGBoost) |
-| SHAP top-10 + HUIM (03) | 0.670 (AutoInt) | **0.683** (XGBoost) |
-| HUIM only (04) | 0.590 | 0.591 |
-| LLM top-10 (06) | 0.661 | 0.675 |
+| all features (01b) | 0.6631 (AutoInt) | 0.6829 (XGBoost) |
+| SHAP top-10 (02) | 0.6741 (FT-Transformer) | 0.6828 (XGBoost) |
+| SHAP top-5 (02b) | 0.6420 (AutoInt) | 0.6714 (XGBoost) |
+| SHAP top-10 + HUIM (03) | 0.6702 (AutoInt) | **0.6830** (XGBoost) |
+| HUIM only (04) | 0.5903 (MLP) | 0.5910 † (CatBoost) |
+| LLM top-10 (06) | 0.6611 (AutoInt) | 0.6745 † (CatBoost) |
 
-With all of train the SHAP top-10 lifts every deep model above its all-features score
-(FT-Transformer +0.023, ResNet +0.029, MLP +0.024, AutoInt +0.004), while XGBoost stays at
-0.683 on every feature set. HUIM still adds nothing measurable (03 − 02 between −0.011
-and +0.009 for the deep models, ~0 for LightGBM / XGBoost; CatBoost +0.022 only because
-its 02 score is unusually low). One cell is incomplete: FT-Transformer on 03 did not
-train on seed 43 (AUC 0.500, validation loss flat from the first epoch) and stalled on
-seed 44 (no epoch finished in hours, run twice), so that cell holds 2 seeds.
+† LightGBM / CatBoost at 1.0 are lower bounds: they stop at the 2000-tree cap (T6). With a
+10,000 cap (all features, seed 42) LightGBM goes 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817.
+Compare GBDTs at 1.0 with XGBoost or at 0.1. CatBoost's lead on the LLM set at 1.0 is this
+cap: refit with equal params, SHAP and LLM top-10 tie (T3).
+
+One cell is incomplete: FT-Transformer on 03 at 1.0 has 2 seeds (42, 44). Seed 43 collapsed
+to a constant prediction and is excluded (T5, `aggregate/degenerate_runs.csv`).
 
 1. GBDTs beat every deep model on every feature set.
 2. The HUIM pattern columns add no measurable signal: 03 − 02 is within the seed spread
-   or negative for all seven models.
-3. Ten SHAP features keep nearly all the signal of the full feature set.
+   for every model. Added to all features (08, target `late`, T1) they move the GBDTs by
+   −0.001 to +0.0003; only MLP / ResNet gain (+0.005 at 1.0) and stay below the GBDTs.
+3. SHAP selection is better than chance (07, T2): the SHAP top-k beats almost every random
+   subset of the same size. With all of train it lifts the deep models above all features
+   (FT-Transformer +0.0232, ResNet +0.0292, MLP +0.0240). Its edge over the LLM sets is the
+   encoding, not the information: continuous airport coordinates instead of categorical
+   airport indices (follow-up 09, T4).
 4. Training data volume matters more than the feature set: fitting on all of train
-   instead of 10% adds 2–5 AUC points to the strong models (e.g. XGBoost 0.644 → 0.683,
-   AutoInt 0.629 → 0.663, 3 seeds).
+   instead of 10% adds 2–5 AUC points to the strong models (e.g. XGBoost 0.6443 → 0.6829,
+   AutoInt 0.6289 → 0.6631).
 5. Seed-to-seed std (0.001–0.010) far exceeds the test-sampling error (DeLong SE
    ≈ 0.0002); judge differences against the seed std.
 
@@ -86,17 +102,20 @@ seed 44 (no epoch finished in hours, run twice), so that cell holds 2 seeds.
 The method was first run with the SHAP ranking and HUIM patterns mined on **2024** data
 and applied to 2020 models. To check whether patterns found in one year still help in
 another, arms 02–04 were also run with that 2024 extraction (models still trained and
-tested on 2020):
+tested on 2020; final fit on 10% of train; patterns ranked by numeric utility,
+`01_2024_sorted`):
 
 | feature set | best deep model | best GBDT |
 |---|---|---|
-| all features (01b), for comparison | 0.629 | 0.646 |
-| SHAP top-10, 2024 ranking (02) | 0.626 | 0.645 |
-| SHAP top-10 + HUIM, 2024 patterns (03) | 0.621 | 0.645 |
-| HUIM only, 2024 patterns (04) | 0.553 | 0.553 |
+| all features (01b), for comparison | 0.6289 | 0.6459 |
+| SHAP top-10, 2024 ranking (02) | 0.6258 | 0.6453 |
+| SHAP top-10 + HUIM, 2024 patterns (03) | 0.6208 | 0.6452 |
+| HUIM only, 2024 patterns (04) | 0.5675 | 0.5677 |
 
 The 2024 ranking still selects useful features, but the 2024 patterns transfer poorly:
-on their own they reach 0.553, against 0.589 for patterns mined on 2020.
+on their own they reach 0.5677, against 0.5890 for patterns mined on 2020. (The original
+`01_2024_baseline` files ranked patterns as text and picked lower-ranked ones; those rows are
+in `ABLATIONS.md` as the "lower-ranked patterns" baseline.)
 
 Full tables: [`aggregate/ABLATIONS.md`](aggregate/ABLATIONS.md).
 
@@ -107,7 +126,8 @@ Run from the repository root after downloading the dataset into
 
 ```bash
 A=exp/Tab_exp/ablations
-E24="--set features.extraction_dir=../../shap_huim_extractions/01_2024_baseline/csvs"
+E24="--set features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs"
+# (01_2024_baseline instead of 01_2024_sorted gives the "lower-ranked patterns" rows)
 
 # 0. optional self-checks of the runner's library patches (print OK / IDENTICAL)
 uv run python $A/common/verify_fast_loader.py --accelerator gpu
@@ -115,6 +135,7 @@ uv run python $A/common/verify_fast_loader.py --accelerator gpu
 
 # 1. inputs (both committed): 2020-train SHAP/HUIM extraction, LLM rankings
 uv run python exp/Tab_exp/shap_huim_extractions/02_2020_train/run.py      # ~30 min
+uv run python exp/Tab_exp/shap_huim_extractions/03_2020_train_late/run.py # late target (08)
 uv run python $A/05_baseline_100_data/run.py                              # needs Ollama qwen2.5:7b
 
 # 2. seed 42: search + final fit for every arm (deep models; add
@@ -124,15 +145,24 @@ for arm in 02_shap_only 03_shap_plus_huim 04_huim_only; do
   uv run python $A/$arm/run.py --seed 42          # 2020-train extraction (default)
   uv run python $A/$arm/run.py --seed 42 $E24     # cross-year check (2024 extraction)
 done
-for arm in 06_llm_top10 06_1_llm_top5_datafree 06_2_llm_top5_datainformed; do
+for arm in 02b_shap_top5 06_llm_top10 06_1_llm_top5_datafree 06_2_llm_top5_datainformed; do
   uv run python $A/$arm/run.py --seed 42
 done
+uv run python $A/08_all_plus_huim/run.py --seed 42 --target late \
+  --set features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
 
 # 3. seeds 43, 44 and the all-of-train final fit reuse the stored search:
 #    same commands with  --seed 43 --reuse-params
 #    and with           --reuse-params --set training.phase2_frac=1.0
 
-# 4. tables
+# 4. random subsets (seed 42 only, one search per subset): top_n 10 and 5,
+#    subset_seed 0..9 for the GBDTs, 0..4 for the deep models; same for phase2_frac=1.0
+uv run python $A/07_random_subset/run.py --seed 42 --set features.top_n=10 --set features.subset_seed=0
+
+# 5. follow-ups 09 / 10: see followups/README.md
+
+# 6. tables
+uv run python $A/aggregate/find_degenerate.py   # collapsed runs -> aggregate/degenerate_runs.csv
 uv run python $A/aggregate.py          # aggregate/*, <arm>/RESULTS.md
 uv run python $A/paired_test.py        # aggregate/paired_tests.*
 uv run python $A/common/check_configs.py
@@ -147,3 +177,5 @@ Notes:
   3–6 h; an extra seed 20–25 min; the three GBDTs 5–15 min per arm; an all-of-train final
   fit of the deep models 10–60 min per arm.
 - `--target late|3class` selects other targets; results are kept per target.
+- The whole schedule (arms × seeds × fractions × targets) can also run unattended through
+  the job queue: [`queue/README.md`](queue/README.md).
