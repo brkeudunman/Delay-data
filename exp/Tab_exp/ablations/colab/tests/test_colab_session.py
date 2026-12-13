@@ -219,6 +219,23 @@ def test_uv_command(monkeypatch):
     assert calls == [[sys.executable, "-m", "pip", "install", "-q", "uv"]]
 
 
+def test_run_streamed_child_ignores_kernel_env(monkeypatch, capsys):
+    """Colab's kernel sets MPLBACKEND to its inline backend, which the runner's venv lacks
+    (matplotlib raised ValueError on import, the runner died), and PYTHONPATH to its own packages."""
+    monkeypatch.setenv("MPLBACKEND", "module://matplotlib_inline.backend_inline")
+    monkeypatch.setenv("PYTHONPATH", "/env/python")
+    code = "import os, matplotlib; print('ok', os.environ.get('PYTHONPATH'))"
+    assert cs.run_streamed([sys.executable, "-c", code]) == 0
+    assert "ok None" in capsys.readouterr().out
+
+
+def test_venv_info_ignores_kernel_pythonpath(locked_venv, tmp_path, monkeypatch):
+    (tmp_path / "pandas-9.9.dist-info").mkdir()
+    (tmp_path / "pandas-9.9.dist-info" / "METADATA").write_text("Metadata-Version: 2.1\nName: pandas\nVersion: 9.9\n")
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))  # kernel-side packages must not count as the venv's
+    assert cs.venv_info(locked_venv[1])["versions"]["pandas"] is None
+
+
 def test_venv_info_reads_the_given_python(locked_venv):
     _, py = locked_venv
     info = cs.venv_info(py)

@@ -25,6 +25,10 @@ from naming import ABLATIONS_DIR
 DATA_FILES = ("Flight_tab_2020.csv", "data_info_2020.yaml")
 VERSIONED = ("torch", "numpy", "pandas", "mambular", "pretab", "lightning", "scikit-learn")
 SUMMARY_COLUMNS = ["model", "seed", "target", "phase2_frac", "extraction", "auc"]
+# Set by Colab's kernel for itself; the venv's python must not inherit them. MPLBACKEND names the
+# kernel's inline backend, missing in the venv (matplotlib raised ValueError on import and the
+# runner died); PYTHONPATH points at the kernel's packages (a different Python).
+KERNEL_ONLY_ENV = ("MPLBACKEND", "PYTHONPATH")
 # Run by the venv's python: its Python version, GPU as torch sees it, library versions.
 VENV_INFO = """import importlib.metadata as m, json, platform, sys
 def version(pkg):
@@ -39,6 +43,12 @@ except ImportError:
     gpu = "unknown"
 print(json.dumps({"python": platform.python_version(), "gpu": gpu,
                   "versions": {p: version(p) for p in sys.argv[1:]}}))"""
+
+
+def _child_env(**extra: str) -> dict[str, str]:
+    env = {k: v for k, v in os.environ.items() if k not in KERNEL_ONLY_ENV}
+    env.update(extra)
+    return env
 
 
 def uv_command() -> list[str]:
@@ -64,7 +74,8 @@ def install_env(repo_dir: Path) -> str:
 def venv_info(python: str) -> dict:
     """Python version, GPU (as torch sees it) and VERSIONED library versions of `python`."""
     try:
-        proc = subprocess.run([python, "-c", VENV_INFO, *VERSIONED], capture_output=True, text=True)
+        proc = subprocess.run([python, "-c", VENV_INFO, *VERSIONED], capture_output=True, text=True,
+                              env=_child_env())
         return json.loads(proc.stdout)
     except (OSError, ValueError):  # no such python, or it crashed
         return {"python": None, "gpu": "unknown", "versions": {p: None for p in VERSIONED}}
@@ -116,10 +127,11 @@ def run_streamed(cmd: list[str]) -> int:
     """Run cmd, passing its output through as it arrives; return the exit code.
     Raw passthrough keeps progress-bar carriage returns, so Colab redraws one line instead of
     printing every update; PYTHONUNBUFFERED makes the child's output arrive when printed.
+    The child does not inherit the kernel's KERNEL_ONLY_ENV.
     The child writes UTF-8 whatever the locale; characters this console cannot show are
     replaced, never allowed to stop the run (a cp1254 Windows console crashed one)."""
     decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-    env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
+    env = _child_env(PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
     out_enc = getattr(sys.stdout, "encoding", None) or "utf-8"
 
     def _write(text: str) -> None:
