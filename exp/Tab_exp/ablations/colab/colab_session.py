@@ -8,7 +8,9 @@ Imports nothing heavy at module level (torch only inside env_record).
 """
 from __future__ import annotations
 
+import codecs
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -68,10 +70,16 @@ def build_command(arm_dir: Path, run_dir: Path, data_dir: Path, seed: int, targe
 
 
 def run_streamed(cmd: list[str]) -> int:
-    """Run cmd, printing its output line by line as it arrives; return the exit code."""
-    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as proc:
-        for line in proc.stdout:
-            print(line, end="", flush=True)
+    """Run cmd, passing its output through as it arrives; return the exit code.
+    Raw passthrough keeps progress-bar carriage returns, so Colab redraws one line instead of
+    printing every update; PYTHONUNBUFFERED makes the child's output arrive when printed."""
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+    env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env) as proc:
+        while chunk := proc.stdout.read1(8192):
+            sys.stdout.write(decoder.decode(chunk))
+            sys.stdout.flush()
+        sys.stdout.write(decoder.decode(b"", final=True))
     return proc.returncode
 
 

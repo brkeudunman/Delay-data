@@ -100,7 +100,7 @@ if _versions() != _before:
 print("libraries ready; numpy, torch =", _before)"""
 
 CLONE = """# 3. Mount Drive and clone the repo
-import os, shutil, subprocess
+import os, shutil, stat, subprocess, sys
 from google.colab import drive
 drive.mount("/content/drive")
 try:
@@ -109,7 +109,12 @@ try:
 except Exception:  # no secret, or no access granted: clone without a token
     _token = None
 _url = REPO_URL.replace("https://", f"https://x-access-token:{_token}@", 1) if _token else REPO_URL
-shutil.rmtree(REPO_DIR, ignore_errors=True)
+def _force_remove(func, path, _exc):  # git's pack files are read-only; Windows refuses to delete them
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+if os.path.exists(REPO_DIR):  # fresh clone on every Run all
+    shutil.rmtree(REPO_DIR, **({"onexc": _force_remove} if sys.version_info >= (3, 12) else {"onerror": _force_remove}))
 _clone = subprocess.run(["git", "-c", "credential.helper=", "clone", "-q", _url, REPO_DIR],
                         env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, capture_output=True, text=True)
 if _clone.returncode != 0:

@@ -164,6 +164,18 @@ def test_notebook_runs_end_to_end(tmp_path):
                           text=True).stdout.strip() == str(repo)
 
 
+def test_notebook_rerun_replaces_old_clone(tmp_path):
+    """Run all twice in one session: the old clone (git's read-only pack files) must be removed."""
+    repo, drive = fake_repo(tmp_path), drive_with_data(tmp_path)
+    nb = mk.build_notebook("03_shap_plus_huim", "desc")
+    overrides = {"REPO_URL": str(repo), "REPO_DIR": str(tmp_path / "clone"), "DRIVE_ROOT": str(drive),
+                 "DATA_DIR": str(tmp_path / "data")}
+    assert run_notebook(tmp_path, nb, overrides).returncode == 0
+    second = run_notebook(tmp_path, nb, overrides)
+    assert second.returncode == 0, second.stdout + second.stderr
+    assert "repo:" in second.stdout
+
+
 def test_notebook_stops_at_failed_seed(tmp_path):
     repo, drive = fake_repo(tmp_path), drive_with_data(tmp_path)
     nb = mk.build_notebook("03_shap_plus_huim", "desc")

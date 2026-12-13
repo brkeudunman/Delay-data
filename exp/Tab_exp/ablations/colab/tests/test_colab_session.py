@@ -160,6 +160,18 @@ def test_run_streamed(capsys):
     assert capsys.readouterr().out.splitlines() == ["one", "two"]
 
 
+def test_run_streamed_keeps_carriage_returns(capsys):
+    """Progress bars redraw with \\r; turning each redraw into a new line floods the Colab output."""
+    cs.run_streamed([sys.executable, "-c", "import sys; sys.stdout.write('10%\\r20%\\r30%\\n')"])
+    assert "10%\r20%\r30%" in capsys.readouterr().out
+
+
+def test_run_streamed_child_unbuffered(capsys):
+    """Output must arrive as it is printed, not in 8 KB bursts (GBDT runs have no flushing bars)."""
+    cs.run_streamed([sys.executable, "-c", "import os; print(os.environ.get('PYTHONUNBUFFERED'))"])
+    assert capsys.readouterr().out.strip() == "1"
+
+
 def test_env_record_keys(tmp_path):
     rec = cs.env_record(REPO_DIR, ["py", "run.py"], 0)
     assert set(rec) == {"timestamp", "gpu", "commit", "cmd", "returncode", "versions"}
