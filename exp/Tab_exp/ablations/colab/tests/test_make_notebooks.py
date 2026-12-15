@@ -13,7 +13,8 @@ from uvproject import write_locked_project
 COLAB_DIR = Path(__file__).resolve().parents[1]
 ARMS = ["01b_baseline_matched_training", "02_shap_only", "02b_shap_top5", "03_shap_plus_huim",
         "04_huim_only", "06_1_llm_top5_datafree", "06_2_llm_top5_datainformed", "06_llm_top10",
-        "07_random_subset", "08_all_plus_huim", "11_xgb_shap_top10", "followups/09_encoding_swap",
+        "07_random_subset", "08_all_plus_huim", "11_xgb_shap_top10", "12_shap_llm_fusion",
+        "followups/09_encoding_swap",
         "followups/10_catboost_check"]
 
 

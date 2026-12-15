@@ -21,7 +21,8 @@ import yaml
 from naming import ABLATIONS_DIR, run_folder_name
 
 NOTEBOOK_DIR = Path(__file__).resolve().parent / "notebooks"
-EXCLUDED_ARMS = {"01_baseline_all_features"}  # legacy training overrides, not comparable
+EXCLUDED_ARMS = {"01_baseline_all_features",  # legacy training overrides, not comparable
+                 "13_tabpfn_shap"}  # own notebook (13_tabpfn_shap/colab_tabpfn_shap.ipynb): ranks on Colab first
 RUNNER_IMPORT = "from common.runner import main"
 REPO_URL = "https://github.com/brkeudunman/Delay-data.git"
 DEFAULT_MODELS = "MLP,AutoInt,ResNet,FTTransformer"

@@ -1,0 +1,15 @@
+experiment:
+  name: "tabpfn_shap"
+  description: >
+    TabPFN-SHAP top-10: the ranking comes from a pre-trained tabular foundation model
+    (TabPFN, in-context fit on <=10k rows of 2020 train days 1-7; permutation SHAP of
+    P(delay) on 1000 rows of days 8-9; rank.py), independent of the MLP behind 02 and of the
+    CatBoost model behind followups/10. Same day protocol, same runner, only the ranking
+    differs: compare to MLP-SHAP top-10 (02) and CatBoost-SHAP top-10 (10). If a ranking from
+    a model that was never fit to this data by gradient descent picks the same features,
+    the SHAP selection is a property of the data, not of the MLP.
+
+features:
+  mode: "llm_only"   # = "top_n rows of a ranked Feature CSV"; extraction = file stem
+  top_n: 10
+  importance_file: "tabpfn_shap_ranking.csv"   # written by rank.py (Colab: copy it from Drive)

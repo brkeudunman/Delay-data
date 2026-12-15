@@ -1,0 +1,17 @@
+experiment:
+  name: "shap_llm_fusion"
+  description: >
+    Top-10 features of a fused SHAP + LLM ranking: Reciprocal Rank Fusion
+    (score = 1/(k + rank_shap) + 1/(k + rank_llm), k = 60) of one SHAP ranking (the model SHAP
+    explains: MLP, CatBoost, XGBoost, TabPFN) and one LLM-Select ranking (qwen2.5:7b, llama3.1:8b,
+    gemma2:9b, mistral:7b). build_grid.py writes one ranking per (SHAP model, LLM) cell to
+    fused/<shap>__<llm>.csv; screen_grid.py picks cells on the validation days. Question: does
+    combining a data-driven, model-dependent ranking with a model-free LLM prior pick a better
+    top-10 than either alone (02 / 10 / 11 SHAP top-10, 06 LLM top-10)? No HUIM.
+    Default cell = MLP-SHAP 2020 x qwen2.5:7b data-free (the inputs of arms 02 and 06); any other:
+    --set features.importance_file=fused/<shap>__<llm>.csv (results keyed by that file's stem).
+
+features:
+  mode: "llm_only"   # = "top_n rows of a ranked Feature CSV"; extraction = file stem = grid cell
+  top_n: 10
+  importance_file: "fused/mlp_shap_2020__qwen2-5-7b_data_free.csv"

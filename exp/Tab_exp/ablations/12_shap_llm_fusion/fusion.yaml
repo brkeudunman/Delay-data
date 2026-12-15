@@ -1,0 +1,22 @@
+# One configurable Reciprocal Rank Fusion for build_matrices.py (its "RRF fusion.yaml" column in
+# the ranker matrices and the Colab matrices notebook). The full SHAP-model x LLM grid of fused
+# rankings, one file per cell, is build_grid.py -> fused/<shap>__<llm>.csv.
+# Kept out of config.yaml: the runner and common/check_configs.py treat every top-level key
+# there as a training setting.
+#
+#   score(f) = sum_r  weight_r / (k + rank_r(f))       rank 1 = most important
+#
+# Ranks are positions in each ranker's CSV after restricting it to the ablation feature
+# universe (data_info_2020.yaml minus features.exclude_cols). A feature missing from a
+# ranker adds 0 for that ranker. Ties: higher score first, then better rank in the first
+# ranker listed, then feature name.
+# Ranker keys (rankers.py): SHAP mlp_shap_2020, mlp_shap_2024, catboost_shap, xgboost_shap,
+# tabpfn_shap; LLM <model_slug>_<variant>, e.g. qwen2-5-7b_data_free, llama3-1-8b_data_free.
+fusion:
+  k: 60
+  top_n: 10
+  rankers:
+    - name: mlp_shap_2020
+      weight: 1.0
+    - name: qwen2-5-7b_data_free
+      weight: 1.0

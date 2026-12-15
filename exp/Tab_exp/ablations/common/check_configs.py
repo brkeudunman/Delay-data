@@ -19,7 +19,8 @@ from common.runner import load_config, parse_args  # noqa: E402
 ARMS = ["01_baseline_all_features", "01b_baseline_matched_training", "02_shap_only", "02b_shap_top5",
         "03_shap_plus_huim", "04_huim_only", "06_llm_top10", "06_1_llm_top5_datafree",
         "06_2_llm_top5_datainformed", "07_random_subset", "08_all_plus_huim", "followups/09_encoding_swap",
-        "followups/10_catboost_check", "11_xgb_shap_top10"]
+        "followups/10_catboost_check", "11_xgb_shap_top10",
+        "12_shap_llm_fusion", "13_tabpfn_shap"]
 FEATURE_SECTIONS = ("experiment", "features")
 
 
