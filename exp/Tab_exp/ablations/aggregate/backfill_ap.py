@@ -28,6 +28,7 @@ from sklearn.metrics import roc_auc_score
 HERE = Path(__file__).resolve().parent
 ABLATIONS = HERE.parent
 sys.path.insert(0, str(ABLATIONS))
+from common.layout import glob_arms  # noqa: E402
 from common.metrics import average_precision, positive_scores  # noqa: E402
 from common.runner import RESULT_COLUMNS, _file_lock  # noqa: E402
 from paired_test import FNAME  # noqa: E402
@@ -58,7 +59,7 @@ def main():
     labels = {}
     missing, orphans, mismatches, no_labels = [], [], [], []
     n_filled = n_kept = 0
-    for res_file in sorted(ABLATIONS.glob("*/results.csv")) + sorted(ABLATIONS.glob("followups/*/results.csv")):
+    for res_file in glob_arms("results.csv", ABLATIONS):
         df = pd.read_csv(res_file)
         if "test_hash" not in df.columns:  # not a runner file
             continue

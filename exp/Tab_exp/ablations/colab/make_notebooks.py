@@ -6,7 +6,7 @@ only in the arm and its default parameters; the logic they run lives in colab_se
     uv run python exp/Tab_exp/ablations/colab/make_notebooks.py           # (re)write all
     uv run python exp/Tab_exp/ablations/colab/make_notebooks.py --check   # exit 1 if out of date
 
-Arms are discovered: every <arm>/run.py and followups/<arm>/run.py that calls the shared
+Arms are discovered: every <group>/<arm>/run.py (groups: common/layout.py) that calls the shared
 runner, except EXCLUDED_ARMS. A new arm gets its notebook by rerunning this script.
 """
 from __future__ import annotations
@@ -20,17 +20,20 @@ import yaml
 
 from naming import ABLATIONS_DIR, run_folder_name
 
+sys.path.insert(0, str(ABLATIONS_DIR))
+from common.layout import ARM_GROUPS  # noqa: E402  (stdlib only)
+
 NOTEBOOK_DIR = Path(__file__).resolve().parent / "notebooks"
-EXCLUDED_ARMS = {"01_baseline_all_features",  # legacy training overrides, not comparable
-                 "13_tabpfn_shap"}  # own notebook (13_tabpfn_shap/colab_tabpfn_shap.ipynb): ranks on Colab first
+EXCLUDED_ARMS = {"baseline/01_baseline_all_features",  # legacy training overrides, not comparable
+                 "shap/13_tabpfn_shap"}  # own notebook (shap/13_tabpfn_shap/colab_tabpfn_shap.ipynb): ranks on Colab first
 RUNNER_IMPORT = "from common.runner import main"
 REPO_URL = "https://github.com/brkeudunman/Delay-data.git"
 DEFAULT_MODELS = "MLP,AutoInt,ResNet,FTTransformer"
-ARM_DEFAULTS = {"followups/10_catboost_check": {"MODELS": "LightGBM,XGBoost,CatBoost"}}
+ARM_DEFAULTS = {"shap/10_catboost_check": {"MODELS": "LightGBM,XGBoost,CatBoost"}}
 
 
 def discover_arms(ablations_dir: Path = ABLATIONS_DIR) -> list[str]:
-    runs = [*ablations_dir.glob("*/run.py"), *ablations_dir.glob("followups/*/run.py")]
+    runs = [r for g in ARM_GROUPS for r in ablations_dir.glob(f"{g}/*/run.py")]
     arms = {r.parent.relative_to(ablations_dir).as_posix() for r in runs
             if RUNNER_IMPORT in r.read_text(encoding="utf-8")}
     return sorted(arms - EXCLUDED_ARMS)

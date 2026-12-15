@@ -17,8 +17,8 @@ drivers**, **negative SHAP = delay protectors**, utility = `int(|SHAP| × 10000)
 PAMI EFIM with `minUtil` = p90 of transaction utilities.
 
 Hand-off: ablations 02/03/04 read the CSVs from `features.extraction_dir` (relative to
-the arm dir, default `../../shap_huim_extractions/02_2020_train/csvs`). Cross-year check
-with `--set features.extraction_dir=../../shap_huim_extractions/01_2024_baseline/csvs`.
+the arm dir, default `../../../shap_huim_extractions/02_2020_train/csvs`). Cross-year check
+with `--set features.extraction_dir=../../../shap_huim_extractions/01_2024_baseline/csvs`.
 There is no `exp/Tab_exp/SHAP_HUIM/` copy step anymore.
 
 Known quirks:

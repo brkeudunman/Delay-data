@@ -1,0 +1,14 @@
+experiment:
+  name: "llm_top5_datafree"
+  description: >
+    Top-5 LLM-selected features (data-free prompt: feature name + description +
+    task context only, the paper-faithful LLM-Select variant). Paired with 06_2
+    to test whether showing the LLM 100 sample rows changes which features it
+    picks well. Top-5 is the cut where the two variants diverge: they share only
+    ORIGIN_INDEX and O_PRCP, and agree completely by top-10.
+
+features:
+  mode: "llm_only"
+  top_n: 5
+  # Ranked Feature,LLM_Score CSV produced by ablations/llm/05_baseline_100_data/run.py.
+  importance_file: "../05_baseline_100_data/output/llm_feature_importance_datafree.csv"

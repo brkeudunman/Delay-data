@@ -68,12 +68,12 @@ ResNet do better with a selected set.
 
 | ID | question | answer | where |
 |---|---|---|---|
-| T1 | Do HUIM patterns add information beyond the raw features? | **No.** 08 − 01b (`late`): GBDTs −0.001 to +0.0003, FT-Transformer ≈ 0; only MLP / ResNet gain (+0.005 at 1.0) and stay below the GBDTs. | `08_all_plus_huim` |
-| T2 | Is SHAP / LLM selection better than chance? | **SHAP yes, LLM barely.** SHAP top-k beats every random subset in almost all deep-model cells (+0.01 to +0.08 over the random median) and 8–10 of 10 for GBDTs; the LLM sets sit near the random median for MLP / ResNet. | `07_random_subset` |
-| T3 | Why does CatBoost prefer the LLM set at 1.0? | **Training budget, not features.** Refit with equal params the sets tie (SHAP top-10 0.6774, LLM top-10 0.6759). | `followups/10_catboost_check` |
+| T1 | Do HUIM patterns add information beyond the raw features? | **No.** 08 − 01b (`late`): GBDTs −0.001 to +0.0003, FT-Transformer ≈ 0; only MLP / ResNet gain (+0.005 at 1.0) and stay below the GBDTs. | `huim/08_all_plus_huim` |
+| T2 | Is SHAP / LLM selection better than chance? | **SHAP yes, LLM barely.** SHAP top-k beats every random subset in almost all deep-model cells (+0.01 to +0.08 over the random median) and 8–10 of 10 for GBDTs; the LLM sets sit near the random median for MLP / ResNet. | `baseline/07_random_subset` |
+| T3 | Why does CatBoost prefer the LLM set at 1.0? | **Training budget, not features.** Refit with equal params the sets tie (SHAP top-10 0.6774, LLM top-10 0.6759). | `shap/10_catboost_check` |
 | T4 | Is the SHAP vs LLM gap information or encoding? | **Encoding.** Adding the 4 coordinates to the LLM top-10 reproduces the gap (MLP +0.0373 / +0.0593, ResNet +0.0337 / +0.0624 at 0.1 / 1.0). | `followups/09_encoding_swap` |
 | T5 | FT-Transformer collapse in arm 03 | 4 runs predicted a constant; excluded from all means, not rerun. | `aggregate/degenerate_runs.csv` |
-| T6 | GBDT tree cap at 1.0 | Reported, not rerun (decided 2026-12-13): see † above. | `followups/10_catboost_check/cap_check.py` |
+| T6 | GBDT tree cap at 1.0 | Reported, not rerun (decided 2026-12-13): see † above. | `shap/10_catboost_check/cap_check.py` |
 
 SHAP rankings are model-specific: CatBoost's own TreeSHAP top-10 gives CatBoost 0.6450 at 0.1,
 +0.008 over the MLP-SHAP ranking and level with all features (follow-up 10).

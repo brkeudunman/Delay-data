@@ -12,7 +12,7 @@ averaging the per-seed z statistics' underlying ΔAUC (mean Δ, mean SE as a
 conservative SE since seeds share the test set).
 
     uv run python exp/Tab_exp/ablations/paired_test.py                       # default pairs
-    uv run python exp/Tab_exp/ablations/paired_test.py --pair 03_shap_plus_huim 01b_baseline_matched_training
+    uv run python exp/Tab_exp/ablations/paired_test.py --pair huim/03_shap_plus_huim baseline/01b_baseline_matched_training
     uv run python exp/Tab_exp/ablations/paired_test.py --target late
 Output: aggregate/paired_tests.{csv,md} for abs, aggregate/paired_tests_<target>.{csv,md}
 otherwise. Arms are only ever paired within one target (same labels, same test hash).
@@ -27,10 +27,10 @@ import pandas as pd
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_PAIRS = [("03_shap_plus_huim", "01b_baseline_matched_training"),
-                 ("03_shap_plus_huim", "02_shap_only"),
-                 ("02_shap_only", "01b_baseline_matched_training"),
-                 ("08_all_plus_huim", "01b_baseline_matched_training")]
+DEFAULT_PAIRS = [("huim/03_shap_plus_huim", "baseline/01b_baseline_matched_training"),
+                 ("huim/03_shap_plus_huim", "shap/02_shap_only"),
+                 ("shap/02_shap_only", "baseline/01b_baseline_matched_training"),
+                 ("huim/08_all_plus_huim", "baseline/01b_baseline_matched_training")]
 FNAME = re.compile(r"(?P<model>[^_]+(?:Transformer)?)__s(?P<seed>\d+)__(?P<target>[^_]+)__p(?P<p2>[\d.]+)__(?P<ext>.+)\.npy")
 
 
@@ -89,9 +89,9 @@ def index_preds(arm_dir: Path):
     rows = []
     for f in (arm_dir / "predictions").glob("*.npy"):
         mt = FNAME.match(f.name)
-        if mt and (arm_dir.name, mt["model"], int(mt["seed"]), mt["target"],
+        if mt and (arm_dir.relative_to(HERE).as_posix(), mt["model"], int(mt["seed"]), mt["target"],
                    round(float(mt["p2"]), 6), mt["ext"]) in DEGENERATE:
-            print(f"skip degenerate run {arm_dir.name}/{f.name}")
+            print(f"skip degenerate run {arm_dir.relative_to(HERE).as_posix()}/{f.name}")
             continue
         if mt:
             rows.append({**mt.groupdict(), "seed": int(mt["seed"]), "path": f})

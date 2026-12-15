@@ -25,7 +25,7 @@ mean ± std over seeds; **bold** = best model for that feature set; `n<3`: fewer
 | 06.1 LLM top-5 (data-free) | abs/1.0 | 0.5559 ± 0.0021 | 0.6144 ± 0.0019 | 0.5466 ± 0.0016 | 0.6161 ± 0.0016 | **0.6255 ± 0.0017 †** | 0.6170 ± 0.0002 | 0.6190 ± 0.0001 † |
 | 06.2 LLM top-5 (data-informed) | abs/1.0 | 0.5629 ± 0.0013 | 0.6199 ± 0.0037 | 0.5609 ± 0.0021 | 0.6161 ± 0.0035 | **0.6427 ± 0.0019 †** | 0.6415 ± 0.0013 | 0.6185 ± 0.0001 † |
 
-† LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a 10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817 (`followups/10_catboost_check/cap_check.py`). Their arm-to-arm differences at 1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost (not capped) or at 0.1 (T6: reported, not rerun).
+† LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a 10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817 (`shap/10_catboost_check/cap_check.py`). Their arm-to-arm differences at 1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost (not capped) or at 0.1 (T6: reported, not rerun).
 
 ## Arm × model (all metrics)
 
@@ -445,9 +445,9 @@ AUC of models trained on random k-feature subsets of the 18 features (training s
 
 ## Follow-up comparisons (columns next to their arm)
 
-Follow-up analyses are not ablations and not corrected arm results: each is a different feature set built to explain an arm's result. Columns: the arm's AUC, the follow-up's AUC and Δ = follow-up − arm (seed-matched mean over seeds 42/43/44; "(mixed)" = per-seed signs disagree). Target `abs`. The same columns appear in each arm's `RESULTS.md`. Folders: `followups/`.
+Follow-up analyses are not ablations and not corrected arm results: each is a different feature set built to explain an arm's result. Columns: the arm's AUC, the follow-up's AUC and Δ = follow-up − arm (seed-matched mean over seeds 42/43/44; "(mixed)" = per-seed signs disagree). Target `abs`. The same columns appear in each arm's `RESULTS.md`. Folders: `followups/09_encoding_swap/`, `shap/10_catboost_check/`.
 
-† LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a 10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817 (`followups/10_catboost_check/cap_check.py`). Their arm-to-arm differences at 1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost (not capped) or at 0.1 (T6: reported, not rerun).
+† LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a 10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817 (`shap/10_catboost_check/cap_check.py`). Their arm-to-arm differences at 1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost (not capped) or at 0.1 (T6: reported, not rerun).
 
 ### 06 LLM top-10 → 09: + coordinates
 
@@ -479,7 +479,7 @@ Follow-up analyses are not ablations and not corrected arm results: each is a di
 
 ### 02 SHAP top-10 → 10: CatBoost-SHAP top-10
 
-10 = top-10 by CatBoost TreeSHAP instead of this arm's MLP-SHAP ranking (GBDTs only, T3). At 1.0 LightGBM / CatBoost hit the 2000-tree cap (T6), so 1.0 deltas for them are not clean. See `followups/10_catboost_check/README.md`.
+10 = top-10 by CatBoost TreeSHAP instead of this arm's MLP-SHAP ranking (GBDTs only, T3). At 1.0 LightGBM / CatBoost hit the 2000-tree cap (T6), so 1.0 deltas for them are not clean. See `shap/10_catboost_check/README.md`.
 
 | model | 02 SHAP top-10 @0.1 | 10: CatBoost-SHAP top-10 @0.1 | Δ @0.1 | 02 SHAP top-10 @1.0 | 10: CatBoost-SHAP top-10 @1.0 | Δ @1.0 |
 |---|---|---|---|---|---|---|
@@ -493,10 +493,10 @@ These fits never left the prior: every test row gets the same probability (std o
 
 | source | model | seed | target | phase2_frac | extraction | auc | pred_std |
 |---|---|---|---|---|---|---|---|
-| 03_shap_plus_huim | FTTransformer | 42 | late | 0.1 | 03_2020_train_late | 0.5000 | 0.0e+00 |
-| 03_shap_plus_huim | FTTransformer | 42 | late | 1.0 | 03_2020_train_late | 0.5000 | 0.0e+00 |
-| 03_shap_plus_huim | FTTransformer | 43 | abs | 1.0 | 02_2020_train | 0.5000 | 0.0e+00 |
-| 03_shap_plus_huim | FTTransformer | 44 | late | 1.0 | 03_2020_train_late | 0.5595 | 8.9e-05 |
+| huim/03_shap_plus_huim | FTTransformer | 42 | late | 0.1 | 03_2020_train_late | 0.5000 | 0.0e+00 |
+| huim/03_shap_plus_huim | FTTransformer | 42 | late | 1.0 | 03_2020_train_late | 0.5000 | 0.0e+00 |
+| huim/03_shap_plus_huim | FTTransformer | 43 | abs | 1.0 | 02_2020_train | 0.5000 | 0.0e+00 |
+| huim/03_shap_plus_huim | FTTransformer | 44 | late | 1.0 | 03_2020_train_late | 0.5595 | 8.9e-05 |
 
 ## Representation bake-off (50k sample, all years) incl. TabFM head
 

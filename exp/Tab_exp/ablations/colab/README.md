@@ -30,7 +30,7 @@ The token never appears in the notebook, the output, or the cloned repo's remote
 
 ## Run an arm
 
-1. Open [colab.research.google.com](https://colab.research.google.com) → Upload → the arm's notebook, e.g. `notebooks/03_shap_plus_huim.ipynb`.
+1. Open [colab.research.google.com](https://colab.research.google.com) → Upload → the arm's notebook, e.g. `notebooks/huim__03_shap_plus_huim.ipynb`.
 2. Runtime → Change runtime type → GPU.
 3. Edit the parameters cell: `SEEDS`, `TARGET`, `MODELS`, `PHASE2_FRAC`, `REUSE_PARAMS`,
    `EXTRA_SET` (runner overrides without `--set`, e.g. `["features.top_n=5", "features.subset_seed=3"]`
@@ -49,7 +49,7 @@ from the repo. Run **one Colab session per arm** at a time (the runner's in-prog
 do not work across machines).
 
 GBDTs (LightGBM, XGBoost, CatBoost) are not in the default `MODELS`: Colab gives two CPU
-cores, so they are faster on the PC. Arm `followups/10_catboost_check` is GBDT-only and
+cores, so they are faster on the PC. Arm `shap/10_catboost_check` is GBDT-only and
 defaults to them.
 
 ## Merge the results on the PC
@@ -59,7 +59,7 @@ Merge only after the Colab session has finished and Drive for desktop has synced
 ```bash
 uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs"           # dry run
 uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs" --apply   # write
-#   --arm 03_shap_plus_huim   (or followups/09_encoding_swap) to merge one arm only
+#   --arm huim/03_shap_plus_huim   (or followups/09_encoding_swap) to merge one arm only
 uv run python exp/Tab_exp/ablations/aggregate.py
 ```
 

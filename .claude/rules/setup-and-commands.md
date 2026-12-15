@@ -12,11 +12,11 @@ Run any script with `uv run python <script>` (or activate `.venv` first). Each e
 # Tabular ablations — shared runner (exp/Tab_exp/ablations/common/), all accept:
 #   --seed N  --target abs|late|3class  --models MLP,AutoInt,ResNet,FTTransformer
 #   --reuse-params (skip Phase 1)  --set key.sub=value  --out-dir DIR
-uv run python exp/Tab_exp/ablations/01b_baseline_matched_training/run.py --seed 42  # reference: all features
-uv run python exp/Tab_exp/ablations/02_shap_only/run.py --seed 42                   # top-10 SHAP features
-uv run python exp/Tab_exp/ablations/03_shap_plus_huim/run.py --seed 42              # SHAP + HUIM (proposed)
-uv run python exp/Tab_exp/ablations/04_huim_only/run.py --seed 42                   # HUIM patterns only
-#   default extraction = 02_2020_train; cross-year check: --set features.extraction_dir=../../shap_huim_extractions/01_2024_baseline/csvs
+uv run python exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py --seed 42  # reference: all features
+uv run python exp/Tab_exp/ablations/shap/02_shap_only/run.py --seed 42                   # top-10 SHAP features
+uv run python exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py --seed 42              # SHAP + HUIM (proposed)
+uv run python exp/Tab_exp/ablations/huim/04_huim_only/run.py --seed 42                   # HUIM patterns only
+#   default extraction = 02_2020_train; cross-year check: --set features.extraction_dir=../../../shap_huim_extractions/01_2024_baseline/csvs
 uv run python exp/Tab_exp/ablations/aggregate.py      # -> ablations/aggregate/ABLATIONS.md
 uv run python exp/Tab_exp/ablations/paired_test.py    # paired DeLong tests on saved predictions
 uv run python exp/Tab_exp/ablations/common/check_configs.py   # arms differ only in features?

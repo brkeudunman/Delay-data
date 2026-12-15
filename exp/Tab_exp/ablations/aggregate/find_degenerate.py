@@ -26,6 +26,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ABLATIONS = HERE.parent
 sys.path.insert(0, str(ABLATIONS))
+from common.layout import glob_arms  # noqa: E402
 from paired_test import FNAME  # noqa: E402
 
 STD_TOL = 1e-3
@@ -35,7 +36,7 @@ COLS = ["source", "model", "seed", "target", "phase2_frac", "extraction", "pred_
 
 def main():
     rows, n = [], 0
-    for f in sorted(ABLATIONS.glob("*/predictions/*.npy")) + sorted(ABLATIONS.glob("followups/*/predictions/*.npy")):
+    for f in glob_arms("predictions/*.npy", ABLATIONS):
         mt = FNAME.match(f.name)
         if not mt:
             continue

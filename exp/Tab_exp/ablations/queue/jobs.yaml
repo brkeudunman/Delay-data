@@ -6,7 +6,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -14,10 +14,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -36,7 +36,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -44,10 +44,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -65,7 +65,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -73,10 +73,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -95,7 +95,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -103,10 +103,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -124,7 +124,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -132,10 +132,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -155,7 +155,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -163,10 +163,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -186,7 +186,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -194,10 +194,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -216,7 +216,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -224,10 +224,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -246,7 +246,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -254,10 +254,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -277,7 +277,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -285,10 +285,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -308,7 +308,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -316,10 +316,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -338,7 +338,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -346,10 +346,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -368,7 +368,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -376,12 +376,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -402,7 +402,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -410,12 +410,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -436,7 +436,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -444,12 +444,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -470,7 +470,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -478,12 +478,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -503,7 +503,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -511,12 +511,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -536,7 +536,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -544,12 +544,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -569,7 +569,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -577,12 +577,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -603,7 +603,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -611,12 +611,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -637,7 +637,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -645,12 +645,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -671,7 +671,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -679,12 +679,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -704,7 +704,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -712,12 +712,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -737,7 +737,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -745,12 +745,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -796,7 +796,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '42'
   - --target
@@ -805,7 +805,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -824,7 +824,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '42'
   - --target
@@ -833,7 +833,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -851,7 +851,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '43'
   - --target
@@ -860,7 +860,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -880,7 +880,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '44'
   - --target
@@ -889,7 +889,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -909,7 +909,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '43'
   - --target
@@ -918,7 +918,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -937,7 +937,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '44'
   - --target
@@ -946,7 +946,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -965,7 +965,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '42'
   - --target
@@ -976,7 +976,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -997,7 +997,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '43'
   - --target
@@ -1008,7 +1008,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -1029,7 +1029,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '44'
   - --target
@@ -1040,7 +1040,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - MLP
     - AutoInt
@@ -1061,7 +1061,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '42'
   - --target
@@ -1072,7 +1072,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -1092,7 +1092,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '43'
   - --target
@@ -1103,7 +1103,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -1123,7 +1123,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/01b_baseline_matched_training/run.py
+  - exp/Tab_exp/ablations/baseline/01b_baseline_matched_training/run.py
   - --seed
   - '44'
   - --target
@@ -1134,7 +1134,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 01b_baseline_matched_training
+    arm: baseline/01b_baseline_matched_training
     models:
     - LightGBM
     - XGBoost
@@ -1154,7 +1154,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '42'
   - --target
@@ -1162,10 +1162,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1185,7 +1185,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '42'
   - --target
@@ -1193,10 +1193,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1215,7 +1215,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -1223,10 +1223,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -1246,7 +1246,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -1254,10 +1254,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -1276,7 +1276,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -1284,10 +1284,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -1307,7 +1307,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -1315,10 +1315,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -1337,7 +1337,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '43'
   - --target
@@ -1345,10 +1345,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1369,7 +1369,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '44'
   - --target
@@ -1377,10 +1377,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1401,7 +1401,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '43'
   - --target
@@ -1409,10 +1409,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1432,7 +1432,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '44'
   - --target
@@ -1440,10 +1440,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1463,7 +1463,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -1471,10 +1471,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -1495,7 +1495,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -1503,10 +1503,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -1527,7 +1527,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -1535,10 +1535,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -1558,7 +1558,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -1566,10 +1566,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -1589,7 +1589,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -1597,10 +1597,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -1621,7 +1621,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -1629,10 +1629,10 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -1653,7 +1653,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -1661,10 +1661,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -1684,7 +1684,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -1692,10 +1692,10 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -1715,7 +1715,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '42'
   - --target
@@ -1723,12 +1723,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1750,7 +1750,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '43'
   - --target
@@ -1758,12 +1758,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1785,7 +1785,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '44'
   - --target
@@ -1793,12 +1793,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - MLP
     - AutoInt
@@ -1820,7 +1820,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '42'
   - --target
@@ -1828,12 +1828,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1854,7 +1854,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '43'
   - --target
@@ -1862,12 +1862,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1888,7 +1888,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02_shap_only/run.py
+  - exp/Tab_exp/ablations/shap/02_shap_only/run.py
   - --seed
   - '44'
   - --target
@@ -1896,12 +1896,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02_shap_only
+    arm: shap/02_shap_only
     models:
     - LightGBM
     - XGBoost
@@ -1922,7 +1922,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -1930,12 +1930,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -1957,7 +1957,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -1965,12 +1965,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -1992,7 +1992,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -2000,12 +2000,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - MLP
     - AutoInt
@@ -2027,7 +2027,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '42'
   - --target
@@ -2035,12 +2035,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -2061,7 +2061,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '43'
   - --target
@@ -2069,12 +2069,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -2095,7 +2095,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/03_shap_plus_huim/run.py
+  - exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py
   - --seed
   - '44'
   - --target
@@ -2103,12 +2103,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 03_shap_plus_huim
+    arm: huim/03_shap_plus_huim
     models:
     - LightGBM
     - XGBoost
@@ -2129,7 +2129,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -2137,12 +2137,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -2164,7 +2164,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -2172,12 +2172,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -2199,7 +2199,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -2207,12 +2207,12 @@ jobs:
   - --models
   - MLP,AutoInt,ResNet,FTTransformer
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - MLP
     - AutoInt
@@ -2234,7 +2234,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '42'
   - --target
@@ -2242,12 +2242,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -2268,7 +2268,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '43'
   - --target
@@ -2276,12 +2276,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -2302,7 +2302,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/04_huim_only/run.py
+  - exp/Tab_exp/ablations/huim/04_huim_only/run.py
   - --seed
   - '44'
   - --target
@@ -2310,12 +2310,12 @@ jobs:
   - --models
   - LightGBM,XGBoost,CatBoost
   - --set
-  - features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  - features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
   - --reuse-params
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 04_huim_only
+    arm: huim/04_huim_only
     models:
     - LightGBM
     - XGBoost
@@ -2336,7 +2336,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '42'
   - --target
@@ -2345,7 +2345,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2364,7 +2364,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '42'
   - --target
@@ -2373,7 +2373,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2391,7 +2391,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '43'
   - --target
@@ -2400,7 +2400,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2420,7 +2420,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '44'
   - --target
@@ -2429,7 +2429,7 @@ jobs:
   - MLP,AutoInt,ResNet,FTTransformer
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2449,7 +2449,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '43'
   - --target
@@ -2458,7 +2458,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2477,7 +2477,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '44'
   - --target
@@ -2486,7 +2486,7 @@ jobs:
   - LightGBM,XGBoost,CatBoost
   - --reuse-params
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2505,7 +2505,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '42'
   - --target
@@ -2516,7 +2516,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2537,7 +2537,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '43'
   - --target
@@ -2548,7 +2548,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2569,7 +2569,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '44'
   - --target
@@ -2580,7 +2580,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - MLP
     - AutoInt
@@ -2601,7 +2601,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '42'
   - --target
@@ -2612,7 +2612,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2632,7 +2632,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '43'
   - --target
@@ -2643,7 +2643,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2663,7 +2663,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/02b_shap_top5/run.py
+  - exp/Tab_exp/ablations/shap/02b_shap_top5/run.py
   - --seed
   - '44'
   - --target
@@ -2674,7 +2674,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 02b_shap_top5
+    arm: shap/02b_shap_top5
     models:
     - LightGBM
     - XGBoost
@@ -2694,7 +2694,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2707,7 +2707,7 @@ jobs:
   - features.subset_seed=0
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2725,7 +2725,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2738,7 +2738,7 @@ jobs:
   - features.subset_seed=1
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2756,7 +2756,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2769,7 +2769,7 @@ jobs:
   - features.subset_seed=2
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2787,7 +2787,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2800,7 +2800,7 @@ jobs:
   - features.subset_seed=3
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2818,7 +2818,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2831,7 +2831,7 @@ jobs:
   - features.subset_seed=4
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2849,7 +2849,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2862,7 +2862,7 @@ jobs:
   - features.subset_seed=5
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2880,7 +2880,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2893,7 +2893,7 @@ jobs:
   - features.subset_seed=6
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2911,7 +2911,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2924,7 +2924,7 @@ jobs:
   - features.subset_seed=7
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2942,7 +2942,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2955,7 +2955,7 @@ jobs:
   - features.subset_seed=8
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -2973,7 +2973,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -2986,7 +2986,7 @@ jobs:
   - features.subset_seed=9
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3004,7 +3004,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3017,7 +3017,7 @@ jobs:
   - features.subset_seed=0
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3035,7 +3035,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3048,7 +3048,7 @@ jobs:
   - features.subset_seed=1
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3066,7 +3066,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3079,7 +3079,7 @@ jobs:
   - features.subset_seed=2
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3097,7 +3097,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3110,7 +3110,7 @@ jobs:
   - features.subset_seed=3
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3128,7 +3128,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3141,7 +3141,7 @@ jobs:
   - features.subset_seed=4
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3159,7 +3159,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3172,7 +3172,7 @@ jobs:
   - features.subset_seed=5
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3190,7 +3190,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3203,7 +3203,7 @@ jobs:
   - features.subset_seed=6
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3221,7 +3221,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3234,7 +3234,7 @@ jobs:
   - features.subset_seed=7
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3252,7 +3252,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3265,7 +3265,7 @@ jobs:
   - features.subset_seed=8
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3283,7 +3283,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3296,7 +3296,7 @@ jobs:
   - features.subset_seed=9
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3314,7 +3314,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3329,7 +3329,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3348,7 +3348,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3363,7 +3363,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3382,7 +3382,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3397,7 +3397,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3416,7 +3416,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3431,7 +3431,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3450,7 +3450,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3465,7 +3465,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3484,7 +3484,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3499,7 +3499,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3518,7 +3518,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3533,7 +3533,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3552,7 +3552,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3567,7 +3567,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3586,7 +3586,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3601,7 +3601,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3620,7 +3620,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3635,7 +3635,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3654,7 +3654,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3669,7 +3669,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3688,7 +3688,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3703,7 +3703,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3722,7 +3722,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3737,7 +3737,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3756,7 +3756,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3771,7 +3771,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3790,7 +3790,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3805,7 +3805,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3824,7 +3824,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3839,7 +3839,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3858,7 +3858,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3873,7 +3873,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3892,7 +3892,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3907,7 +3907,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3926,7 +3926,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3941,7 +3941,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3960,7 +3960,7 @@ jobs:
   lane: cpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -3975,7 +3975,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - LightGBM
     - XGBoost
@@ -3994,7 +3994,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4007,7 +4007,7 @@ jobs:
   - features.subset_seed=0
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4026,7 +4026,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4039,7 +4039,7 @@ jobs:
   - features.subset_seed=1
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4058,7 +4058,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4071,7 +4071,7 @@ jobs:
   - features.subset_seed=2
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4090,7 +4090,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4103,7 +4103,7 @@ jobs:
   - features.subset_seed=3
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4122,7 +4122,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4135,7 +4135,7 @@ jobs:
   - features.subset_seed=4
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4154,7 +4154,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4167,7 +4167,7 @@ jobs:
   - features.subset_seed=0
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4186,7 +4186,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4199,7 +4199,7 @@ jobs:
   - features.subset_seed=1
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4218,7 +4218,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4231,7 +4231,7 @@ jobs:
   - features.subset_seed=2
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4250,7 +4250,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4263,7 +4263,7 @@ jobs:
   - features.subset_seed=3
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4282,7 +4282,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4295,7 +4295,7 @@ jobs:
   - features.subset_seed=4
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4314,7 +4314,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4329,7 +4329,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4349,7 +4349,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4364,7 +4364,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4384,7 +4384,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4399,7 +4399,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4419,7 +4419,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4434,7 +4434,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4454,7 +4454,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4469,7 +4469,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4489,7 +4489,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4504,7 +4504,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4524,7 +4524,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4539,7 +4539,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4559,7 +4559,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4574,7 +4574,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4594,7 +4594,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4609,7 +4609,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4629,7 +4629,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4644,7 +4644,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4664,7 +4664,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4677,7 +4677,7 @@ jobs:
   - features.subset_seed=5
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4696,7 +4696,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4709,7 +4709,7 @@ jobs:
   - features.subset_seed=6
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4728,7 +4728,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4741,7 +4741,7 @@ jobs:
   - features.subset_seed=7
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4760,7 +4760,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4773,7 +4773,7 @@ jobs:
   - features.subset_seed=8
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4792,7 +4792,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4805,7 +4805,7 @@ jobs:
   - features.subset_seed=9
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4824,7 +4824,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4837,7 +4837,7 @@ jobs:
   - features.subset_seed=5
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4856,7 +4856,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4869,7 +4869,7 @@ jobs:
   - features.subset_seed=6
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4888,7 +4888,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4901,7 +4901,7 @@ jobs:
   - features.subset_seed=7
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4920,7 +4920,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4933,7 +4933,7 @@ jobs:
   - features.subset_seed=8
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4952,7 +4952,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4965,7 +4965,7 @@ jobs:
   - features.subset_seed=9
   - --reuse-params
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -4984,7 +4984,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -4999,7 +4999,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5019,7 +5019,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5034,7 +5034,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5054,7 +5054,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5069,7 +5069,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5089,7 +5089,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5104,7 +5104,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5124,7 +5124,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5139,7 +5139,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5159,7 +5159,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5174,7 +5174,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5194,7 +5194,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5209,7 +5209,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5229,7 +5229,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5244,7 +5244,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5264,7 +5264,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5279,7 +5279,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt
@@ -5299,7 +5299,7 @@ jobs:
   lane: gpu
   kind: runner
   args:
-  - exp/Tab_exp/ablations/07_random_subset/run.py
+  - exp/Tab_exp/ablations/baseline/07_random_subset/run.py
   - --seed
   - '42'
   - --target
@@ -5314,7 +5314,7 @@ jobs:
   - --set
   - training.phase2_frac=1.0
   expect:
-    arm: 07_random_subset
+    arm: baseline/07_random_subset
     models:
     - MLP
     - AutoInt

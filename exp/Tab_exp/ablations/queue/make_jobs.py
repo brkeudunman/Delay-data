@@ -22,7 +22,7 @@ A = "exp/Tab_exp/ablations"
 DEEP = "MLP,AutoInt,ResNet,FTTransformer"
 GBDT = "LightGBM,XGBoost,CatBoost"
 LANE_MODELS = {"gpu": DEEP, "cpu": GBDT}
-EXT_ARG = "--set features.extraction_dir=../../shap_huim_extractions/{}/csvs"
+EXT_ARG = "--set features.extraction_dir=../../../shap_huim_extractions/{}/csvs"
 
 # estimates (h) / timeouts (h), from the results.csv timestamps and logs of 02 / 02b:
 # 02b seed 42 (search, 7 models) ~2.0 h; seeds 43/44 ~5 min; p2=1.0 ~30-37 min per seed.
@@ -86,7 +86,7 @@ def script_job(block, jid, lane, args, timeout_h, est_h, skip_if_exists=(), afte
 # ── 1. TODO 5: 2024 cross-year rerun, patterns ranked numerically (01_2024_sorted) ────────
 S24 = "01_2024_sorted"
 three_stage("1_todo5_2024_sorted",
-            [(arm, S24, EXT_ARG.format(S24).split(" ", 1), "") for arm in ("03_shap_plus_huim", "04_huim_only")],
+            [(arm, S24, EXT_ARG.format(S24).split(" ", 1), "") for arm in ("huim/03_shap_plus_huim", "huim/04_huim_only")],
             "abs")
 
 # ── 2. TODO 3: AP backfill on existing predictions ──────────────────────────────────────
@@ -102,14 +102,14 @@ ext_job = script_job("3_todo6_late", "3_todo6_late__extraction__cpu", "cpu",
                                      ("shap_feature_importance.csv", "huim_delay_drivers.csv",
                                       "huim_delay_protectors.csv", "extraction_meta.json")])
 late_ext = EXT_ARG.format(LATE).split(" ", 1)
-three_stage("3_todo6_late", [("01b_baseline_matched_training", "-", [], "")], "late",
-            est_scale={"01b_baseline_matched_training": 1.2})
+three_stage("3_todo6_late", [("baseline/01b_baseline_matched_training", "-", [], "")], "late",
+            est_scale={"baseline/01b_baseline_matched_training": 1.2})
 three_stage("3_todo6_late", [(arm, LATE, late_ext, "") for arm in
-                             ("02_shap_only", "03_shap_plus_huim", "04_huim_only")],
+                             ("shap/02_shap_only", "huim/03_shap_plus_huim", "huim/04_huim_only")],
             "late", requires=[ext_job])
 
 # ── 4. TODO 4: 02b SHAP top-5 (abs; already complete -> verified and skipped) ───────────
-three_stage("4_todo4_02b", [("02b_shap_top5", "02_2020_train", [], "")], "abs")
+three_stage("4_todo4_02b", [("shap/02b_shap_top5", "02_2020_train", [], "")], "abs")
 
 # ── 5. TODO 7: random feature subsets, abs, training seed 42 ────────────────────────────
 # GBDTs: all 10 subsets. Deep models: subsets 0..4 first; 5..9 appended as the lowest-
@@ -120,13 +120,13 @@ for lane, subsets in (("cpu", range(10)), ("gpu", range(5)), ("gpu", range(5, 10
     for k in (10, 5):
         for s in subsets:
             extra = ["--set", f"features.top_n={k}", "--set", f"features.subset_seed={s}"]
-            p01[(k, s)] = runner_job("5_todo7_random", "07_random_subset", lane, 42, 0.1, "abs",
+            p01[(k, s)] = runner_job("5_todo7_random", "baseline/07_random_subset", lane, 42, 0.1, "abs",
                                      f"random_k{k}_s{s}", extra, tag=f"_k{k}_s{s}",
                                      est_scale=0.7 if lane == "gpu" else 1.0)
     for k in (10, 5):
         for s in subsets:
             extra = ["--set", f"features.top_n={k}", "--set", f"features.subset_seed={s}"]
-            jid = runner_job("5_todo7_random", "07_random_subset", lane, 42, 1.0, "abs",
+            jid = runner_job("5_todo7_random", "baseline/07_random_subset", lane, 42, 1.0, "abs",
                              f"random_k{k}_s{s}", extra, after=[p01[(k, s)]], tag=f"_k{k}_s{s}")
 
 # ── separate job file: arm 08 (all features + HUIM) on late ─────────────────────────────
@@ -135,13 +135,13 @@ for lane, subsets in (("cpu", range(10)), ("gpu", range(5)), ("gpu", range(5, 10
 import sys  # noqa: E402
 if sys.argv[1:] == ["08"]:
     jobs.clear()
-    three_stage("8_all_plus_huim_late", [("08_all_plus_huim", LATE, late_ext, "")], "late")
+    three_stage("8_all_plus_huim_late", [("huim/08_all_plus_huim", LATE, late_ext, "")], "late")
     ids = [j["id"] for j in jobs]
     agg = script_job("9_final", "9_final__aggregate__cpu", "cpu", [f"{A}/aggregate.py"],
                      timeout_h=1, est_h=0.1, after=ids)
     pairs = []
-    for a, b in (("03_shap_plus_huim", "01b_baseline_matched_training"), ("03_shap_plus_huim", "02_shap_only"),
-                 ("02_shap_only", "01b_baseline_matched_training"), ("08_all_plus_huim", "01b_baseline_matched_training")):
+    for a, b in (("huim/03_shap_plus_huim", "baseline/01b_baseline_matched_training"), ("huim/03_shap_plus_huim", "shap/02_shap_only"),
+                 ("shap/02_shap_only", "baseline/01b_baseline_matched_training"), ("huim/08_all_plus_huim", "baseline/01b_baseline_matched_training")):
         pairs += ["--pair", a, b]
     pt = script_job("9_final", "9_final__paired_late__cpu", "cpu", [f"{A}/paired_test.py", "--target", "late", *pairs],
                     timeout_h=3, est_h=0.5, after=[agg])

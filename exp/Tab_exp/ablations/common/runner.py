@@ -25,6 +25,7 @@ import gc
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -236,6 +237,17 @@ def _fit_kwargs(t: dict, patience: int, ckpt_dir: str, X_val=None, y_val=None, r
     return kw
 
 
+_EXTRACTIONS_REL = re.compile(r"^(?:\.\./)+shap_huim_extractions/")
+
+
+def _location_free(features: dict) -> dict:
+    """Arms moved from ablations/<arm>/ to ablations/<group>/<arm>/ on 2026-12-15, so their
+    extraction_dir gained one "../". The signature keeps the pre-move spelling
+    ("../../shap_huim_extractions/...") so best_params.json entries stay valid."""
+    return {k: _EXTRACTIONS_REL.sub("../../shap_huim_extractions/", v) if isinstance(v, str) else v
+            for k, v in features.items()}
+
+
 def phase1_signature(cfg: dict, model_name: str, extraction: str, gbdt_grid: dict | None = None) -> str:
     t = cfg["training"]
     keys = ["phase1_frac", "phase1_val_mode", "phase1_val_size", "val_frac", "max_epochs",
@@ -243,7 +255,7 @@ def phase1_signature(cfg: dict, model_name: str, extraction: str, gbdt_grid: dic
             "d_model_options", "n_layers_options", "lr_options"]
     sig = {k: t.get(k) for k in keys}
     sig.update(model=model_name, target=cfg["run"]["target"], phase1_seed=cfg["run"]["phase1_seed"],
-               features=cfg["features"], extraction=extraction, data=cfg["data"],
+               features=_location_free(cfg["features"]), extraction=extraction, data=cfg["data"],
                preprocessing=cfg.get("preprocessing", {}),
                patches={k: t.get(k) for k in ("row_independent_ple", "batch_first_attention")})
     if gbdt_grid is not None:  # only for GBDTs, so existing mambular signatures stay valid

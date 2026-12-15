@@ -7,9 +7,10 @@ import pandas as pd
 
 import colab_merge
 from colab_merge import main, merge_arm, merge_json, merge_results
+from naming import run_folder_name
 
 RUNNER = Path(__file__).resolve().parents[2] / "common" / "runner.py"
-ARM = "03_shap_plus_huim"
+ARM = "huim/03_shap_plus_huim"
 HASH_KEY = "Flight_tab_2020.csv|target=abs|thr=15.0|train<=9|val<=12"
 # Header written by common/runner.py (RESULT_COLUMNS).
 COLUMNS = ["arm", "model", "seed", "target", "phase2_frac", "n_train", "n_val", "n_test",
@@ -41,9 +42,9 @@ def write_json(path: Path, obj):
 
 
 def make_tree(tmp_path: Path, repo_rows, colab_rows):
-    """ablations/<ARM>/ (repo side) and runs/<ARM>/ (Drive side)."""
+    """ablations/<ARM>/ (repo side) and runs/<run folder of ARM>/ (Drive side)."""
     abl, runs = tmp_path / "ablations", tmp_path / "runs"
-    arm_dir, run_dir = abl / ARM, runs / ARM
+    arm_dir, run_dir = abl / ARM, runs / run_folder_name(ARM)
     (arm_dir).mkdir(parents=True)
     (arm_dir / "run.py").write_text("from common.runner import main\n")
     write_csv(arm_dir / "results.csv", repo_rows)

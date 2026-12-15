@@ -1,6 +1,6 @@
 """Run-folder names on Drive <-> arm paths in the repo.
 
-An arm is named by its path relative to exp/Tab_exp/ablations/ ("03_shap_plus_huim",
+An arm is named by its path relative to exp/Tab_exp/ablations/ ("huim/03_shap_plus_huim",
 "followups/09_encoding_swap"). Its Drive run folder is that path with "/" -> "__".
 """
 from pathlib import Path

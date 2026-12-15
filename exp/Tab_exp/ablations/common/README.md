@@ -7,7 +7,7 @@ describes its **feature set**, plus a three-line `run.py` that calls
 `common/check_configs.py` (or a plain `diff`) shows every difference between arms.
 
 ```bash
-uv run python exp/Tab_exp/ablations/03_shap_plus_huim/run.py --seed 42
+uv run python exp/Tab_exp/ablations/huim/03_shap_plus_huim/run.py --seed 42
     [--target abs|late|3class]
     [--models MLP,AutoInt,ResNet,FTTransformer,LightGBM,XGBoost,CatBoost]
     [--reuse-params]                      # skip Phase 1 if best_params.json has a matching entry

@@ -16,7 +16,7 @@ stops the merge before anything is written.
 Run (dry run by default; nothing is written without --apply):
     uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs"
     uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs" --apply
-                 [--arm 03_shap_plus_huim]
+                 [--arm huim/03_shap_plus_huim]
 Merge only after the Colab session has finished and Drive for desktop has synced.
 """
 from __future__ import annotations

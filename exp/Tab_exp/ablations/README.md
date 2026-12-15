@@ -19,21 +19,37 @@ The shared, seeded runner and the library issues it handles are described in
 
 ## Arms
 
+Arms are grouped by method: `ablations/<group>/<arm>/` (list in `common/layout.py`). The
+numbers are kept from the order the arms were run, so reports still call them "02", "10".
+
+| group | what it holds |
+|---|---|
+| `baseline/` | all features (01, 01b) and random subsets (07) |
+| `shap/` | SHAP rankings: MLP (02, 02b), CatBoost (10), XGBoost (11), TabPFN (13) |
+| `huim/` | HUIM pattern arms (03, 04, 08) |
+| `llm/` | LLM-Select rankings (05) and their arms (06, 06.1, 06.2) |
+| `fusion/` | SHAP × LLM rank fusion grid (12) |
+| `followups/` | checks that explain other arms' results (09) |
+
 | folder | feature set | README |
 |---|---|---|
-| `01b_baseline_matched_training` | all raw features — **reference** | [→](01b_baseline_matched_training/README.md) |
-| `01_baseline_all_features` | same features, original (non-comparable) training settings | [→](01_baseline_all_features/README.md) |
-| `02_shap_only` | top-10 SHAP features | [→](02_shap_only/README.md) |
-| `02b_shap_top5` | top-5 SHAP features (same size as the LLM top-5 arms) | [→](02b_shap_top5/README.md) |
-| `03_shap_plus_huim` | top-10 SHAP features + 40 HUIM pattern columns (proposed method) | [→](03_shap_plus_huim/README.md) |
-| `04_huim_only` | HUIM pattern columns only | [→](04_huim_only/README.md) |
-| `05_baseline_100_data` | LLM feature ranking (no training) feeding the 06 arms | [→](05_baseline_100_data/README.md) |
-| `06_llm_top10` | top-10 LLM-selected features | [→](06_llm_top10/README.md) |
-| `06_1_llm_top5_datafree` | top-5 LLM features, prompt without data | [→](06_1_llm_top5_datafree/README.md) |
-| `06_2_llm_top5_datainformed` | top-5 LLM features, prompt with 100 sample rows | [→](06_2_llm_top5_datainformed/README.md) |
-| `07_random_subset` | k = 10 / 5 features drawn at random from the 18 (chance baseline, T2); seed 42, one search per subset | [→](07_random_subset/RESULTS.md) |
-| `08_all_plus_huim` | all features + 40 HUIM pattern columns, run on `late` (T1) | [→](08_all_plus_huim/RESULTS.md) |
-| `followups/` | not ablations: 09 encoding swap (T4), 10 CatBoost check (T3, T6) | [→](followups/README.md) |
+| `baseline/01b_baseline_matched_training` | all raw features — **reference** | [→](baseline/01b_baseline_matched_training/README.md) |
+| `baseline/01_baseline_all_features` | same features, original (non-comparable) training settings | [→](baseline/01_baseline_all_features/README.md) |
+| `shap/02_shap_only` | top-10 SHAP features | [→](shap/02_shap_only/README.md) |
+| `shap/02b_shap_top5` | top-5 SHAP features (same size as the LLM top-5 arms) | [→](shap/02b_shap_top5/README.md) |
+| `huim/03_shap_plus_huim` | top-10 SHAP features + 40 HUIM pattern columns (proposed method) | [→](huim/03_shap_plus_huim/README.md) |
+| `huim/04_huim_only` | HUIM pattern columns only | [→](huim/04_huim_only/README.md) |
+| `llm/05_baseline_100_data` | LLM feature ranking (no training) feeding the 06 arms | [→](llm/05_baseline_100_data/README.md) |
+| `llm/06_llm_top10` | top-10 LLM-selected features | [→](llm/06_llm_top10/README.md) |
+| `llm/06_1_llm_top5_datafree` | top-5 LLM features, prompt without data | [→](llm/06_1_llm_top5_datafree/README.md) |
+| `llm/06_2_llm_top5_datainformed` | top-5 LLM features, prompt with 100 sample rows | [→](llm/06_2_llm_top5_datainformed/README.md) |
+| `baseline/07_random_subset` | k = 10 / 5 features drawn at random from the 18 (chance baseline, T2); seed 42, one search per subset | [→](baseline/07_random_subset/RESULTS.md) |
+| `huim/08_all_plus_huim` | all features + 40 HUIM pattern columns, run on `late` (T1) | [→](huim/08_all_plus_huim/RESULTS.md) |
+| `shap/10_catboost_check` | top-10 by CatBoost's own TreeSHAP; also the tree-cap checks (T3, T6) | [→](shap/10_catboost_check/README.md) |
+| `shap/11_xgb_shap_top10` | top-10 by XGBoost's own TreeSHAP | [→](shap/11_xgb_shap_top10/README.md) |
+| `fusion/12_shap_llm_fusion` | SHAP model × LLM grid, rank-fused top-10s, validation-day screen | [→](fusion/12_shap_llm_fusion/README.md) |
+| `shap/13_tabpfn_shap` | top-10 by TabPFN SHAP; TabPFN as classifier (own Colab notebook) | [→](shap/13_tabpfn_shap/README.md) |
+| `followups/` | not ablations: 09 encoding swap (T4) | [→](followups/README.md) |
 | `representation/` | representation × head on a 50k all-years sample (bake-off, TabFM head) | [→](representation/README.md) |
 | `aggregate/` | generated tables over all arms, paired tests | [→](aggregate/README.md) |
 | `queue/` | job queue that runs all arms / seeds / fractions unattended | [→](queue/README.md) |
@@ -126,7 +142,7 @@ Run from the repository root after downloading the dataset into
 
 ```bash
 A=exp/Tab_exp/ablations
-E24="--set features.extraction_dir=../../shap_huim_extractions/01_2024_sorted/csvs"
+E24="--set features.extraction_dir=../../../shap_huim_extractions/01_2024_sorted/csvs"
 # (01_2024_baseline instead of 01_2024_sorted gives the "lower-ranked patterns" rows)
 
 # 0. optional self-checks of the runner's library patches (print OK / IDENTICAL)
@@ -141,15 +157,15 @@ uv run python $A/05_baseline_100_data/run.py                              # need
 # 2. seed 42: search + final fit for every arm (deep models; add
 #    --models LightGBM,XGBoost,CatBoost for the GBDTs)
 uv run python $A/01b_baseline_matched_training/run.py --seed 42
-for arm in 02_shap_only 03_shap_plus_huim 04_huim_only; do
+for arm in shap/02_shap_only huim/03_shap_plus_huim huim/04_huim_only; do
   uv run python $A/$arm/run.py --seed 42          # 2020-train extraction (default)
   uv run python $A/$arm/run.py --seed 42 $E24     # cross-year check (2024 extraction)
 done
-for arm in 02b_shap_top5 06_llm_top10 06_1_llm_top5_datafree 06_2_llm_top5_datainformed; do
+for arm in shap/02b_shap_top5 llm/06_llm_top10 llm/06_1_llm_top5_datafree llm/06_2_llm_top5_datainformed; do
   uv run python $A/$arm/run.py --seed 42
 done
 uv run python $A/08_all_plus_huim/run.py --seed 42 --target late \
-  --set features.extraction_dir=../../shap_huim_extractions/03_2020_train_late/csvs
+  --set features.extraction_dir=../../../shap_huim_extractions/03_2020_train_late/csvs
 
 # 3. seeds 43, 44 and the all-of-train final fit reuse the stored search:
 #    same commands with  --seed 43 --reuse-params

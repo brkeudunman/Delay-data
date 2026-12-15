@@ -8,7 +8,7 @@
 - Feature lists come from `data_info_<year>.yaml`, not hardcoded.
 
 ## Shared runner (`exp/Tab_exp/ablations/common/`)
-Every arm = `config.yaml` (experiment + features, optional `overrides:`) + a thin `run.py`. Training settings come from `common/base_config.yaml`; check equality with `common/check_configs.py` (only `01_baseline_all_features` has legacy overrides; `01b_baseline_matched_training` is the reference arm).
+Every arm = `config.yaml` (experiment + features, optional `overrides:`) + a thin `run.py`. Training settings come from `common/base_config.yaml`; check equality with `common/check_configs.py` (only `baseline/01_baseline_all_features` has legacy overrides; `baseline/01b_baseline_matched_training` is the reference arm).
 
 - **Phase 1:** 10% of train, `n_iter=10` candidates × `cv=3` StratifiedKFold over `d_model ∈ {64,128,256}`, `n_layers ∈ {2,6,10}`, `lr ∈ {1e-5,1e-4,1e-3}`, selected by `roc_auc`. Each candidate is constructed fresh (`RandomizedSearchCV` + mambular `set_params` silently trained the default config). MLP/ResNet map `n_layers` to `layer_sizes` (+ `num_blocks`). Seeded by `run.phase1_seed` (42) and stored in `best_params.json` with a signature; `--reuse-params` skips Phase 1 for extra seeds.
 - **Phase 2:** best params, `phase2_frac` of train, early stopping on `val_frac` of val, seeded by `--seed`. GPU, `16-mixed`.

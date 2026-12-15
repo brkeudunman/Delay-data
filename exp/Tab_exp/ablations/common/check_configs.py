@@ -5,7 +5,7 @@ and every leaf is compared against the reference arm. Differences under
 `experiment` and `features` are expected (that is what an arm is); anything else
 means the arms are not trained under the same conditions.
 
-    uv run python exp/Tab_exp/ablations/common/check_configs.py [--ref 01b_baseline_matched_training]
+    uv run python exp/Tab_exp/ablations/common/check_configs.py [--ref baseline/01b_baseline_matched_training]
 Exit code 1 if a compared arm differs outside experiment/features.
 """
 import argparse
@@ -16,11 +16,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from common.runner import load_config, parse_args  # noqa: E402
 
-ARMS = ["01_baseline_all_features", "01b_baseline_matched_training", "02_shap_only", "02b_shap_top5",
-        "03_shap_plus_huim", "04_huim_only", "06_llm_top10", "06_1_llm_top5_datafree",
-        "06_2_llm_top5_datainformed", "07_random_subset", "08_all_plus_huim", "followups/09_encoding_swap",
-        "followups/10_catboost_check", "11_xgb_shap_top10",
-        "12_shap_llm_fusion", "13_tabpfn_shap"]
+ARMS = ["baseline/01_baseline_all_features", "baseline/01b_baseline_matched_training", "shap/02_shap_only", "shap/02b_shap_top5",
+        "huim/03_shap_plus_huim", "huim/04_huim_only", "llm/06_llm_top10", "llm/06_1_llm_top5_datafree",
+        "llm/06_2_llm_top5_datainformed", "baseline/07_random_subset", "huim/08_all_plus_huim", "followups/09_encoding_swap",
+        "shap/10_catboost_check", "shap/11_xgb_shap_top10",
+        "fusion/12_shap_llm_fusion", "shap/13_tabpfn_shap"]
 FEATURE_SECTIONS = ("experiment", "features")
 
 
@@ -37,8 +37,8 @@ def flatten(d, prefix=""):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ref", default="01b_baseline_matched_training")
-    ap.add_argument("--expect-legacy", nargs="*", default=["01_baseline_all_features"],
+    ap.add_argument("--ref", default="baseline/01b_baseline_matched_training")
+    ap.add_argument("--expect-legacy", nargs="*", default=["baseline/01_baseline_all_features"],
                     help="arms allowed to differ in training (reported, not failed)")
     a = ap.parse_args()
     root = HERE.parent

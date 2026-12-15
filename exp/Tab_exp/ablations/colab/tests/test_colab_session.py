@@ -87,8 +87,8 @@ def test_copy_side_files_keeps_previous_session(tmp_path, monkeypatch):
     abl = tmp_path / "ablations"
     abl.mkdir()
     (abl / "test_hashes.json").write_text('{"abs": {"test_hash": "a"}}')
-    arm_dir, run_dir = abl / "07_random_subset", tmp_path / "run"
-    arm_dir.mkdir()
+    arm_dir, run_dir = abl / "baseline/07_random_subset", tmp_path / "run"
+    arm_dir.mkdir(parents=True)
     run_dir.mkdir()
     (arm_dir / "subsets.json").write_text('{"random_k5_s0": {"cat": ["A"]}}')
     (run_dir / "subsets.json").write_text('{"random_k5_s3": {"cat": ["B"]}}')
@@ -128,8 +128,8 @@ def test_copy_side_files(tmp_path, monkeypatch):
     (abl / "_ytest").mkdir(parents=True)
     (abl / "test_hashes.json").write_text('{"k": 1}')
     np.save(abl / "_ytest" / "abs__h.npy", np.zeros(2, dtype=np.int8))
-    arm_dir, run_dir = abl / "07_random_subset", tmp_path / "run"
-    arm_dir.mkdir()
+    arm_dir, run_dir = abl / "baseline/07_random_subset", tmp_path / "run"
+    arm_dir.mkdir(parents=True)
     run_dir.mkdir()
     (arm_dir / "subsets.json").write_text('{"random_k5_s0": {}}')
     monkeypatch.setattr(cs, "ABLATIONS_DIR", abl)
