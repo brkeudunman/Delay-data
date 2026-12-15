@@ -41,6 +41,7 @@ ARMS = {
     "all_plus_huim": "08 all features + HUIM",
     "encoding_swap": "09 encoding swap",
     "catboost_shap": "10 CatBoost SHAP top-10",
+    "xgb_shap_top10": "11 XGBoost SHAP top-10",
 }
 # Follow-up analyses: not feature-set ablations but checks that explain results of the arms
 # above (folders in ablations/followups/). Each one is a *different* feature set, never a

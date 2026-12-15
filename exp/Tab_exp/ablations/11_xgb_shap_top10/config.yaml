@@ -1,0 +1,13 @@
+experiment:
+  name: "xgb_shap_top10"
+  description: >
+    Top-10 features by XGBoost's own SHAP ranking (rank.py: XGBoost fit on 2020 train days
+    1-7, exact TreeSHAP mean |SHAP| on all remaining days 8-9 rows, same day protocol as
+    02_2020_train). 02 takes its top-10 from an MLP's SHAP; this arm gives an MLP-independent
+    ranking. XGBoost because it is the one GBDT unaffected by the 2000-tree cap at
+    phase2_frac 1.0 (T6: it early-stops ~1700) and its TreeSHAP is exact and cheap.
+
+features:
+  mode: "llm_only"   # = "top_n rows of a ranked Feature CSV"; extraction = file stem
+  top_n: 10
+  importance_file: "xgboost_shap_ranking.csv"
