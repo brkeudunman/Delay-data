@@ -1,13 +1,14 @@
 # Project targets
 
-What the tabular study must still deliver, as of 2026-12-13. Each target is a research
+What the tabular study must still deliver, as of 2026-12-16. Each target is a research
 question with a **done when** line; tick it only when its results are committed and
 written into `.claude/rules/results-interpretation.md`.
 
-Numbers: 2020, target `abs`, unless noted. Follow-up analyses (09, 10) live in
-`exp/Tab_exp/ablations/followups/`. Source of truth for figures:
-`exp/Tab_exp/ablations/aggregate/ABLATIONS.md`. Arm folders live in
-`exp/Tab_exp/ablations/`.
+Numbers: 2020, target `abs`, unless noted. Arm folders live in
+`exp/Tab_exp/ablations/<group>/` (baseline, shap, huim, llm, fusion, followups); follow-up 09 in
+`followups/`, follow-up 10 in `shap/10_catboost_check/`. Source of truth for figures:
+`exp/Tab_exp/ablations/aggregate/ABLATIONS.md`. How to run arms 11–13: section
+"Running arms 11–13" below.
 
 | ID | target | status |
 |---|---|---|
@@ -17,6 +18,9 @@ Numbers: 2020, target `abs`, unless noted. Follow-up analyses (09, 10) live in
 | T4 | Is the SHAP vs LLM gap about information or about encoding? | answered: encoding |
 | T5 | Fix or exclude the FT-Transformer collapse in arm 03 on `late` | done: excluded |
 | T6 | GBDT results at 1.0 are cut off by the 2000-tree cap | decided: report only (caveat in reports + rules; write-up pending) |
+| T7 | Does XGBoost's own SHAP ranking pick a better top-10 than the MLP's? (arm 11) | answered: better for MLP/ResNet, worse for AutoInt/FT, ≈ for GBDTs |
+| T8 | What does a foundation model's SHAP ranking pick? (arm 13, TabPFN) | built, not run |
+| T9 | Which SHAP model × LLM fusion picks the best top-10? (arm 12) | grid built (qwen columns), new LLMs + full run pending |
 
 ---
 
@@ -92,7 +96,7 @@ At 1.0, CatBoost on the SHAP top-10 scores 0.6559, below the LLM top-10 (0.6745,
 seeds), below all features (0.6768), and above only 2 of 10 random subsets. The other GBDTs
 do not show this.
 
-**Answer (2026-12-06, follow-up `followups/10_catboost_check`, see its README): the training budget.**
+**Answer (2026-12-06, follow-up `shap/10_catboost_check`, see its README): the training budget.**
 The losing runs were tuned in Phase 1 (10 % of train) to lr 0.03 / depth 6, the winner to
 lr 0.1 / depth 8. At lr 0.03 CatBoost on the full split stops at the 2000-tree cap. Refit
 with the same params (seed 42, 1.0), the sets tie: SHAP top-10 0.6774, LLM top-10 0.6759,
@@ -112,7 +116,7 @@ MLP ranking. A SHAP ranking is specific to the model it explains.
 
 Found by T3. `common/gbdt.MAX_ROUNDS` = 2000; Phase 1 (10 % of train) mostly picks lr 0.03,
 which on the full split needs more trees. All features, 01b params, seed 42, 1.0
-(`followups/10_catboost_check/cap_check.py`):
+(`shap/10_catboost_check/cap_check.py`):
 
 | model | cap 2000 | cap 10,000 (trees used) |
 |---|---|---|
@@ -200,6 +204,189 @@ The runner now prints a WARNING when a fit returns constant predictions.
 
 Also found: arm 03 × FT-Transformer × `abs` × 1.0 never had a seed 44 run (main table).
 Run started 2026-12-05 (planned seed, not a replacement).
+
+## Running arms 11–13 (Colab + PC)
+
+Rules for T7–T9:
+
+1. **Colab = deep models** (MLP, AutoInt, ResNet, FTTransformer) on an L4 runtime.
+   **PC = GBDTs** (LightGBM, XGBoost, CatBoost): Colab has only 2 CPU cores.
+2. One Colab session at a time. Never run the same arm with the same settings (same
+   `PHASE2_FRAC` and model) in two places: the merge reports a conflict.
+3. `PHASE2_FRAC = 0.1` and `1.0` never overwrite each other: separate rows, separate files.
+4. After a disconnect, **Run all** again: finished models are skipped.
+5. When a Colab run is done, run the **last cell** (finishes writing to Drive).
+6. Switching runtime mid-run (e.g. T4 → L4): Interrupt, run the last cell, delete the
+   `.running__*` files in the arm's Drive run folder, change runtime, Run all.
+
+Commands run from the repo root. Loops are given for PowerShell (`foreach`) and bash (`for`;
+also for `!` in Claude Code).
+
+**Shared final step after each arm (~5 min): merge, aggregate, commit.**
+
+```bash
+uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs" --arm <group>/<arm>          # dry run
+uv run python exp/Tab_exp/ablations/colab/colab_merge.py "G:/My Drive/aeolus/runs" --arm <group>/<arm> --apply  # write
+uv run python exp/Tab_exp/ablations/aggregate.py                                                                 # -> ABLATIONS.md
+```
+
+A **`best_params conflict`** is harmless when both sides picked the same `params` with the same
+`phase1_sig` (only the CV scores differ in the 4th decimal: hardware). If the chosen `params`
+differ, stop and check before going on (the repo entry is kept). Then commit and push.
+
+Order: **T7 → T8 → T9** (arm 12's grid uses the rankings of arms 11 and 13 as rows).
+
+## T7 — Does XGBoost's own SHAP ranking pick a better top-10 than the MLP's?
+
+**Arm:** `shap/11_xgb_shap_top10` — XGBoost TreeSHAP top-10 (all 254k rows of days 8–9),
+otherwise identical to arm 02. Compared with 02 (MLP-SHAP), 10 (CatBoost-SHAP), 01b (all).
+
+**Status:** training complete 2026-12-16 (42 rows; no collapsed fits).
+- [x] PC, GBDTs at 1.0, seeds 42/43/44
+- [x] Colab, 7 models at 0.1, seeds 42/43/44; merged
+- [x] Colab, deep models at 1.0, seeds 42/43/44 (~1–1.5 h per seed on T4, less on L4).
+  Notebook `exp/Tab_exp/ablations/colab/notebooks/shap__11_xgb_shap_top10.ipynb`:
+
+  ```python
+  SEEDS = [42, 43, 44]
+  MODELS = "MLP,AutoInt,ResNet,FTTransformer"   # no GBDTs: the 1.0 GBDTs ran on the PC
+  PHASE2_FRAC = 1.0
+  REUSE_PARAMS = True
+  ```
+
+- [x] merge (`--arm shap/11_xgb_shap_top10`), aggregate, commit
+- [x] conclusion in the rules file
+
+**Result (11 − 02, seed-paired, AUC):** at 0.1 better for MLP (+0.016 / +0.018 / +0.021;
+0.6232 vs 0.6050, also +0.033 over all features) and ResNet (+0.008 to +0.016); GBDTs +0.001 to
++0.003 on every seed (XGBoost 0.6443 = all features); AutoInt / FT −0.001 to −0.010 (noisy). At
+1.0: XGBoost −0.001 to −0.002 on every seed, LightGBM −0.0005, CatBoost −0.004 (lower bound,
+T6). Deep models at 1.0: MLP 0.6537 vs 0.6252 (+0.021 to +0.035), ResNet 0.6627 vs 0.6469
+(+0.015 to +0.017), both ~+0.05 over all features; AutoInt 0.6498 vs 0.6666 (−0.010 to −0.021) and
+FT-Transformer 0.6461 ± 0.010 vs 0.6741 (−0.018 to −0.038), every seed. So the XGBoost ranking
+suits MLP-type models and hurts the attention models; for GBDTs it is about as good as the MLP
+ranking. Unlike CatBoost (T3), XGBoost's own ranking does not help XGBoost. No top-10 beats
+XGBoost on all features (0.6829).
+
+**Done when:** 42 rows in `results.csv` (7 models × 3 seeds × 2 fractions), the row in
+`ABLATIONS.md` filled, conclusion in the rules file.
+
+## T8 — What does a foundation model's SHAP ranking pick? (TabPFN + SHAP)
+
+**Arm:** `shap/13_tabpfn_shap` — Part A: permutation SHAP of TabPFN's P(delay) (context ≤10k
+rows of days 1–7, 1,000 explained rows of days 8–9) → top-10 → the usual runner arm. Part B
+(optional): TabPFN as the classifier on the MLP-SHAP and TabPFN-SHAP top-10 sets, full test split.
+Own notebook: `exp/Tab_exp/ablations/shap/13_tabpfn_shap/colab_tabpfn_shap.ipynb`.
+
+**Status:** built and tested end-to-end with TabPFN v2 on the PC; no real run yet.
+
+Once, before the first run (~5 min):
+- [ ] Pick **v3** (newer, needs a key) or **v2** (no key, tested). v3: log in at
+  <https://ux.priorlabs.ai>, accept the licence, copy the key from
+  <https://ux.priorlabs.ai/account>, add it as the Colab secret **`TABPFN_TOKEN`** (key icon in
+  the left bar; give the notebook access). Never write the key into a file or notebook.
+- [ ] `MyDrive/aeolus/data/` holds `Flight_tab_2020.csv` and `data_info_2020.yaml`.
+
+Runs:
+- [ ] **Colab, ranking + deep models at 0.1 + Part B** (L4: ranking ~0.5 h, deep models as long
+  as arm 11, Part B ~15 min per set and seed). Parameters (leave the rest):
+
+  ```python
+  MODEL_VERSION = "v3"          # "v2" without a key
+  SEEDS = [42, 43, 44]
+  MODELS = "MLP,AutoInt,ResNet,FTTransformer"
+  PHASE2_FRAC = 0.1
+  RUN_RUNNER = True
+  RUN_PART_B = True             # False if short on time
+  ```
+
+  On an out-of-memory error: `PART_B_BATCH = 20_000`, Run all again.
+- [ ] **Copy the ranking into the repo by hand** (`colab_merge` does not copy it): from
+  `G:/My Drive/aeolus/runs/shap__13_tabpfn_shap/` copy `tabpfn_shap_ranking.csv`,
+  `tabpfn_shap_meta.json`, `tabpfn_shap_values.npz` into `exp/Tab_exp/ablations/shap/13_tabpfn_shap/`.
+  Part B: `tabpfn_classifier/results_tabpfn.csv` → the same folder,
+  `tabpfn_classifier/predictions/*.npy` → its `predictions/` (skip existing files).
+  **Commit and push at once:** the PC GBDTs, the 1.0 Colab run and T9's TabPFN row read it.
+- [ ] **PC, GBDTs at 0.1 and 1.0** (~3–4 h, can run while Colab runs). PowerShell:
+
+  ```powershell
+  foreach ($s in 42,43,44) { uv run python exp/Tab_exp/ablations/shap/13_tabpfn_shap/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params }
+  foreach ($s in 42,43,44) { uv run python exp/Tab_exp/ablations/shap/13_tabpfn_shap/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set training.phase2_frac=1.0 }
+  ```
+
+  bash:
+
+  ```bash
+  for s in 42 43 44; do uv run python exp/Tab_exp/ablations/shap/13_tabpfn_shap/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params; done
+  for s in 42 43 44; do uv run python exp/Tab_exp/ablations/shap/13_tabpfn_shap/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set training.phase2_frac=1.0; done
+  ```
+
+- [ ] **Colab, deep models at 1.0:** same notebook with `PHASE2_FRAC = 1.0`,
+  `RUN_PART_B = False`; keep `RERUN_RANKING = False` (reuses the ranking on Drive).
+- [ ] merge (`--arm shap/13_tabpfn_shap`), aggregate, commit; fill the README's Results section
+
+**Done when:** 42 rows in `results.csv`, `tabpfn_shap_ranking.csv` committed, and (if Part B ran)
+6 rows in `results_tabpfn.csv` (2 sets × 3 seeds). Compare Part B rows only with each other:
+TabPFN sees ≤10k rows, so they are not like-for-like with runner rows.
+
+## T9 — Which SHAP model × LLM fusion picks the best top-10?
+
+**Arm:** `fusion/12_shap_llm_fusion` — rows = the model SHAP explains (MLP, CatBoost, XGBoost,
+TabPFN), columns = the LLM ranking the features (qwen2.5:7b, llama3.1:8b, gemma2:9b,
+mistral:7b), cell = reciprocal-rank fusion (k = 60) top-10. One cell is picked on the
+validation days (XGBoost screen, test days never used), then trained like any arm.
+
+**Status:** grid built with the qwen columns; best cell so far `mlp_shap_2020__qwen2-5-7b_data_free`
+(val AUC 0.6413 vs its SHAP-only set 0.6398; all features 0.6442). See the arm README.
+
+- [ ] **Colab, 3 new LLM rankings** (~30–60 min, T4 is enough, no key):
+  `exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/llm_grid_colab.ipynb`, defaults
+  (`LLM_MODELS = ["llama3.1:8b", "gemma2:9b", "mistral:7b"]`, `VARIANTS = ["data_free"]`,
+  `RUN_SCREENING = False`), Run all.
+- [ ] **Copy by hand** `*.csv`, `*.json`, `raw/` from
+  `G:/My Drive/aeolus/runs/fusion__12_shap_llm_fusion/llm_rankings/` into
+  `exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/llm_rankings/` (create the folder).
+- [ ] **PC, build and screen** (~30–60 min; needs T8's ranking committed for the TabPFN row):
+
+  ```bash
+  uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/build_grid.py
+  uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/build_matrices.py
+  uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/screen_grid.py --seeds 42,43,44
+  ```
+
+- [ ] **Pick a cell** from `fusion/12_shap_llm_fusion/grid/SCREENING.md` (gaps under 2× the seed
+  std are ties). Commit and push `llm_rankings/`, `fused/`, `grid/`, `matrices/`, `figures/`:
+  Colab reads the new `fused/*.csv` from GitHub.
+- [ ] **Full ablation of the cell** (~1 day; `<cell>` = the name without `.csv`).
+  Colab, deep models, `PHASE2_FRAC = 0.1` then `1.0`, notebook
+  `exp/Tab_exp/ablations/colab/notebooks/fusion__12_shap_llm_fusion.ipynb`:
+
+  ```python
+  SEEDS = [42, 43, 44]
+  MODELS = "MLP,AutoInt,ResNet,FTTransformer"
+  EXTRA_SET = ["features.importance_file=fused/<cell>.csv"]
+  ```
+
+  PC, GBDTs. PowerShell:
+
+  ```powershell
+  foreach ($s in 42,43,44) { uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set features.importance_file=fused/<cell>.csv }
+  foreach ($s in 42,43,44) { uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set features.importance_file=fused/<cell>.csv --set training.phase2_frac=1.0 }
+  ```
+
+  bash:
+
+  ```bash
+  for s in 42 43 44; do uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set features.importance_file=fused/<cell>.csv; done
+  for s in 42 43 44; do uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py --seed $s --models LightGBM,XGBoost,CatBoost --reuse-params --set features.importance_file=fused/<cell>.csv --set training.phase2_frac=1.0; done
+  ```
+
+- [ ] merge (`--arm fusion/12_shap_llm_fusion`), `build_matrices.py` again (adds the cell's row to
+  the AUC matrix), aggregate, commit
+
+**Done when:** 42 rows for the chosen cell in `results.csv`, its row in `matrices/MATRICES.md`
+filled, and the cell compared seed-paired with its SHAP row (02/10/11/13) and LLM column (06);
+GBDTs at 1.0 compared on XGBoost only (T6).
 
 ---
 

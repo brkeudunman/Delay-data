@@ -37,6 +37,10 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
 - **SHAP rankings are model-specific (follow-up 10, T3):** CatBoost's own TreeSHAP top-10 (indices
   first) gives CatBoost 0.6450 at 0.1, +0.008 over the MLP ranking and level with all
   features; LightGBM / XGBoost do slightly better with the MLP ranking.
+- **XGBoost's SHAP ranking (arm 11, T7):** its TreeSHAP top-10 beats the MLP-SHAP top-10 for
+  MLP / ResNet (0.1: +0.018 / +0.011; 1.0: +0.029 / +0.016, every seed; ~+0.05 over all features
+  at 1.0) but loses for AutoInt / FT (1.0: −0.017 / −0.028). GBDTs: +0.002 at 0.1, XGBoost −0.001
+  at 1.0. A model's own SHAP ranking is not generally best for that model (CatBoost yes, XGBoost no).
 - **GBDT tree cap at 1.0 (T6, decided 2026-12-13: reported, not rerun):** `gbdt.MAX_ROUNDS`
   = 2000 cuts off LightGBM and CatBoost on the full split (lr 0.03, the usual Phase-1 pick,
   and even lr 0.1 CatBoost reached 1995): all features seed 42, LightGBM 0.6682 → 0.6763
