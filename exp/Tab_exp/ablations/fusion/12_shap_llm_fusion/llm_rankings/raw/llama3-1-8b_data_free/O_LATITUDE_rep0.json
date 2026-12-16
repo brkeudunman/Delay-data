@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 0,
+  "score": 0.02,
+  "reasoning": "Latitude has some weak correlation with regional weather patterns, but its impact on flight delays is minimal compared to other factors like airline operations and air traffic control.",
+  "raw": "{\"score\": 0.02, \"reasoning\": \"Latitude has some weak correlation with regional weather patterns, but its impact on flight delays is minimal compared to other factors like airline operations and air traffic control.\"}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 1,
+  "score": 0.1,
+  "reasoning": "Origin longitude offers limited predictive power compared to other factors like weather or schedule constraints.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Origin longitude offers limited predictive power compared to other factors like weather or schedule constraints.\"}",
+  "model": "gemma2:9b"
+}

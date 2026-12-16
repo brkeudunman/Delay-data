@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "The day of the month itself is unlikely to be a strong predictor of delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"The day of the month itself is unlikely to be a strong predictor of delays.\"}",
+  "model": "gemma2:9b"
+}

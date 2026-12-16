@@ -1,0 +1,8 @@
+{
+  "feature": "D_WSPD",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Strong correlation with flight delays due to wind affecting aircraft takeoff and landing.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Strong correlation with flight delays due to wind affecting aircraft takeoff and landing.\"}",
+  "model": "mistral:7b"
+}

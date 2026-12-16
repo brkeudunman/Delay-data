@@ -1,0 +1,20 @@
+Feature,LLM_Score,LLM_Score_std,Reasoning
+CRS_ARR_TIME_MIN,0.9,0.04082482904638629,Predictable relationship between scheduled arrival time and actual delay
+CRS_DEP_TIME_MIN,0.7833333333333333,0.023570226039551608,"Departure time inherits upstream delays, making it highly predictive of flight delays."
+ORIGIN_INDEX,0.7666666666666666,0.04714045207910321,Airport congestion and baseline delay rates significantly impact flight delays.
+O_PRCP,0.7666666666666666,0.047140452079103216,High precipitation at the origin airport can significantly increase the likelihood of flight delays due to bad weather conditions.
+D_WSPD,0.7666666666666666,0.047140452079103216,Strong correlation with flight delays due to wind affecting aircraft's landing and takeoff
+OP_CARRIER,0.75,0.04082482904638634,Airline's on-time performance varies significantly
+O_WSPD,0.7333333333333334,0.047140452079103216,High wind speeds at the origin airport can significantly impact flight departures
+FL_WEEK,0.6333333333333333,0.04714045207910316,"Weekdays generally have higher traffic than weekends, influencing flight delays due to increased demand."
+DEST_INDEX,0.6333333333333333,0.04714045207910316,Different airports have varying degrees of congestion and slot constraints which can affect flight delays.
+CRS_ELAPSED_TIME,0.6,0.08164965809277258,"Longer flights have a higher probability of encountering delays due to various factors such as weather conditions, air traffic congestion, or maintenance issues."
+D_PRCP,0.4333333333333333,0.1247219128924647,"Historically, precipitation at the destination airport can impact flight operations and increase the likelihood of delays."
+O_TEMP,0.4000000000000001,0.08164965809277261,"Weather conditions can affect flight delays, and air temperature may have a correlation with certain weather phenomena."
+D_TEMP,0.39999999999999997,0.08164965809277261,"Temperature can affect aircraft performance and ground conditions, but its impact may not be as significant as other factors like weather events or air traffic control."
+FL_DAY,0.2333333333333333,0.04714045207910316,"Historically, day of the month may have some impact on air traffic demand but not as significant as other factors like weather or schedule congestion."
+O_LATITUDE,0.13333333333333333,0.04714045207910317,"Geographic location may have some influence on weather patterns, but other factors like air traffic control, maintenance, and aircraft type are more significant predictors of flight delays."
+O_LONGITUDE,0.10000000000000002,1.3877787807814457e-17,"Longitude can slightly influence flight patterns due to regional factors, but it's not a strong predictor of delays as many other factors such as weather conditions, air traffic control, and aircraft maintenance play a more significant role."
+D_LATITUDE,0.08333333333333333,0.023570226039551584,Latitude of the destination may have minimal direct impact on flight delays as it does not affect weather conditions or air traffic control patterns.
+D_LONGITUDE,0.08333333333333333,0.023570226039551584,Longitude is geographical information and may have minimal direct impact on flight delays.
+OP_CARRIER_FL_NUM,0.06666666666666667,0.04714045207910317,Little predictive signal as it is primarily an identifier and not directly related to flight delays.

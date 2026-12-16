@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 2,
+  "score": 0.58,
+  "reasoning": "Wind speed at the origin airport has a moderate impact on flight delays due to its effect on ground operations.",
+  "raw": "{\n  \"score\": 0.58,\n  \"reasoning\": \"Wind speed at the origin airport has a moderate impact on flight delays due to its effect on ground operations.\"\n}",
+  "model": "llama3.1:8b"
+}

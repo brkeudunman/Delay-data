@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "Geographic location may have minimal direct impact on flight delays, but could indirectly influence through factors like weather patterns or air traffic control zones.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Geographic location may have minimal direct impact on flight delays, but could indirectly influence through factors like weather patterns or air traffic control zones.\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Latitude provides some regional information but is not directly tied to flight delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Latitude provides some regional information but is not directly tied to flight delays.\"}",
+  "model": "gemma2:9b"
+}

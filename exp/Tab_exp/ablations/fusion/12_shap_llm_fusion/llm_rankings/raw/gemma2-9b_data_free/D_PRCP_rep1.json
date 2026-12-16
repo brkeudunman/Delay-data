@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 1,
+  "score": 0.65,
+  "reasoning": "Precipitation at the destination can directly impact landing and ground operations.",
+  "raw": "{\"score\": 0.65, \"reasoning\": \"Precipitation at the destination can directly impact landing and ground operations.\"}",
+  "model": "gemma2:9b"
+}

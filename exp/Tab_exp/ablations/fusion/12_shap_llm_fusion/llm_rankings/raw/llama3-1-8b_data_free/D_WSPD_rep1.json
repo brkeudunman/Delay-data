@@ -1,0 +1,8 @@
+{
+  "feature": "D_WSPD",
+  "rep": 1,
+  "score": 0.28,
+  "reasoning": "Wind speed is somewhat predictive of flight delays, but its impact is relatively minor compared to other factors such as departure time and weather conditions.",
+  "raw": "{\n  \"score\": 0.28,\n  \"reasoning\": \"Wind speed is somewhat predictive of flight delays, but its impact is relatively minor compared to other factors such as departure time and weather conditions.\"\n}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 1,
+  "score": 0.12,
+  "reasoning": "Precipitation near arrival is weakly correlated with flight delays, but its impact is often overshadowed by other factors.",
+  "raw": "{\n  \"score\": 0.12,\n  \"reasoning\": \"Precipitation near arrival is weakly correlated with flight delays, but its impact is often overshadowed by other factors.\"\n}",
+  "model": "llama3.1:8b"
+}

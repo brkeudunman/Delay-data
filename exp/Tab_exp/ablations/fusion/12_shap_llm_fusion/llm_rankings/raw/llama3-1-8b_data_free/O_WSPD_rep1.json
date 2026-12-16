@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 1,
+  "score": 0.58,
+  "reasoning": "Wind speeds at the origin airport significantly impact flight delays, particularly during departure.",
+  "raw": "{\"score\": 0.58, \"reasoning\": \"Wind speeds at the origin airport significantly impact flight delays, particularly during departure.\"}",
+  "model": "llama3.1:8b"
+}

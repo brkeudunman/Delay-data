@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Scheduled arrival time is unlikely to directly influence delay probability.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Scheduled arrival time is unlikely to directly influence delay probability.\"}",
+  "model": "gemma2:9b"
+}

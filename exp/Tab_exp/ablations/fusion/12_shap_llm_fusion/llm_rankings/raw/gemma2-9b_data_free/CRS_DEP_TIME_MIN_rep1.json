@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 1,
+  "score": 0.65,
+  "reasoning": "Later departure times tend to have a higher probability of accumulating delays.",
+  "raw": "{\"score\": 0.65, \"reasoning\": \"Later departure times tend to have a higher probability of accumulating delays.\"}",
+  "model": "gemma2:9b"
+}

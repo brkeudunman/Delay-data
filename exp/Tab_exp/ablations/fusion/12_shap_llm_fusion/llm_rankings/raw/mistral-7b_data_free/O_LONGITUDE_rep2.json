@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "Longitude can potentially indicate region or timezone, but its impact on flight delays may be minimal compared to other factors like weather conditions, air traffic control, etc.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Longitude can potentially indicate region or timezone, but its impact on flight delays may be minimal compared to other factors like weather conditions, air traffic control, etc.\"}",
+  "model": "mistral:7b"
+}

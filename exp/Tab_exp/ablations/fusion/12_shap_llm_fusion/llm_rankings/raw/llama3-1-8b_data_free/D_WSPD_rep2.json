@@ -1,0 +1,8 @@
+{
+  "feature": "D_WSPD",
+  "rep": 2,
+  "score": 0.28,
+  "reasoning": "Wind speed at the destination airport has a moderate relationship with flight delays due to its influence on air traffic control and ground handling but is not strongly predictive of delay magnitude.",
+  "raw": "{\"score\": 0.28, \"reasoning\": \"Wind speed at the destination airport has a moderate relationship with flight delays due to its influence on air traffic control and ground handling but is not strongly predictive of delay magnitude.\"}",
+  "model": "llama3.1:8b"
+}

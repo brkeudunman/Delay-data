@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 2,
+  "score": 0.2,
+  "reasoning": "Historically, day of the month may not have a significant impact on flight delays due to factors such as constant demand and air traffic control.",
+  "raw": "{\"score\": 0.2, \"reasoning\": \"Historically, day of the month may not have a significant impact on flight delays due to factors such as constant demand and air traffic control.\"}",
+  "model": "mistral:7b"
+}

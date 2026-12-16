@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Little predictive signal as it is primarily an identifier and not directly related to flight delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Little predictive signal as it is primarily an identifier and not directly related to flight delays.\"}",
+  "model": "mistral:7b"
+}

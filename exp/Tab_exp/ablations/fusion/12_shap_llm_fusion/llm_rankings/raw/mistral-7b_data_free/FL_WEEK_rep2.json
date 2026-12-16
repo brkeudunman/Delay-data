@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 2,
+  "score": 0.6,
+  "reasoning": "Weekdays generally have higher traffic and more flights compared to weekends, increasing the likelihood of delays due to increased demand.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Weekdays generally have higher traffic and more flights compared to weekends, increasing the likelihood of delays due to increased demand.\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 1,
+  "score": 0.85,
+  "reasoning": "Scheduled arrival closely correlates with actual arrival times, impacting delay predictions.",
+  "raw": "{\"score\": 0.85, \"reasoning\": \"Scheduled arrival closely correlates with actual arrival times, impacting delay predictions.\"}",
+  "model": "mistral:7b"
+}

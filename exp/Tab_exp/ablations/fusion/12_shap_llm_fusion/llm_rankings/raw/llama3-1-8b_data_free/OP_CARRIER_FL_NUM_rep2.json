@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 2,
+  "score": 0.0,
+  "reasoning": "Flight numbers are primarily identifiers and carry little to no predictive signal.",
+  "raw": "{\"score\": 0, \"reasoning\": \"Flight numbers are primarily identifiers and carry little to no predictive signal.\"}",
+  "model": "llama3.1:8b"
+}

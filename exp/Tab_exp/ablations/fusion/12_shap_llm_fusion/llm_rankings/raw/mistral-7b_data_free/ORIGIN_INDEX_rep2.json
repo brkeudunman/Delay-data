@@ -1,0 +1,8 @@
+{
+  "feature": "ORIGIN_INDEX",
+  "rep": 2,
+  "score": 0.7,
+  "reasoning": "Origins with higher congestion or delay rates tend to cause more flight delays.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Origins with higher congestion or delay rates tend to cause more flight delays.\"}",
+  "model": "mistral:7b"
+}

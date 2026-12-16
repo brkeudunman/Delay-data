@@ -1,0 +1,8 @@
+{
+  "feature": "O_PRCP",
+  "rep": 0,
+  "score": 0.85,
+  "reasoning": "Precipitation at the origin airport directly impacts flight departures.",
+  "raw": "{\"score\": 0.85, \"reasoning\": \"Precipitation at the origin airport directly impacts flight departures.\"}",
+  "model": "gemma2:9b"
+}

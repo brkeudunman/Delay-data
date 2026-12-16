@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 0,
+  "score": 0.6,
+  "reasoning": "Different airports have varying degrees of congestion and slot constraints which can affect flight delays.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Different airports have varying degrees of congestion and slot constraints which can affect flight delays.\"}",
+  "model": "mistral:7b"
+}

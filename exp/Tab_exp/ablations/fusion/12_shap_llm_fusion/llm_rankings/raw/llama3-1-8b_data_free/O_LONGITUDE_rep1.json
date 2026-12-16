@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 1,
+  "score": 0.13,
+  "reasoning": "While regional differences in flight schedules might influence delays, longitude is not strongly correlated with domestic US flight delays.",
+  "raw": "{\n  \"score\": 0.13,\n  \"reasoning\": \"While regional differences in flight schedules might influence delays, longitude is not strongly correlated with domestic US flight delays.\"\n}",
+  "model": "llama3.1:8b"
+}

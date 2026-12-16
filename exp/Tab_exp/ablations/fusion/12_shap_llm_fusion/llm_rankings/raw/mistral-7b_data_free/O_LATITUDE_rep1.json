@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 1,
+  "score": 0.2,
+  "reasoning": "While latitude might have some regional climate-related influence on flight delays, it is less directly predictive compared to other features like weather conditions or airport congestion.",
+  "raw": "{\"score\": 0.2, \"reasoning\": \"While latitude might have some regional climate-related influence on flight delays, it is less directly predictive compared to other features like weather conditions or airport congestion.\"}",
+  "model": "mistral:7b"
+}

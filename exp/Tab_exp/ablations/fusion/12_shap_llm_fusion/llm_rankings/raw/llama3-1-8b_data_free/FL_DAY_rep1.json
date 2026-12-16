@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 1,
+  "score": 0.2,
+  "reasoning": "Scheduled day of the month has some association with seasonal and weekly patterns, but its impact is relatively weak compared to other factors.",
+  "raw": "{\n  \"score\": 0.2,\n  \"reasoning\": \"Scheduled day of the month has some association with seasonal and weekly patterns, but its impact is relatively weak compared to other factors.\"\n}",
+  "model": "llama3.1:8b"
+}

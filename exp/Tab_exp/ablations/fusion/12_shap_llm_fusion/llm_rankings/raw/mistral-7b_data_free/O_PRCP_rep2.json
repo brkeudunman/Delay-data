@@ -1,0 +1,8 @@
+{
+  "feature": "O_PRCP",
+  "rep": 2,
+  "score": 0.8,
+  "reasoning": "Heavy precipitation at the origin airport can significantly increase the likelihood of flight delays due to ground operations and takeoff/landing issues.",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Heavy precipitation at the origin airport can significantly increase the likelihood of flight delays due to ground operations and takeoff/landing issues.\"}",
+  "model": "mistral:7b"
+}

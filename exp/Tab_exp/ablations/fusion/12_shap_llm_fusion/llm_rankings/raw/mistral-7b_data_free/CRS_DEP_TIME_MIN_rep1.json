@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 1,
+  "score": 0.75,
+  "reasoning": "Late scheduled departures are more likely to experience delays due to accumulated upstream delays.",
+  "raw": "{\"score\": 0.75, \"reasoning\": \"Late scheduled departures are more likely to experience delays due to accumulated upstream delays.\"}",
+  "model": "mistral:7b"
+}

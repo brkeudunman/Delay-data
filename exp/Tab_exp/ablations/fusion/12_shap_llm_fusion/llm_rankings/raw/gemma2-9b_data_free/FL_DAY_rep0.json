@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "While flights may have slight variations by day, it's unlikely to be a strong predictor of delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"While flights may have slight variations by day, it's unlikely to be a strong predictor of delays.\"}",
+  "model": "gemma2:9b"
+}

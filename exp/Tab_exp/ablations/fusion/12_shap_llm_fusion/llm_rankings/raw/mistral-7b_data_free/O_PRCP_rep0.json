@@ -1,0 +1,8 @@
+{
+  "feature": "O_PRCP",
+  "rep": 0,
+  "score": 0.8,
+  "reasoning": "High precipitation at the origin airport can significantly increase the likelihood of flight delays due to bad weather conditions.",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"High precipitation at the origin airport can significantly increase the likelihood of flight delays due to bad weather conditions.\"}",
+  "model": "mistral:7b"
+}

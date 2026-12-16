@@ -1,0 +1,8 @@
+{
+  "feature": "D_LONGITUDE",
+  "rep": 0,
+  "score": 0.0,
+  "reasoning": "Longitude is unlikely to directly influence flight delays.",
+  "raw": "{\"score\": 0.0, \"reasoning\": \"Longitude is unlikely to directly influence flight delays.\"}",
+  "model": "gemma2:9b"
+}

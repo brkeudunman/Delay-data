@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 1,
+  "score": 0.08,
+  "reasoning": "Latitude, while related to climate and weather patterns, has limited direct impact on short-term flight delays within the contiguous US.",
+  "raw": "{\n  \"score\": 0.08,\n  \"reasoning\": \"Latitude, while related to climate and weather patterns, has limited direct impact on short-term flight delays within the contiguous US.\"\n}",
+  "model": "llama3.1:8b"
+}

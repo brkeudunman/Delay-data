@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 0,
+  "score": 0.6,
+  "reasoning": "Temperature can influence flight schedules due to its impact on aircraft performance.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Temperature can influence flight schedules due to its impact on aircraft performance.\"}",
+  "model": "gemma2:9b"
+}

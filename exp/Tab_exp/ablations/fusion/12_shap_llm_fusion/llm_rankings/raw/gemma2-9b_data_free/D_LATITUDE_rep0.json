@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Latitude itself is unlikely to directly influence flight delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Latitude itself is unlikely to directly influence flight delays.\"}",
+  "model": "gemma2:9b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 2,
+  "score": 0.75,
+  "reasoning": "Destination airport characteristics can significantly influence arrival delays.",
+  "raw": "{\"score\": 0.75, \"reasoning\": \"Destination airport characteristics can significantly influence arrival delays.\"}",
+  "model": "gemma2:9b"
+}

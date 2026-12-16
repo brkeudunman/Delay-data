@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 2,
+  "score": 0.7,
+  "reasoning": "High winds can significantly impact takeoff and taxi times",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"High winds can significantly impact takeoff and taxi times\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 1,
+  "score": 0.56,
+  "reasoning": "Air temperature can influence flight delays due to its impact on air traffic control decisions and potential effects on aircraft performance.",
+  "raw": "{\n  \"score\": 0.56,\n  \"reasoning\": \"Air temperature can influence flight delays due to its impact on air traffic control decisions and potential effects on aircraft performance.\"\n}",
+  "model": "llama3.1:8b"
+}

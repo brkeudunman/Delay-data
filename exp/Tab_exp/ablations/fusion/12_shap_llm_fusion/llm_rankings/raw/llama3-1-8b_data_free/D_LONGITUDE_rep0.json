@@ -1,0 +1,8 @@
+{
+  "feature": "D_LONGITUDE",
+  "rep": 0,
+  "score": 0.03,
+  "reasoning": "While longitude can affect local weather patterns, its impact on US domestic flight delays is minimal and largely indirect.",
+  "raw": "{\"score\": 0.03, \"reasoning\": \"While longitude can affect local weather patterns, its impact on US domestic flight delays is minimal and largely indirect.\"}",
+  "model": "llama3.1:8b"
+}

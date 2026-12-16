@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Longer flights are more likely to experience delays due to accumulated time.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Longer flights are more likely to experience delays due to accumulated time.\"}",
+  "model": "gemma2:9b"
+}

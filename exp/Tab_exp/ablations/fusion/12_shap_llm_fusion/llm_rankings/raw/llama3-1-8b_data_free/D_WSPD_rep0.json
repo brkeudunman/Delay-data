@@ -1,0 +1,8 @@
+{
+  "feature": "D_WSPD",
+  "rep": 0,
+  "score": 0.55,
+  "reasoning": "Wind speed at the destination airport has a moderate impact on flight delays, as strong winds can cause aircraft to experience turbulence or require additional time to land safely.",
+  "raw": "{\n  \"score\": 0.55,\n  \"reasoning\": \"Wind speed at the destination airport has a moderate impact on flight delays, as strong winds can cause aircraft to experience turbulence or require additional time to land safely.\"\n}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "High wind speeds at the origin can significantly impact departure times.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"High wind speeds at the origin can significantly impact departure times.\"}",
+  "model": "gemma2:9b"
+}

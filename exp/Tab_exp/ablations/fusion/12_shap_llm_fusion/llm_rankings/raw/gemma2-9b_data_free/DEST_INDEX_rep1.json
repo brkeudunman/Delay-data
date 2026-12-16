@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 1,
+  "score": 0.8,
+  "reasoning": "Different airports have varying arrival patterns and congestion levels.",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Different airports have varying arrival patterns and congestion levels.\"}",
+  "model": "gemma2:9b"
+}

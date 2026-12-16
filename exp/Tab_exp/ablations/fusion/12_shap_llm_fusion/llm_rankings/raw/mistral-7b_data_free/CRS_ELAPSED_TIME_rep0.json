@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "Longer flights have a higher probability of encountering delays due to various factors such as weather conditions, air traffic congestion, or maintenance issues.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Longer flights have a higher probability of encountering delays due to various factors such as weather conditions, air traffic congestion, or maintenance issues.\"}",
+  "model": "mistral:7b"
+}

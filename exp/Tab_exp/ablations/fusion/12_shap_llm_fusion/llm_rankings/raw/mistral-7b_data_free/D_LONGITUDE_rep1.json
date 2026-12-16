@@ -1,0 +1,8 @@
+{
+  "feature": "D_LONGITUDE",
+  "rep": 1,
+  "score": 0.05,
+  "reasoning": "Longitude generally does not have a direct impact on flight delays, but it could indirectly influence weather conditions in certain geographical regions.",
+  "raw": "{\"score\": 0.05, \"reasoning\": \"Longitude generally does not have a direct impact on flight delays, but it could indirectly influence weather conditions in certain geographical regions.\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 2,
+  "score": 0.5,
+  "reasoning": "Weather conditions can impact flight delays, but air temperature alone may not be a strong predictor of absolute arrival delay.",
+  "raw": "{\"score\": 0.5, \"reasoning\": \"Weather conditions can impact flight delays, but air temperature alone may not be a strong predictor of absolute arrival delay.\"}",
+  "model": "mistral:7b"
+}

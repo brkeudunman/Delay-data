@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 0,
+  "score": 0.9,
+  "reasoning": "Predictable relationship between scheduled arrival time and actual delay",
+  "raw": "{\"score\": 0.9, \"reasoning\": \"Predictable relationship between scheduled arrival time and actual delay\"}",
+  "model": "mistral:7b"
+}

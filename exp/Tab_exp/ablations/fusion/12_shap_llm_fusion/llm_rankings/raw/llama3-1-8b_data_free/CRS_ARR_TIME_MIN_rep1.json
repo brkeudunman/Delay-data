@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 1,
+  "score": 0.8,
+  "reasoning": "While not a direct predictor of delays, scheduled arrival time is closely related to other factors that contribute to flight delay risk.",
+  "raw": "{\n  \"score\": 0.8,\n  \"reasoning\": \"While not a direct predictor of delays, scheduled arrival time is closely related to other factors that contribute to flight delay risk.\"\n}",
+  "model": "llama3.1:8b"
+}

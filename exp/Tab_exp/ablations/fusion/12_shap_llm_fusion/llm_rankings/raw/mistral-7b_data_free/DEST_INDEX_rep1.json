@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Variation in arrival congestion between airports can significantly impact flight delays",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Variation in arrival congestion between airports can significantly impact flight delays\"}",
+  "model": "mistral:7b"
+}

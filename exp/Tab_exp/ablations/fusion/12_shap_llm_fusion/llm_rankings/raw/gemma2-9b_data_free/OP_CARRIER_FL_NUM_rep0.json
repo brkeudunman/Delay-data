@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 0,
+  "score": 0.0,
+  "reasoning": "Flight numbers primarily identify routes and lack predictive power for delays.",
+  "raw": "{\"score\": 0.0, \"reasoning\": \"Flight numbers primarily identify routes and lack predictive power for delays.\"}",
+  "model": "gemma2:9b"
+}

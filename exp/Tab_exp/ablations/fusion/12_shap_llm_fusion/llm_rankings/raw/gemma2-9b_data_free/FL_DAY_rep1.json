@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 1,
+  "score": 0.05,
+  "reasoning": "The day of the month likely has a small influence on flight delays due to factors like staffing and demand variations.",
+  "raw": "{\"score\": 0.05, \"reasoning\": \"The day of the month likely has a small influence on flight delays due to factors like staffing and demand variations.\"}",
+  "model": "gemma2:9b"
+}

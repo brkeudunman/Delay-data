@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 2,
+  "score": 0.78,
+  "reasoning": "Scheduled departure time is a strong predictor of flight delay due to its relationship with accumulated upstream delays.",
+  "raw": "{\n  \"score\": 0.78,\n  \"reasoning\": \"Scheduled departure time is a strong predictor of flight delay due to its relationship with accumulated upstream delays.\"\n}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 2,
+  "score": 0.52,
+  "reasoning": "FL_WEEK is moderately predictive as it captures underlying differences in passenger demand and flight schedules across weekdays.",
+  "raw": "{\"score\": 0.52, \"reasoning\": \"FL_WEEK is moderately predictive as it captures underlying differences in passenger demand and flight schedules across weekdays.\"}",
+  "model": "llama3.1:8b"
+}

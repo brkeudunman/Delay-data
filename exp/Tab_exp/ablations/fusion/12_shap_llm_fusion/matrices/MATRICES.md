@@ -4,13 +4,14 @@ Written by `build_matrices.py`; do not edit by hand. Interpretation: `README.md`
 
 Feature universe (18): Datasets/Aeolus/Flight_Tab/Tab/data_info_2020.yaml minus ['FLIGHTS', 'FL_DAY', 'FL_MONTH', 'FL_YEAR'].
 
-Rankers: MLP-SHAP 2020, MLP-SHAP 2024, CatBoost-SHAP, XGBoost-SHAP, qwen2.5:7b data-free, qwen2.5:7b data-informed. Rank = row position in the ranker's CSV after restricting it to the universe (the order the runner's `head(top_n)` uses).
+Rankers: MLP-SHAP 2020, MLP-SHAP 2024, CatBoost-SHAP, XGBoost-SHAP, TabPFN-SHAP, qwen2.5:7b data-free, qwen2.5:7b data-informed, gemma2:9b data-free, llama3.1:8b data-free, mistral:7b data-free. Rank = row position in the ranker's CSV after restricting it to the universe (the order the runner's `head(top_n)` uses).
 
 - MLP-SHAP 2024: dropped (not selectable) ['FL_DAY']
 - qwen2.5:7b data-free: dropped (not selectable) ['FL_DAY']
 - qwen2.5:7b data-informed: dropped (not selectable) ['FL_DAY']
-
-- skipped: ranker TabPFN-SHAP skipped: exp/Tab_exp/ablations/shap/13_tabpfn_shap/tabpfn_shap_ranking.csv does not exist (yet)
+- gemma2:9b data-free: dropped (not selectable) ['FL_DAY']
+- llama3.1:8b data-free: dropped (not selectable) ['FL_DAY']
+- mistral:7b data-free: dropped (not selectable) ['FL_DAY']
 
 ## Fused ranking (RRF, k = 60: 1 x MLP-SHAP 2020 + 1 x qwen2.5:7b data-free)
 
@@ -45,62 +46,74 @@ Rankers: MLP-SHAP 2020, MLP-SHAP 2024, CatBoost-SHAP, XGBoost-SHAP, qwen2.5:7b d
 
 ## Rank matrix
 
-| Feature | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | RRF fusion.yaml |
-|---|---|---|---|---|---|---|---|
-| O_LONGITUDE | 1 | 1 | 6 | 3 | 15 | 15 | 6 |
-| O_LATITUDE | 2 | 7 | 9 | 2 | 11 | 12 | 4 |
-| CRS_ELAPSED_TIME | 3 | 3 | 4 | 1 | 8 | 1 | 2 |
-| O_TEMP | 4 | 4 | 5 | 6 | 13 | 13 | 8 |
-| D_LONGITUDE | 5 | 9 | 11 | 5 | 17 | 17 | 11 |
-| D_LATITUDE | 6 | 15 | 16 | 7 | 16 | 16 | 12 |
-| DEST_INDEX | 7 | 14 | 2 | 14 | 6 | 6 | 5 |
-| ORIGIN_INDEX | 8 | 10 | 1 | 12 | 1 | 2 | 1 |
-| O_WSPD | 9 | 11 | 15 | 15 | 3 | 10 | 3 |
-| CRS_DEP_TIME_MIN | 10 | 6 | 8 | 8 | 5 | 8 | 7 |
-| OP_CARRIER_FL_NUM | 11 | 5 | 7 | 13 | 18 | 18 | 18 |
-| D_TEMP | 12 | 13 | 14 | 9 | 12 | 14 | 15 |
-| D_WSPD | 13 | 17 | 13 | 16 | 14 | 11 | 17 |
-| CRS_ARR_TIME_MIN | 14 | 8 | 12 | 11 | 9 | 3 | 14 |
-| FL_WEEK | 15 | 18 | 10 | 10 | 7 | 5 | 13 |
-| OP_CARRIER | 16 | 2 | 3 | 4 | 4 | 9 | 10 |
-| D_PRCP | 17 | 16 | 18 | 17 | 10 | 7 | 16 |
-| O_PRCP | 18 | 12 | 17 | 18 | 2 | 4 | 9 |
+| Feature | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | TabPFN-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | gemma2:9b data-free | llama3.1:8b data-free | mistral:7b data-free | RRF fusion.yaml |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| O_LONGITUDE | 1 | 1 | 6 | 3 | 2 | 15 | 15 | 15 | 13 | 15 | 6 |
+| O_LATITUDE | 2 | 7 | 9 | 2 | 4 | 11 | 12 | 14 | 16 | 14 | 4 |
+| CRS_ELAPSED_TIME | 3 | 3 | 4 | 1 | 1 | 8 | 1 | 9 | 4 | 10 | 2 |
+| O_TEMP | 4 | 4 | 5 | 6 | 5 | 13 | 13 | 10 | 9 | 12 | 8 |
+| D_LONGITUDE | 5 | 9 | 11 | 5 | 3 | 17 | 17 | 18 | 15 | 17 | 11 |
+| D_LATITUDE | 6 | 15 | 16 | 7 | 11 | 16 | 16 | 16 | 18 | 16 | 12 |
+| DEST_INDEX | 7 | 14 | 2 | 14 | 13 | 6 | 6 | 4 | 5 | 9 | 5 |
+| ORIGIN_INDEX | 8 | 10 | 1 | 12 | 9 | 1 | 2 | 2 | 3 | 3 | 1 |
+| O_WSPD | 9 | 11 | 15 | 15 | 7 | 3 | 10 | 7 | 8 | 7 | 3 |
+| CRS_DEP_TIME_MIN | 10 | 6 | 8 | 8 | 10 | 5 | 8 | 5 | 2 | 2 | 7 |
+| OP_CARRIER_FL_NUM | 11 | 5 | 7 | 13 | 8 | 18 | 18 | 17 | 17 | 18 | 18 |
+| D_TEMP | 12 | 13 | 14 | 9 | 14 | 12 | 14 | 11 | 7 | 13 | 15 |
+| D_WSPD | 13 | 17 | 13 | 16 | 15 | 14 | 11 | 8 | 12 | 5 | 17 |
+| CRS_ARR_TIME_MIN | 14 | 8 | 12 | 11 | 12 | 9 | 3 | 13 | 11 | 1 | 14 |
+| FL_WEEK | 15 | 18 | 10 | 10 | 16 | 7 | 5 | 12 | 10 | 8 | 13 |
+| OP_CARRIER | 16 | 2 | 3 | 4 | 6 | 4 | 9 | 3 | 6 | 6 | 10 |
+| D_PRCP | 17 | 16 | 18 | 17 | 17 | 10 | 7 | 6 | 14 | 11 | 16 |
+| O_PRCP | 18 | 12 | 17 | 18 | 18 | 2 | 4 | 1 | 1 | 4 | 9 |
 
 ## Spearman ρ
 
-|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | RRF fusion.yaml |
-|---|---|---|---|---|---|---|---|
-| MLP-SHAP 2020 | 1.0 | 0.457 | 0.437 | 0.672 | -0.368 | -0.331 | 0.575 |
-| MLP-SHAP 2024 | 0.457 | 1.0 | 0.575 | 0.653 | -0.067 | -0.133 | 0.383 |
-| CatBoost-SHAP | 0.437 | 0.575 | 1.0 | 0.459 | 0.17 | 0.176 | 0.509 |
-| XGBoost-SHAP | 0.672 | 0.653 | 0.459 | 1.0 | -0.282 | -0.23 | 0.356 |
-| qwen2.5:7b data-free | -0.368 | -0.067 | 0.17 | -0.282 | 1.0 | 0.794 | 0.538 |
-| qwen2.5:7b data-informed | -0.331 | -0.133 | 0.176 | -0.23 | 0.794 | 1.0 | 0.377 |
-| RRF fusion.yaml | 0.575 | 0.383 | 0.509 | 0.356 | 0.538 | 0.377 | 1.0 |
+|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | TabPFN-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | gemma2:9b data-free | llama3.1:8b data-free | mistral:7b data-free | RRF fusion.yaml |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLP-SHAP 2020 | 1.0 | 0.457 | 0.437 | 0.672 | 0.792 | -0.368 | -0.331 | -0.451 | -0.236 | -0.505 | 0.575 |
+| MLP-SHAP 2024 | 0.457 | 1.0 | 0.575 | 0.653 | 0.806 | -0.067 | -0.133 | -0.127 | 0.102 | -0.131 | 0.383 |
+| CatBoost-SHAP | 0.437 | 0.575 | 1.0 | 0.459 | 0.542 | 0.17 | 0.176 | 0.152 | 0.315 | 0.053 | 0.509 |
+| XGBoost-SHAP | 0.672 | 0.653 | 0.459 | 1.0 | 0.798 | -0.282 | -0.23 | -0.439 | -0.156 | -0.381 | 0.356 |
+| TabPFN-SHAP | 0.792 | 0.806 | 0.542 | 0.798 | 1.0 | -0.249 | -0.292 | -0.381 | -0.158 | -0.397 | 0.525 |
+| qwen2.5:7b data-free | -0.368 | -0.067 | 0.17 | -0.282 | -0.249 | 1.0 | 0.794 | 0.858 | 0.822 | 0.785 | 0.538 |
+| qwen2.5:7b data-informed | -0.331 | -0.133 | 0.176 | -0.23 | -0.292 | 0.794 | 1.0 | 0.676 | 0.688 | 0.777 | 0.377 |
+| gemma2:9b data-free | -0.451 | -0.127 | 0.152 | -0.439 | -0.381 | 0.858 | 0.676 | 1.0 | 0.822 | 0.734 | 0.346 |
+| llama3.1:8b data-free | -0.236 | 0.102 | 0.315 | -0.156 | -0.158 | 0.822 | 0.688 | 0.822 | 1.0 | 0.705 | 0.488 |
+| mistral:7b data-free | -0.505 | -0.131 | 0.053 | -0.381 | -0.397 | 0.785 | 0.777 | 0.734 | 0.705 | 1.0 | 0.193 |
+| RRF fusion.yaml | 0.575 | 0.383 | 0.509 | 0.356 | 0.525 | 0.538 | 0.377 | 0.346 | 0.488 | 0.193 | 1.0 |
 
 ## Top-10 Jaccard
 
-|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | RRF fusion.yaml |
-|---|---|---|---|---|---|---|---|
-| MLP-SHAP 2020 | 1.0 | 0.538 | 0.538 | 0.538 | 0.333 | 0.333 | 0.667 |
-| MLP-SHAP 2024 | 0.538 | 1.0 | 0.667 | 0.538 | 0.333 | 0.333 | 0.538 |
-| CatBoost-SHAP | 0.538 | 0.667 | 1.0 | 0.538 | 0.429 | 0.429 | 0.667 |
-| XGBoost-SHAP | 0.538 | 0.538 | 0.538 | 1.0 | 0.25 | 0.25 | 0.429 |
-| qwen2.5:7b data-free | 0.333 | 0.333 | 0.429 | 0.25 | 1.0 | 1.0 | 0.538 |
-| qwen2.5:7b data-informed | 0.333 | 0.333 | 0.429 | 0.25 | 1.0 | 1.0 | 0.538 |
-| RRF fusion.yaml | 0.667 | 0.538 | 0.667 | 0.429 | 0.538 | 0.538 | 1.0 |
+|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | TabPFN-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | gemma2:9b data-free | llama3.1:8b data-free | mistral:7b data-free | RRF fusion.yaml |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLP-SHAP 2020 | 1.0 | 0.538 | 0.538 | 0.538 | 0.667 | 0.333 | 0.333 | 0.429 | 0.429 | 0.333 | 0.667 |
+| MLP-SHAP 2024 | 0.538 | 1.0 | 0.667 | 0.538 | 0.818 | 0.333 | 0.333 | 0.333 | 0.333 | 0.333 | 0.538 |
+| CatBoost-SHAP | 0.538 | 0.667 | 1.0 | 0.538 | 0.667 | 0.429 | 0.429 | 0.429 | 0.538 | 0.429 | 0.667 |
+| XGBoost-SHAP | 0.538 | 0.538 | 0.538 | 1.0 | 0.538 | 0.25 | 0.25 | 0.25 | 0.429 | 0.25 | 0.429 |
+| TabPFN-SHAP | 0.667 | 0.818 | 0.667 | 0.538 | 1.0 | 0.333 | 0.333 | 0.429 | 0.429 | 0.333 | 0.667 |
+| qwen2.5:7b data-free | 0.333 | 0.333 | 0.429 | 0.25 | 0.333 | 1.0 | 1.0 | 0.667 | 0.667 | 0.818 | 0.538 |
+| qwen2.5:7b data-informed | 0.333 | 0.333 | 0.429 | 0.25 | 0.333 | 1.0 | 1.0 | 0.667 | 0.667 | 0.818 | 0.538 |
+| gemma2:9b data-free | 0.429 | 0.333 | 0.429 | 0.25 | 0.429 | 0.667 | 0.667 | 1.0 | 0.667 | 0.667 | 0.667 |
+| llama3.1:8b data-free | 0.429 | 0.333 | 0.538 | 0.429 | 0.429 | 0.667 | 0.667 | 0.667 | 1.0 | 0.667 | 0.667 |
+| mistral:7b data-free | 0.333 | 0.333 | 0.429 | 0.25 | 0.333 | 0.818 | 0.818 | 0.667 | 0.667 | 1.0 | 0.538 |
+| RRF fusion.yaml | 0.667 | 0.538 | 0.667 | 0.429 | 0.667 | 0.538 | 0.538 | 0.667 | 0.667 | 0.538 | 1.0 |
 
 ## Top-5 Jaccard
 
-|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | RRF fusion.yaml |
-|---|---|---|---|---|---|---|---|
-| MLP-SHAP 2020 | 1.0 | 0.429 | 0.25 | 0.667 | 0.0 | 0.111 | 0.25 |
-| MLP-SHAP 2024 | 0.429 | 1.0 | 0.429 | 0.429 | 0.111 | 0.111 | 0.111 |
-| CatBoost-SHAP | 0.25 | 0.429 | 1.0 | 0.25 | 0.25 | 0.25 | 0.429 |
-| XGBoost-SHAP | 0.667 | 0.429 | 0.25 | 1.0 | 0.111 | 0.111 | 0.25 |
-| qwen2.5:7b data-free | 0.0 | 0.111 | 0.25 | 0.111 | 1.0 | 0.25 | 0.25 |
-| qwen2.5:7b data-informed | 0.111 | 0.111 | 0.25 | 0.111 | 0.25 | 1.0 | 0.25 |
-| RRF fusion.yaml | 0.25 | 0.111 | 0.429 | 0.25 | 0.25 | 0.25 | 1.0 |
+|  | MLP-SHAP 2020 | MLP-SHAP 2024 | CatBoost-SHAP | XGBoost-SHAP | TabPFN-SHAP | qwen2.5:7b data-free | qwen2.5:7b data-informed | gemma2:9b data-free | llama3.1:8b data-free | mistral:7b data-free | RRF fusion.yaml |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLP-SHAP 2020 | 1.0 | 0.429 | 0.25 | 0.667 | 1.0 | 0.0 | 0.111 | 0.0 | 0.111 | 0.0 | 0.25 |
+| MLP-SHAP 2024 | 0.429 | 1.0 | 0.429 | 0.429 | 0.429 | 0.111 | 0.111 | 0.111 | 0.111 | 0.0 | 0.111 |
+| CatBoost-SHAP | 0.25 | 0.429 | 1.0 | 0.25 | 0.25 | 0.25 | 0.25 | 0.429 | 0.429 | 0.111 | 0.429 |
+| XGBoost-SHAP | 0.667 | 0.429 | 0.25 | 1.0 | 0.667 | 0.111 | 0.111 | 0.111 | 0.111 | 0.0 | 0.25 |
+| TabPFN-SHAP | 1.0 | 0.429 | 0.25 | 0.667 | 1.0 | 0.0 | 0.111 | 0.0 | 0.111 | 0.0 | 0.25 |
+| qwen2.5:7b data-free | 0.0 | 0.111 | 0.25 | 0.111 | 0.0 | 1.0 | 0.25 | 0.667 | 0.429 | 0.429 | 0.25 |
+| qwen2.5:7b data-informed | 0.111 | 0.111 | 0.25 | 0.111 | 0.111 | 0.25 | 1.0 | 0.25 | 0.429 | 0.429 | 0.25 |
+| gemma2:9b data-free | 0.0 | 0.111 | 0.429 | 0.111 | 0.0 | 0.667 | 0.25 | 1.0 | 0.667 | 0.429 | 0.25 |
+| llama3.1:8b data-free | 0.111 | 0.111 | 0.429 | 0.111 | 0.111 | 0.429 | 0.429 | 0.667 | 1.0 | 0.429 | 0.429 |
+| mistral:7b data-free | 0.0 | 0.0 | 0.111 | 0.0 | 0.0 | 0.429 | 0.429 | 0.429 | 0.429 | 1.0 | 0.111 |
+| RRF fusion.yaml | 0.25 | 0.111 | 0.429 | 0.25 | 0.25 | 0.25 | 0.25 | 0.25 | 0.429 | 0.111 | 1.0 |
 
 ## Test AUC, phase2_frac 0.1, target abs (mean ± std over seeds)
 

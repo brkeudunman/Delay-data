@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "Scheduled arrival time is weakly correlated with actual delays due to many other factors.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Scheduled arrival time is weakly correlated with actual delays due to many other factors.\"}",
+  "model": "gemma2:9b"
+}

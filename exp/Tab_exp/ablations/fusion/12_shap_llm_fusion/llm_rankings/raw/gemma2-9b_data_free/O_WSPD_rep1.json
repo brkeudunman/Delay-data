@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 1,
+  "score": 0.6,
+  "reasoning": "High wind speeds can significantly impact departure times and lead to delays.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"High wind speeds can significantly impact departure times and lead to delays.\"}",
+  "model": "gemma2:9b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 2,
+  "score": 0.58,
+  "reasoning": "The scheduled flight duration is a moderate predictor of delays as it influences the amount of time available to absorb unexpected delays.",
+  "raw": "{\"score\": 0.58, \"reasoning\": \"The scheduled flight duration is a moderate predictor of delays as it influences the amount of time available to absorb unexpected delays.\"}",
+  "model": "llama3.1:8b"
+}

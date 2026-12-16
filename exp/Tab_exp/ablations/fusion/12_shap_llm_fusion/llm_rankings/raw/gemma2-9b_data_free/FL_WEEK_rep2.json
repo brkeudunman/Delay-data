@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 2,
+  "score": 0.6,
+  "reasoning": "Weekend flights tend to have different operational patterns.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Weekend flights tend to have different operational patterns.\"}",
+  "model": "gemma2:9b"
+}

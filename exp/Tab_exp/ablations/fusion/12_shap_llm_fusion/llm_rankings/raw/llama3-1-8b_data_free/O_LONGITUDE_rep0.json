@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 0,
+  "score": 0.45,
+  "reasoning": "Longitude is somewhat related to regional weather patterns and daylight hours, but its impact on flight delays is indirect and relatively weak compared to other factors.",
+  "raw": "{\"score\": 0.45, \"reasoning\": \"Longitude is somewhat related to regional weather patterns and daylight hours, but its impact on flight delays is indirect and relatively weak compared to other factors.\"}",
+  "model": "llama3.1:8b"
+}

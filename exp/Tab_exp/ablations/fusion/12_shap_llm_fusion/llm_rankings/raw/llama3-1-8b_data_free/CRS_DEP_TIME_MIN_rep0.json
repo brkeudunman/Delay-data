@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 0,
+  "score": 0.72,
+  "reasoning": "Scheduled departure time has a moderate impact on flight delay prediction due to its relationship with accumulated upstream delays.",
+  "raw": "{\n  \"score\": 0.72,\n  \"reasoning\": \"Scheduled departure time has a moderate impact on flight delay prediction due to its relationship with accumulated upstream delays.\"\n}",
+  "model": "llama3.1:8b"
+}

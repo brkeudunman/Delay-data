@@ -1,0 +1,8 @@
+{
+  "feature": "D_LONGITUDE",
+  "rep": 1,
+  "score": 0.05,
+  "reasoning": "Variation in longitude is not strongly correlated with flight delays",
+  "raw": "{\n  \"score\": 0.05,\n  \"reasoning\": \"Variation in longitude is not strongly correlated with flight delays\"\n}",
+  "model": "llama3.1:8b"
+}

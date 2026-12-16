@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 2,
+  "score": 0.0,
+  "reasoning": "Destination latitude has no significant correlation with flight delays in US domestic operations.",
+  "raw": "{\"score\": 0, \"reasoning\": \"Destination latitude has no significant correlation with flight delays in US domestic operations.\"}",
+  "model": "llama3.1:8b"
+}

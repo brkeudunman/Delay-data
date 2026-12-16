@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Geographic location may have some influence on weather patterns, but other factors like air traffic control, maintenance, and aircraft type are more significant predictors of flight delays.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Geographic location may have some influence on weather patterns, but other factors like air traffic control, maintenance, and aircraft type are more significant predictors of flight delays.\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 2,
+  "score": 0.62,
+  "reasoning": "Temperature at the origin airport has a moderate correlation with flight delays due to its impact on air traffic control and aircraft performance.",
+  "raw": "{\"score\": 0.62, \"reasoning\": \"Temperature at the origin airport has a moderate correlation with flight delays due to its impact on air traffic control and aircraft performance.\"}",
+  "model": "llama3.1:8b"
+}

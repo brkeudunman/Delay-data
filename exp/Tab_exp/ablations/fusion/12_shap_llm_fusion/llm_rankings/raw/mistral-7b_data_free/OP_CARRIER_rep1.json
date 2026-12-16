@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 1,
+  "score": 0.8,
+  "reasoning": "Differences in airline schedules and performance contribute significantly to flight delays.",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Differences in airline schedules and performance contribute significantly to flight delays.\"}",
+  "model": "mistral:7b"
+}

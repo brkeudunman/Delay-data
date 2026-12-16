@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 1,
+  "score": 0.1,
+  "reasoning": "Regional variations may subtly influence flight operations, but longitude is not a strong predictor of flight delays on its own.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Regional variations may subtly influence flight operations, but longitude is not a strong predictor of flight delays on its own.\"}",
+  "model": "mistral:7b"
+}

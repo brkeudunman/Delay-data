@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 2,
+  "score": 0.7,
+  "reasoning": "Later departures tend to accumulate more delays from earlier flights.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Later departures tend to accumulate more delays from earlier flights.\"}",
+  "model": "gemma2:9b"
+}

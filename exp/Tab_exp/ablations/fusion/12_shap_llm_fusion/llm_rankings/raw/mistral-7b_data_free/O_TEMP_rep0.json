@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 0,
+  "score": 0.5,
+  "reasoning": "Weather conditions can affect flight delays, and air temperature may have a correlation with certain weather phenomena.",
+  "raw": "{\"score\": 0.5, \"reasoning\": \"Weather conditions can affect flight delays, and air temperature may have a correlation with certain weather phenomena.\"}",
+  "model": "mistral:7b"
+}

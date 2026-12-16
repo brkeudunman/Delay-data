@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 1,
+  "score": 0.0,
+  "reasoning": "This feature is primarily an identifier and has limited predictive value.",
+  "raw": "{\n  \"score\": 0,\n  \"reasoning\": \"This feature is primarily an identifier and has limited predictive value.\"\n}",
+  "model": "llama3.1:8b"
+}

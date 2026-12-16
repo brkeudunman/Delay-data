@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 1,
+  "score": 0.63,
+  "reasoning": "Airlines vary significantly in their on-time performance and schedule management practices.",
+  "raw": "{\"score\": 0.63, \"reasoning\": \"Airlines vary significantly in their on-time performance and schedule management practices.\"}",
+  "model": "llama3.1:8b"
+}

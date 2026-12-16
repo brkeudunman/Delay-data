@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 1,
+  "score": 0.1,
+  "reasoning": "The scheduled arrival time itself is unlikely to predict delays directly.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"The scheduled arrival time itself is unlikely to predict delays directly.\"}",
+  "model": "gemma2:9b"
+}

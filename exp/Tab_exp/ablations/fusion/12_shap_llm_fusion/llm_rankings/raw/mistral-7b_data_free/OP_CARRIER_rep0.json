@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "Airline's on-time performance varies significantly",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Airline's on-time performance varies significantly\"}",
+  "model": "mistral:7b"
+}

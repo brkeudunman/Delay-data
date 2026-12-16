@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 0,
+  "score": 0.43,
+  "reasoning": "Airport-specific arrival congestion patterns contribute to flight delays, but may not capture underlying causal factors.",
+  "raw": "{\n  \"score\": 0.43,\n  \"reasoning\": \"Airport-specific arrival congestion patterns contribute to flight delays, but may not capture underlying causal factors.\"\n}",
+  "model": "llama3.1:8b"
+}

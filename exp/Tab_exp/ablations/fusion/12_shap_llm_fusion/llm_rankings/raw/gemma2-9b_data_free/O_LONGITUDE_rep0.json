@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Longitude provides some regional context but is less directly tied to delay factors than other features.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Longitude provides some regional context but is less directly tied to delay factors than other features.\"}",
+  "model": "gemma2:9b"
+}

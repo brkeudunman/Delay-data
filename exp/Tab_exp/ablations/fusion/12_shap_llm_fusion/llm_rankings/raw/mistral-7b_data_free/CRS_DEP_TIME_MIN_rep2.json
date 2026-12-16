@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 2,
+  "score": 0.8,
+  "reasoning": "Departure time can indicate potential carryover of previous delays",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Departure time can indicate potential carryover of previous delays\"}",
+  "model": "mistral:7b"
+}

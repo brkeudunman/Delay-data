@@ -1,0 +1,20 @@
+Feature,LLM_Score,LLM_Score_std,Reasoning
+O_PRCP,0.7799999999999999,0.043204937989385725,"Precipitation at the origin airport has a strong, well-documented relationship with flight delays."
+CRS_DEP_TIME_MIN,0.7066666666666667,0.06599663291074445,Scheduled departure time has a moderate impact on flight delay prediction due to its relationship with accumulated upstream delays.
+ORIGIN_INDEX,0.6433333333333333,0.07363574011458171,The origin airport's identity is a strong predictor of flight delays due to varying levels of congestion and baseline delay rates across airports.
+CRS_ELAPSED_TIME,0.5866666666666668,0.032998316455372205,This feature is moderately predictive because it captures the inherent variability in flight duration that can be associated with delays.
+DEST_INDEX,0.51,0.12027745701779145,"Airport-specific arrival congestion patterns contribute to flight delays, but may not capture underlying causal factors."
+OP_CARRIER,0.5033333333333333,0.08993825042154695,"While OP_CARRIER is related to flight delays due to airline-specific differences in scheduling and on-time performance, its predictive value is limited by variability within each carrier and overlap between carriers."
+D_TEMP,0.5,0.08485281374238572,Air temperature at the destination has a moderate relationship with flight delays due to its influence on air traffic control decisions and passenger behavior.
+O_WSPD,0.49333333333333335,0.12256517540566822,"Wind speed at the origin airport has a moderate impact on flight delays, primarily through its effect on ground operations."
+O_TEMP,0.48,0.1979898987322333,"Temperature has some relationship to air traffic control decisions and passenger behavior, but its impact on flight delays is relatively minor compared to other factors like weather conditions at destination airports."
+FL_WEEK,0.44333333333333336,0.13767917618708922,The day of the week has some influence on flight delays due to varying passenger volumes and travel patterns.
+CRS_ARR_TIME_MIN,0.43333333333333335,0.32998316455372223,"While related to flight schedules, this feature is not directly predictive of delays due to its lack of temporal proximity to actual events."
+D_WSPD,0.37000000000000005,0.12727922061357858,"Wind speed at the destination airport has a moderate impact on flight delays, as strong winds can cause aircraft to experience turbulence or require additional time to land safely."
+O_LONGITUDE,0.33666666666666667,0.14636332266733432,"Longitude is somewhat related to regional weather patterns and daylight hours, but its impact on flight delays is indirect and relatively weak compared to other factors."
+D_PRCP,0.24666666666666667,0.09285592184789414,"Precipitation at the destination airport has a moderate relationship with flight delays, but its impact is somewhat indirect and can be mitigated by other factors."
+FL_DAY,0.12666666666666668,0.071336448530109,The day of the month has a weak association with flight delays due to its indirect influence on airline scheduling and operational rhythms.
+D_LONGITUDE,0.12666666666666668,0.12283683848458853,"While longitude can affect local weather patterns, its impact on US domestic flight delays is minimal and largely indirect."
+O_LATITUDE,0.06,0.0282842712474619,"Latitude has some weak correlation with regional weather patterns, but its impact on flight delays is minimal compared to other factors like airline operations and air traffic control."
+OP_CARRIER_FL_NUM,0.0,0.0,The flight number is primarily an identifier and carries little predictive signal.
+D_LATITUDE,0.0,0.0,Latitude of the destination airport has no direct correlation with flight delays.

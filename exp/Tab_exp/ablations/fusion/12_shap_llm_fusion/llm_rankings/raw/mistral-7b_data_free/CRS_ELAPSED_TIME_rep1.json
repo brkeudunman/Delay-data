@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 1,
+  "score": 0.5,
+  "reasoning": "Longer flights may have a higher probability of delays due to potential factors such as weather, air traffic control, etc., but they also have more time to compensate for these delays.",
+  "raw": "{\"score\": 0.5, \"reasoning\": \"Longer flights may have a higher probability of delays due to potential factors such as weather, air traffic control, etc., but they also have more time to compensate for these delays.\"}",
+  "model": "mistral:7b"
+}

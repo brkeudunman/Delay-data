@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "While longitude might correlate with some regional weather patterns, its direct impact on flight delays is limited.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"While longitude might correlate with some regional weather patterns, its direct impact on flight delays is limited.\"}",
+  "model": "gemma2:9b"
+}

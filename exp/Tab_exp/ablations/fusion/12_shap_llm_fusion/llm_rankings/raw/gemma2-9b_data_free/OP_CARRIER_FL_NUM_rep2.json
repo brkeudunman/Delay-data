@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 2,
+  "score": 0.05,
+  "reasoning": "While unique to each flight, the carrier-assigned flight number itself doesn't reliably predict delays.",
+  "raw": "{\"score\": 0.05, \"reasoning\": \"While unique to each flight, the carrier-assigned flight number itself doesn't reliably predict delays.\"}",
+  "model": "gemma2:9b"
+}

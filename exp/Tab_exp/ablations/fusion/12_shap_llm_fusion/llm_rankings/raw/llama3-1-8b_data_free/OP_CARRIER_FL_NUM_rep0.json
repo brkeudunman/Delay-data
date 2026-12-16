@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 0,
+  "score": 0.0,
+  "reasoning": "The flight number is primarily an identifier and carries little predictive signal.",
+  "raw": "{\"score\": 0, \"reasoning\": \"The flight number is primarily an identifier and carries little predictive signal.\"}",
+  "model": "llama3.1:8b"
+}

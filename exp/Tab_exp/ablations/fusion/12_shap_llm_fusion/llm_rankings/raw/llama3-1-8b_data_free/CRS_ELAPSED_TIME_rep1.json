@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 1,
+  "score": 0.55,
+  "reasoning": "It is a moderate predictor because while it's related to flight duration and route distance, it doesn't capture dynamic factors like air traffic control or weather.",
+  "raw": "{\n  \"score\": 0.55,\n  \"reasoning\": \"It is a moderate predictor because while it's related to flight duration and route distance, it doesn't capture dynamic factors like air traffic control or weather.\"\n}",
+  "model": "llama3.1:8b"
+}

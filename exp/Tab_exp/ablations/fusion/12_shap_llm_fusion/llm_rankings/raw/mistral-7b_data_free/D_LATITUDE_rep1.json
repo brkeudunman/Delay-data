@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 1,
+  "score": 0.05,
+  "reasoning": "Latitude does not have a direct impact on flight delays in a predictable manner.",
+  "raw": "{\"score\": 0.05, \"reasoning\": \"Latitude does not have a direct impact on flight delays in a predictable manner.\"}",
+  "model": "mistral:7b"
+}

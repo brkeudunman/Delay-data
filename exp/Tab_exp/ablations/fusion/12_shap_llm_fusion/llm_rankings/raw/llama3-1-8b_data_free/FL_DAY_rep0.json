@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 0,
+  "score": 0.15,
+  "reasoning": "The day of the month has a weak association with flight delays due to its indirect influence on airline scheduling and operational rhythms.",
+  "raw": "{\"score\": 0.15, \"reasoning\": \"The day of the month has a weak association with flight delays due to its indirect influence on airline scheduling and operational rhythms.\"}",
+  "model": "llama3.1:8b"
+}

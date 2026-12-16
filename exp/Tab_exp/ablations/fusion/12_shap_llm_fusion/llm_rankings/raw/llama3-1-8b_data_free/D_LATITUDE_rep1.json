@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 1,
+  "score": 0.0,
+  "reasoning": "Latitude does not have a direct causal relationship with flight delays, which are more influenced by factors like weather and air traffic control.",
+  "raw": "{\n  \"score\": 0,\n  \"reasoning\": \"Latitude does not have a direct causal relationship with flight delays, which are more influenced by factors like weather and air traffic control.\"\n}",
+  "model": "llama3.1:8b"
+}

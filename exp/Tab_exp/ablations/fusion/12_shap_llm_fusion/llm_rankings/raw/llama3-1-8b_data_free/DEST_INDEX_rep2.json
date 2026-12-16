@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 2,
+  "score": 0.42,
+  "reasoning": "The destination airport's unique congestion patterns and slot constraints contribute moderately to predicting flight delays.",
+  "raw": "{\"score\": 0.42, \"reasoning\": \"The destination airport's unique congestion patterns and slot constraints contribute moderately to predicting flight delays.\"}",
+  "model": "llama3.1:8b"
+}

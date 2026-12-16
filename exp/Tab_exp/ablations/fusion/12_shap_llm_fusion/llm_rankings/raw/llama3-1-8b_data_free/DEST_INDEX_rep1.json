@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 1,
+  "score": 0.68,
+  "reasoning": "Destination airports with high arrival congestion or slot constraints are more likely to cause delays.",
+  "raw": "{\n  \"score\": 0.68,\n  \"reasoning\": \"Destination airports with high arrival congestion or slot constraints are more likely to cause delays.\"\n}",
+  "model": "llama3.1:8b"
+}

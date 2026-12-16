@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 0,
+  "score": 0.25,
+  "reasoning": "The day of the week has some influence on flight delays due to varying passenger volumes and travel patterns.",
+  "raw": "{\"score\": 0.25, \"reasoning\": \"The day of the week has some influence on flight delays due to varying passenger volumes and travel patterns.\"}",
+  "model": "llama3.1:8b"
+}

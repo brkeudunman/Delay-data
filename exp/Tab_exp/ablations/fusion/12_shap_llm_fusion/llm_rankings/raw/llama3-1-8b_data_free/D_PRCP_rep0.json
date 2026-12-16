@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 0,
+  "score": 0.34,
+  "reasoning": "Precipitation at the destination airport has a moderate relationship with flight delays, but its impact is somewhat indirect and can be mitigated by other factors.",
+  "raw": "{\n  \"score\": 0.34,\n  \"reasoning\": \"Precipitation at the destination airport has a moderate relationship with flight delays, but its impact is somewhat indirect and can be mitigated by other factors.\"\n}",
+  "model": "llama3.1:8b"
+}

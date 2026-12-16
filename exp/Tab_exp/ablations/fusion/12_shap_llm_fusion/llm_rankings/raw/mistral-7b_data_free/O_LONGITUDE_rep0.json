@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Longitude can slightly influence flight patterns due to regional factors, but it's not a strong predictor of delays as many other factors such as weather conditions, air traffic control, and aircraft maintenance play a more significant role.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Longitude can slightly influence flight patterns due to regional factors, but it's not a strong predictor of delays as many other factors such as weather conditions, air traffic control, and aircraft maintenance play a more significant role.\"}",
+  "model": "mistral:7b"
+}

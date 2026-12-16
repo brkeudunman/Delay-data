@@ -1,0 +1,8 @@
+{
+  "feature": "ORIGIN_INDEX",
+  "rep": 0,
+  "score": 0.8,
+  "reasoning": "Airport congestion and baseline delay rates significantly impact flight delays.",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Airport congestion and baseline delay rates significantly impact flight delays.\"}",
+  "model": "mistral:7b"
+}

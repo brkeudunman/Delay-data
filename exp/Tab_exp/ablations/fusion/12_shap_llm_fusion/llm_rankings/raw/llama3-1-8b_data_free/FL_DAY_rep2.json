@@ -1,0 +1,8 @@
+{
+  "feature": "FL_DAY",
+  "rep": 2,
+  "score": 0.03,
+  "reasoning": "Day of the month has little to no effect on flight delay predictions.",
+  "raw": "{\"score\": 0.03, \"reasoning\": \"Day of the month has little to no effect on flight delay predictions.\"}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 0,
+  "score": 0.2,
+  "reasoning": "Temperature has some relationship to air traffic control decisions and passenger behavior, but its impact on flight delays is relatively minor compared to other factors like weather conditions at destination airports.",
+  "raw": "{\"score\": 0.2, \"reasoning\": \"Temperature has some relationship to air traffic control decisions and passenger behavior, but its impact on flight delays is relatively minor compared to other factors like weather conditions at destination airports.\"}",
+  "model": "llama3.1:8b"
+}

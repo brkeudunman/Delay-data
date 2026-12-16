@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ELAPSED_TIME",
+  "rep": 0,
+  "score": 0.63,
+  "reasoning": "This feature is moderately predictive because it captures the inherent variability in flight duration that can be associated with delays.",
+  "raw": "{\"score\": 0.63, \"reasoning\": \"This feature is moderately predictive because it captures the inherent variability in flight duration that can be associated with delays.\"}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 1,
+  "score": 0.3,
+  "reasoning": "Precipitation can influence flight operations but its effect may not be as significant compared to other factors like air traffic control delays or mechanical issues.",
+  "raw": "{\"score\": 0.3, \"reasoning\": \"Precipitation can influence flight operations but its effect may not be as significant compared to other factors like air traffic control delays or mechanical issues.\"}",
+  "model": "mistral:7b"
+}

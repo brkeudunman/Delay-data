@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 0,
+  "score": 0.45,
+  "reasoning": "While OP_CARRIER is related to flight delays due to airline-specific differences in scheduling and on-time performance, its predictive value is limited by variability within each carrier and overlap between carriers.",
+  "raw": "{\n  \"score\": 0.45,\n  \"reasoning\": \"While OP_CARRIER is related to flight delays due to airline-specific differences in scheduling and on-time performance, its predictive value is limited by variability within each carrier and overlap between carriers.\"\n}",
+  "model": "llama3.1:8b"
+}

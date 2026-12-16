@@ -1,0 +1,8 @@
+{
+  "feature": "O_PRCP",
+  "rep": 2,
+  "score": 0.76,
+  "reasoning": "Precipitation at the origin airport has a strong correlation with flight delays.",
+  "raw": "{\n  \"score\": 0.76,\n  \"reasoning\": \"Precipitation at the origin airport has a strong correlation with flight delays.\"\n}",
+  "model": "llama3.1:8b"
+}

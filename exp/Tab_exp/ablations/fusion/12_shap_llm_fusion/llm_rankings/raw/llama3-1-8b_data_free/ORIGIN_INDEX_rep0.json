@@ -1,0 +1,8 @@
+{
+  "feature": "ORIGIN_INDEX",
+  "rep": 0,
+  "score": 0.65,
+  "reasoning": "The origin airport's identity is a strong predictor of flight delays due to varying levels of congestion and baseline delay rates across airports.",
+  "raw": "{\"score\": 0.65, \"reasoning\": \"The origin airport's identity is a strong predictor of flight delays due to varying levels of congestion and baseline delay rates across airports.\"}",
+  "model": "llama3.1:8b"
+}

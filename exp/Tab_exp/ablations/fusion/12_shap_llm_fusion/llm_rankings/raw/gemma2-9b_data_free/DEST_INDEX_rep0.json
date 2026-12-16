@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "Different airports have varying levels of congestion and scheduling restrictions that can influence delays.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Different airports have varying levels of congestion and scheduling restrictions that can influence delays.\"}",
+  "model": "gemma2:9b"
+}

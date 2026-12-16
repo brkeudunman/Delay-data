@@ -4,20 +4,41 @@ Cell = RRF (k = 60, equal weights) of the row's SHAP ranking and the column's LL
 
 - qwen2.5:7b data-free: dropped (not selectable) ['FL_DAY']
 - qwen2.5:7b data-informed: dropped (not selectable) ['FL_DAY']
+- gemma2:9b data-free: dropped (not selectable) ['FL_DAY']
+- llama3.1:8b data-free: dropped (not selectable) ['FL_DAY']
+- mistral:7b data-free: dropped (not selectable) ['FL_DAY']
 
 ## Top-10 per cell
 
 - **MLP-SHAP 2020 × qwen2.5:7b data-free** `mlp_shap_2020__qwen2-5-7b_data_free` (3 cat + 7 cont): ORIGIN_INDEX, CRS_ELAPSED_TIME, O_WSPD, O_LATITUDE, DEST_INDEX, O_LONGITUDE, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, OP_CARRIER
 - **MLP-SHAP 2020 × qwen2.5:7b data-informed** `mlp_shap_2020__qwen2-5-7b_data_informed` (3 cat + 7 cont): CRS_ELAPSED_TIME, ORIGIN_INDEX, DEST_INDEX, O_LATITUDE, O_LONGITUDE, CRS_ARR_TIME_MIN, O_TEMP, CRS_DEP_TIME_MIN, O_WSPD, FL_WEEK
+- **MLP-SHAP 2020 × gemma2:9b data-free** `mlp_shap_2020__gemma2-9b_data_free` (3 cat + 7 cont) — same set as `mlp_shap_2020__qwen2-5-7b_data_free`: ORIGIN_INDEX, DEST_INDEX, CRS_ELAPSED_TIME, O_TEMP, O_LONGITUDE, CRS_DEP_TIME_MIN, O_LATITUDE, O_WSPD, O_PRCP, OP_CARRIER
+- **MLP-SHAP 2020 × llama3.1:8b data-free** `mlp_shap_2020__llama3-1-8b_data_free` (2 cat + 8 cont): CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_DEP_TIME_MIN, DEST_INDEX, O_TEMP, O_LONGITUDE, O_LATITUDE, O_PRCP, O_WSPD, D_TEMP
+- **MLP-SHAP 2020 × mistral:7b data-free** `mlp_shap_2020__mistral-7b_data_free` (2 cat + 8 cont): ORIGIN_INDEX, CRS_DEP_TIME_MIN, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, O_LONGITUDE, O_LATITUDE, O_TEMP, DEST_INDEX, O_WSPD, D_WSPD
 - **MLP-SHAP 2020 only** `mlp_shap_2020__only` (2 cat + 8 cont): O_LONGITUDE, O_LATITUDE, CRS_ELAPSED_TIME, O_TEMP, D_LONGITUDE, D_LATITUDE, DEST_INDEX, ORIGIN_INDEX, O_WSPD, CRS_DEP_TIME_MIN
 - **CatBoost-SHAP × qwen2.5:7b data-free** `catboost_shap__qwen2-5-7b_data_free` (4 cat + 6 cont): ORIGIN_INDEX, OP_CARRIER, DEST_INDEX, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, FL_WEEK, O_WSPD, O_PRCP, O_TEMP, O_LATITUDE
 - **CatBoost-SHAP × qwen2.5:7b data-informed** `catboost_shap__qwen2-5-7b_data_informed` (4 cat + 6 cont): ORIGIN_INDEX, CRS_ELAPSED_TIME, DEST_INDEX, OP_CARRIER, CRS_ARR_TIME_MIN, FL_WEEK, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE
+- **CatBoost-SHAP × gemma2:9b data-free** `catboost_shap__gemma2-9b_data_free` (3 cat + 7 cont): ORIGIN_INDEX, DEST_INDEX, OP_CARRIER, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE, D_WSPD, O_WSPD
+- **CatBoost-SHAP × llama3.1:8b data-free** `catboost_shap__llama3-1-8b_data_free` (4 cat + 6 cont): ORIGIN_INDEX, DEST_INDEX, CRS_ELAPSED_TIME, OP_CARRIER, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE, FL_WEEK, D_TEMP
+- **CatBoost-SHAP × mistral:7b data-free** `catboost_shap__mistral-7b_data_free` (4 cat + 6 cont): ORIGIN_INDEX, OP_CARRIER, CRS_DEP_TIME_MIN, DEST_INDEX, CRS_ARR_TIME_MIN, CRS_ELAPSED_TIME, O_TEMP, D_WSPD, FL_WEEK, O_PRCP
 - **CatBoost-SHAP only** `catboost_shap__only` (5 cat + 5 cont): ORIGIN_INDEX, DEST_INDEX, OP_CARRIER, CRS_ELAPSED_TIME, O_TEMP, O_LONGITUDE, OP_CARRIER_FL_NUM, CRS_DEP_TIME_MIN, O_LATITUDE, FL_WEEK
 - **XGBoost-SHAP × qwen2.5:7b data-free** `xgboost_shap__qwen2-5-7b_data_free` (3 cat + 7 cont): OP_CARRIER, CRS_ELAPSED_TIME, ORIGIN_INDEX, O_LATITUDE, CRS_DEP_TIME_MIN, FL_WEEK, O_LONGITUDE, O_WSPD, O_PRCP, O_TEMP
 - **XGBoost-SHAP × qwen2.5:7b data-informed** `xgboost_shap__qwen2-5-7b_data_informed` (4 cat + 6 cont): CRS_ELAPSED_TIME, OP_CARRIER, O_LATITUDE, ORIGIN_INDEX, CRS_ARR_TIME_MIN, FL_WEEK, CRS_DEP_TIME_MIN, O_LONGITUDE, O_TEMP, DEST_INDEX
+- **XGBoost-SHAP × gemma2:9b data-free** `xgboost_shap__gemma2-9b_data_free` (3 cat + 7 cont): OP_CARRIER, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, O_LATITUDE, O_TEMP, O_PRCP, O_LONGITUDE, DEST_INDEX, D_TEMP
+- **XGBoost-SHAP × llama3.1:8b data-free** `xgboost_shap__llama3-1-8b_data_free` (3 cat + 7 cont) — same set as `xgboost_shap__gemma2-9b_data_free`: CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, OP_CARRIER, ORIGIN_INDEX, O_TEMP, O_LONGITUDE, D_TEMP, O_LATITUDE, O_PRCP, DEST_INDEX
+- **XGBoost-SHAP × mistral:7b data-free** `xgboost_shap__mistral-7b_data_free` (3 cat + 7 cont): CRS_DEP_TIME_MIN, OP_CARRIER, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, ORIGIN_INDEX, O_LATITUDE, O_LONGITUDE, O_TEMP, FL_WEEK, D_WSPD
 - **XGBoost-SHAP only** `xgboost_shap__only` (2 cat + 8 cont): CRS_ELAPSED_TIME, O_LATITUDE, O_LONGITUDE, OP_CARRIER, D_LONGITUDE, O_TEMP, D_LATITUDE, CRS_DEP_TIME_MIN, D_TEMP, FL_WEEK
+- **TabPFN-SHAP × qwen2.5:7b data-free** `tabpfn_shap__qwen2-5-7b_data_free` (2 cat + 8 cont): CRS_ELAPSED_TIME, ORIGIN_INDEX, O_WSPD, OP_CARRIER, O_LATITUDE, CRS_DEP_TIME_MIN, O_LONGITUDE, O_TEMP, O_PRCP, D_LONGITUDE
+- **TabPFN-SHAP × qwen2.5:7b data-informed** `tabpfn_shap__qwen2-5-7b_data_informed` (2 cat + 8 cont): CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_ARR_TIME_MIN, OP_CARRIER, O_LATITUDE, O_LONGITUDE, O_WSPD, O_TEMP, CRS_DEP_TIME_MIN, D_LONGITUDE
+- **TabPFN-SHAP × gemma2:9b data-free** `tabpfn_shap__gemma2-9b_data_free` (3 cat + 7 cont) — same set as `mlp_shap_2020__qwen2-5-7b_data_free`: OP_CARRIER, CRS_ELAPSED_TIME, ORIGIN_INDEX, O_WSPD, O_TEMP, CRS_DEP_TIME_MIN, O_LONGITUDE, DEST_INDEX, O_PRCP, O_LATITUDE
+- **TabPFN-SHAP × llama3.1:8b data-free** `tabpfn_shap__llama3-1-8b_data_free` (3 cat + 7 cont): CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, OP_CARRIER, O_TEMP, O_LONGITUDE, O_WSPD, O_PRCP, D_LONGITUDE, DEST_INDEX
+- **TabPFN-SHAP × mistral:7b data-free** `tabpfn_shap__mistral-7b_data_free` (2 cat + 8 cont) — same set as `tabpfn_shap__qwen2-5-7b_data_informed`: CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, OP_CARRIER, CRS_ARR_TIME_MIN, O_WSPD, O_LONGITUDE, O_TEMP, O_LATITUDE, D_LONGITUDE
+- **TabPFN-SHAP only** `tabpfn_shap__only` (3 cat + 7 cont): CRS_ELAPSED_TIME, O_LONGITUDE, D_LONGITUDE, O_LATITUDE, O_TEMP, OP_CARRIER, O_WSPD, OP_CARRIER_FL_NUM, ORIGIN_INDEX, CRS_DEP_TIME_MIN
 - **qwen2.5:7b data-free only** `only__qwen2-5-7b_data_free` (4 cat + 6 cont): ORIGIN_INDEX, O_PRCP, O_WSPD, OP_CARRIER, CRS_DEP_TIME_MIN, DEST_INDEX, FL_WEEK, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, D_PRCP
 - **qwen2.5:7b data-informed only** `only__qwen2-5-7b_data_informed` (4 cat + 6 cont) — same set as `only__qwen2-5-7b_data_free`: CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_ARR_TIME_MIN, O_PRCP, FL_WEEK, DEST_INDEX, D_PRCP, CRS_DEP_TIME_MIN, OP_CARRIER, O_WSPD
+- **gemma2:9b data-free only** `only__gemma2-9b_data_free` (3 cat + 7 cont): O_PRCP, ORIGIN_INDEX, OP_CARRIER, DEST_INDEX, CRS_DEP_TIME_MIN, D_PRCP, O_WSPD, D_WSPD, CRS_ELAPSED_TIME, O_TEMP
+- **llama3.1:8b data-free only** `only__llama3-1-8b_data_free` (4 cat + 6 cont): O_PRCP, CRS_DEP_TIME_MIN, ORIGIN_INDEX, CRS_ELAPSED_TIME, DEST_INDEX, OP_CARRIER, D_TEMP, O_WSPD, O_TEMP, FL_WEEK
+- **mistral:7b data-free only** `only__mistral-7b_data_free` (4 cat + 6 cont): CRS_ARR_TIME_MIN, CRS_DEP_TIME_MIN, ORIGIN_INDEX, O_PRCP, D_WSPD, OP_CARRIER, O_WSPD, FL_WEEK, DEST_INDEX, CRS_ELAPSED_TIME
 
 ## Jaccard to neighbours (top-10 sets)
 
@@ -25,9 +46,23 @@ Cell = RRF (k = 60, equal weights) of the row's SHAP ranking and the column's LL
 
 | cell | vs SHAP only | vs LLM only | row neighbours | col neighbours | same set as |
 |---|---|---|---|---|---|
-| mlp_shap_2020__qwen2-5-7b_data_free | 0.6667 | 0.5385 | 0.6667 | 0.8182 |  |
-| mlp_shap_2020__qwen2-5-7b_data_informed | 0.6667 | 0.5385 | 0.6667 | 0.7424 |  |
-| catboost_shap__qwen2-5-7b_data_free | 0.6667 | 0.6667 | 0.6667 | 0.8182 |  |
-| catboost_shap__qwen2-5-7b_data_informed | 0.6667 | 0.6667 | 0.6667 | 0.7424 |  |
+| mlp_shap_2020__qwen2-5-7b_data_free | 0.6667 | 0.5385 | 0.7879 | 0.8182 |  |
+| mlp_shap_2020__qwen2-5-7b_data_informed | 0.6667 | 0.5385 | 0.7045 | 0.7172 |  |
+| mlp_shap_2020__gemma2-9b_data_free | 0.6667 | 0.6667 | 0.7879 | 0.8788 | mlp_shap_2020__qwen2-5-7b_data_free |
+| mlp_shap_2020__llama3-1-8b_data_free | 0.6667 | 0.6667 | 0.7424 | 0.7172 |  |
+| mlp_shap_2020__mistral-7b_data_free | 0.6667 | 0.5385 | 0.7045 | 0.6239 |  |
+| catboost_shap__qwen2-5-7b_data_free | 0.6667 | 0.6667 | 0.6667 | 0.7677 |  |
+| catboost_shap__qwen2-5-7b_data_informed | 0.6667 | 0.6667 | 0.7424 | 0.6744 |  |
+| catboost_shap__gemma2-9b_data_free | 0.5385 | 0.8182 | 0.6667 | 0.7677 |  |
+| catboost_shap__llama3-1-8b_data_free | 0.6667 | 0.8182 | 0.7045 | 0.7172 |  |
+| catboost_shap__mistral-7b_data_free | 0.5385 | 0.8182 | 0.7045 | 0.5446 |  |
 | xgboost_shap__qwen2-5-7b_data_free | 0.5385 | 0.5385 | 0.6667 | 0.8182 |  |
-| xgboost_shap__qwen2-5-7b_data_informed | 0.5385 | 0.5385 | 0.6667 | 0.8182 |  |
+| xgboost_shap__qwen2-5-7b_data_informed | 0.5385 | 0.5385 | 0.7045 | 0.7677 |  |
+| xgboost_shap__gemma2-9b_data_free | 0.5385 | 0.5385 | 0.7179 | 0.7677 |  |
+| xgboost_shap__llama3-1-8b_data_free | 0.5385 | 0.6667 | 0.7179 | 0.7677 | xgboost_shap__gemma2-9b_data_free |
+| xgboost_shap__mistral-7b_data_free | 0.5385 | 0.5385 | 0.6404 | 0.6667 |  |
+| tabpfn_shap__qwen2-5-7b_data_free | 0.8182 | 0.4286 | 0.8182 | 0.7677 |  |
+| tabpfn_shap__qwen2-5-7b_data_informed | 0.8182 | 0.4286 | 0.7879 | 0.6239 |  |
+| tabpfn_shap__gemma2-9b_data_free | 0.6667 | 0.6667 | 0.7424 | 0.8788 | mlp_shap_2020__qwen2-5-7b_data_free |
+| tabpfn_shap__llama3-1-8b_data_free | 0.6667 | 0.6667 | 0.7424 | 0.6667 |  |
+| tabpfn_shap__mistral-7b_data_free | 0.8182 | 0.4286 | 0.7879 | 0.5873 | tabpfn_shap__qwen2-5-7b_data_informed |

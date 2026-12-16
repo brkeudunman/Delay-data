@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 0,
+  "score": 0.6,
+  "reasoning": "Air temperature can influence weather patterns affecting flight schedules.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Air temperature can influence weather patterns affecting flight schedules.\"}",
+  "model": "gemma2:9b"
+}

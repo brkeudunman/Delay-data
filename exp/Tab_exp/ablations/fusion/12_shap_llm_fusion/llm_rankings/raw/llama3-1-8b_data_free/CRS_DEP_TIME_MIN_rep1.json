@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 1,
+  "score": 0.62,
+  "reasoning": "Scheduled departure times are often associated with inherited delays from previous flights.",
+  "raw": "{\"score\": 0.62, \"reasoning\": \"Scheduled departure times are often associated with inherited delays from previous flights.\"}",
+  "model": "llama3.1:8b"
+}

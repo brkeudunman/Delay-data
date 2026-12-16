@@ -1,0 +1,20 @@
+Feature,LLM_Score,LLM_Score_std,Reasoning
+O_PRCP,0.8333333333333334,0.023570226039551553,Precipitation at the origin airport directly impacts flight departures.
+ORIGIN_INDEX,0.7666666666666666,0.047140452079103216,Different airports have varying delay propensities due to factors like congestion and infrastructure.
+OP_CARRIER,0.75,0.07071067811865477,Different airlines have varying operational characteristics that influence on-time performance.
+DEST_INDEX,0.75,0.04082482904638634,Different airports have varying levels of congestion and scheduling restrictions that can influence delays.
+CRS_DEP_TIME_MIN,0.6833333333333332,0.023570226039551553,Later scheduled departures are more likely to experience accumulated delays.
+D_PRCP,0.6833333333333332,0.023570226039551553,Precipitation at the destination can significantly impact landing and ground operations.
+O_WSPD,0.6666666666666666,0.04714045207910316,High wind speeds at the origin can significantly impact departure times.
+D_WSPD,0.6499999999999999,0.04082482904638629,Strong winds can significantly impact landing and cause delays.
+CRS_ELAPSED_TIME,0.6333333333333333,0.04714045207910316,Longer flights are statistically more likely to experience delays.
+O_TEMP,0.6333333333333333,0.04714045207910316,Temperature can influence flight schedules due to its impact on aircraft performance.
+D_TEMP,0.6333333333333333,0.04714045207910316,Air temperature can influence weather patterns affecting flight schedules.
+FL_WEEK,0.5666666666666668,0.04714045207910316,Flight schedules and passenger volume differ between weekdays and weekends.
+CRS_ARR_TIME_MIN,0.10000000000000002,1.3877787807814457e-17,Scheduled arrival time is unlikely to directly influence delay probability.
+O_LATITUDE,0.10000000000000002,1.3877787807814457e-17,Latitude provides some regional information but is not directly tied to flight delays.
+O_LONGITUDE,0.10000000000000002,1.3877787807814457e-17,Longitude provides some regional context but is less directly tied to delay factors than other features.
+FL_DAY,0.08333333333333333,0.023570226039551584,"While flights may have slight variations by day, it's unlikely to be a strong predictor of delays."
+D_LATITUDE,0.08333333333333333,0.023570226039551584,Latitude itself is unlikely to directly influence flight delays.
+OP_CARRIER_FL_NUM,0.05000000000000001,0.040824829046386304,Flight numbers primarily identify routes and lack predictive power for delays.
+D_LONGITUDE,0.03333333333333333,0.047140452079103175,Longitude is unlikely to directly influence flight delays.

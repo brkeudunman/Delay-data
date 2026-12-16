@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 1,
+  "score": 0.3,
+  "reasoning": "Air temperature at destination may have a slight correlation with aircraft performance and air pressure, but its impact on flight delays is relatively small compared to other factors like weather conditions, airport congestion, or mechanical issues.",
+  "raw": "{\"score\": 0.3, \"reasoning\": \"Air temperature at destination may have a slight correlation with aircraft performance and air pressure, but its impact on flight delays is relatively small compared to other factors like weather conditions, airport congestion, or mechanical issues.\"}",
+  "model": "mistral:7b"
+}

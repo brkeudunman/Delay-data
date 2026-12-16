@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 2,
+  "score": 0.28,
+  "reasoning": "Precipitation at the destination airport has a moderate correlation with flight delays due to potential weather-related disruptions.",
+  "raw": "{\"score\": 0.28, \"reasoning\": \"Precipitation at the destination airport has a moderate correlation with flight delays due to potential weather-related disruptions.\"}",
+  "model": "llama3.1:8b"
+}

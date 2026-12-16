@@ -1,0 +1,13 @@
+{
+  "model": "llama3.1:8b",
+  "variant": "data_free",
+  "method": "llm_score (LLM-Select)",
+  "n_repeats": 3,
+  "temperature": 0.5,
+  "prompts": "llm/05_baseline_100_data/helpers/llm_client.py + feature_descriptions.yaml",
+  "replies_new": 57,
+  "replies_reused": 0,
+  "incomplete_features": [],
+  "seconds": 276.7,
+  "written": "2026-12-17 00:10:16"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 2,
+  "score": 0.95,
+  "reasoning": "Flight arrival times are closely related to delays.",
+  "raw": "{\"score\": 0.95, \"reasoning\": \"Flight arrival times are closely related to delays.\"}",
+  "model": "mistral:7b"
+}

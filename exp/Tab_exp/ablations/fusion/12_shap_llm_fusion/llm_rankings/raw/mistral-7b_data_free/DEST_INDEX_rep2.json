@@ -1,0 +1,8 @@
+{
+  "feature": "DEST_INDEX",
+  "rep": 2,
+  "score": 0.6,
+  "reasoning": "Variations in arrival congestion and slot constraints at different airports can impact flight delays.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Variations in arrival congestion and slot constraints at different airports can impact flight delays.\"}",
+  "model": "mistral:7b"
+}

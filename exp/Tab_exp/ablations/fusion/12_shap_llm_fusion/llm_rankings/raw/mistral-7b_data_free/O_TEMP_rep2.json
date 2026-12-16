@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 2,
+  "score": 0.4,
+  "reasoning": "Temperature at origin airport can affect aircraft performance and ground operations, but its impact is moderated by other factors such as weather conditions during flight.",
+  "raw": "{\"score\": 0.4, \"reasoning\": \"Temperature at origin airport can affect aircraft performance and ground operations, but its impact is moderated by other factors such as weather conditions during flight.\"}",
+  "model": "mistral:7b"
+}

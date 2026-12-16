@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Weekdays typically experience higher demand and business travel than weekends, influencing flight delays.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Weekdays typically experience higher demand and business travel than weekends, influencing flight delays.\"}",
+  "model": "mistral:7b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_WSPD",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Strong winds at the destination can significantly impact landing and cause delays.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Strong winds at the destination can significantly impact landing and cause delays.\"}",
+  "model": "gemma2:9b"
+}

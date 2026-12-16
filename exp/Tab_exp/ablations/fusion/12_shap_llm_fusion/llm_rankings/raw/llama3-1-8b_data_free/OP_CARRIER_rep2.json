@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 2,
+  "score": 0.43,
+  "reasoning": "Each airline's unique schedule and operational characteristics contribute to varying levels of delay risk.",
+  "raw": "{\n  \"score\": 0.43,\n  \"reasoning\": \"Each airline's unique schedule and operational characteristics contribute to varying levels of delay risk.\"\n}",
+  "model": "llama3.1:8b"
+}

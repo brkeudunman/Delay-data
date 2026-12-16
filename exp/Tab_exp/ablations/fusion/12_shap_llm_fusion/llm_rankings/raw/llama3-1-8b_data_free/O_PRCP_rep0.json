@@ -1,0 +1,8 @@
+{
+  "feature": "O_PRCP",
+  "rep": 0,
+  "score": 0.74,
+  "reasoning": "Precipitation at the origin airport has a strong, well-documented relationship with flight delays.",
+  "raw": "{\n  \"score\": 0.74,\n  \"reasoning\": \"Precipitation at the origin airport has a strong, well-documented relationship with flight delays.\"\n}",
+  "model": "llama3.1:8b"
+}

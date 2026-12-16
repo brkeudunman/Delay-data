@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 1,
+  "score": 0.3,
+  "reasoning": "Air temperature at the origin airport may have a weak correlation with flight delays due to factors such as aircraft de-icing requirements or air density effects.",
+  "raw": "{\"score\": 0.3, \"reasoning\": \"Air temperature at the origin airport may have a weak correlation with flight delays due to factors such as aircraft de-icing requirements or air density effects.\"}",
+  "model": "mistral:7b"
+}

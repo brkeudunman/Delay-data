@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER_FL_NUM",
+  "rep": 1,
+  "score": 0.0,
+  "reasoning": "As a flight identifier, OP_CARRIER_FL_NUM does not directly contribute to delay predictions.",
+  "raw": "{\"score\": 0, \"reasoning\": \"As a flight identifier, OP_CARRIER_FL_NUM does not directly contribute to delay predictions.\"}",
+  "model": "mistral:7b"
+}

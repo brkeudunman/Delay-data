@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 1,
+  "score": 0.62,
+  "reasoning": "Air temperatures can influence flight operations, particularly in extreme conditions, but are not a strong predictor of delays within the moderate temperature range common to US domestic flights.",
+  "raw": "{\n  \"score\": 0.62,\n  \"reasoning\": \"Air temperatures can influence flight operations, particularly in extreme conditions, but are not a strong predictor of delays within the moderate temperature range common to US domestic flights.\"\n}",
+  "model": "llama3.1:8b"
+}

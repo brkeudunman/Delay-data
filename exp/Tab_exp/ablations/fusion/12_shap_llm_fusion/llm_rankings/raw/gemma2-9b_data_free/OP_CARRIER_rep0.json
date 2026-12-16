@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "Different airlines have varying operational characteristics that influence on-time performance.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Different airlines have varying operational characteristics that influence on-time performance.\"}",
+  "model": "gemma2:9b"
+}

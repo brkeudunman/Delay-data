@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 0,
+  "score": 0.4,
+  "reasoning": "Temperature can affect aircraft performance and ground conditions, but its impact may not be as significant as other factors like weather events or air traffic control.",
+  "raw": "{\"score\": 0.4, \"reasoning\": \"Temperature can affect aircraft performance and ground conditions, but its impact may not be as significant as other factors like weather events or air traffic control.\"}",
+  "model": "mistral:7b"
+}

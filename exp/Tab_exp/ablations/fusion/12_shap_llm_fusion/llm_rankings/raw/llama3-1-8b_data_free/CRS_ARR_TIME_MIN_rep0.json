@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 0,
+  "score": 0.5,
+  "reasoning": "While related to flight schedules, this feature is not directly predictive of delays due to its lack of temporal proximity to actual events.",
+  "raw": "{\"score\": 0.5, \"reasoning\": \"While related to flight schedules, this feature is not directly predictive of delays due to its lack of temporal proximity to actual events.\"}",
+  "model": "llama3.1:8b"
+}

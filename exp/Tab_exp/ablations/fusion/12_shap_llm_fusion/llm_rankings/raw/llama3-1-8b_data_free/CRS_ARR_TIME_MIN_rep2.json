@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_ARR_TIME_MIN",
+  "rep": 2,
+  "score": 0.0,
+  "reasoning": "The scheduled arrival time is not a useful predictor of flight delays as it does not capture any information about the actual operations or conditions that may impact the flight.",
+  "raw": "{\"score\": 0, \"reasoning\": \"The scheduled arrival time is not a useful predictor of flight delays as it does not capture any information about the actual operations or conditions that may impact the flight.\"}",
+  "model": "llama3.1:8b"
+}

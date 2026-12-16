@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 1,
+  "score": 0.56,
+  "reasoning": "Day-of-week effects on flight schedules, passenger volumes, and airline staffing are known to impact delays",
+  "raw": "{\n  \"score\": 0.56,\n  \"reasoning\": \"Day-of-week effects on flight schedules, passenger volumes, and airline staffing are known to impact delays\"\n}",
+  "model": "llama3.1:8b"
+}

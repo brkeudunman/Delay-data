@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "While latitude may have some regional climate effects on weather patterns that could potentially impact flights, it is not a strong predictor of flight delays due to its indirect and variable relationship with delay events.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"While latitude may have some regional climate effects on weather patterns that could potentially impact flights, it is not a strong predictor of flight delays due to its indirect and variable relationship with delay events.\"}",
+  "model": "mistral:7b"
+}

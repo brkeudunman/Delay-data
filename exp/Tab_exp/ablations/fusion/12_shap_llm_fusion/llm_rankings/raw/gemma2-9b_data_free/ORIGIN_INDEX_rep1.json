@@ -1,0 +1,8 @@
+{
+  "feature": "ORIGIN_INDEX",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Different airports have inherent delay patterns due to factors like congestion.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Different airports have inherent delay patterns due to factors like congestion.\"}",
+  "model": "gemma2:9b"
+}

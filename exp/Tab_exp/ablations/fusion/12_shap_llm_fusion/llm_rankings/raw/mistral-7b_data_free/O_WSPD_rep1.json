@@ -1,0 +1,8 @@
+{
+  "feature": "O_WSPD",
+  "rep": 1,
+  "score": 0.8,
+  "reasoning": "High wind speeds at the origin airport can significantly impact departure times",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"High wind speeds at the origin airport can significantly impact departure times\"}",
+  "model": "mistral:7b"
+}

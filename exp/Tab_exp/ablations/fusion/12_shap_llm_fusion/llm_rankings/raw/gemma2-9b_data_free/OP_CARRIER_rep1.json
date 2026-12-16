@@ -1,0 +1,8 @@
+{
+  "feature": "OP_CARRIER",
+  "rep": 1,
+  "score": 0.85,
+  "reasoning": "Different airlines have varying punctuality records and operational practices.",
+  "raw": "{\"score\": 0.85, \"reasoning\": \"Different airlines have varying punctuality records and operational practices.\"}",
+  "model": "gemma2:9b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 0,
+  "score": 0.1,
+  "reasoning": "Latitude of the destination may have minimal direct impact on flight delays as it does not affect weather conditions or air traffic control patterns.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"Latitude of the destination may have minimal direct impact on flight delays as it does not affect weather conditions or air traffic control patterns.\"}",
+  "model": "mistral:7b"
+}

@@ -4,11 +4,11 @@ XGBoost with 01b's Phase-1 params `{'min_child_weight': 10, 'max_depth': 10, 'le
 
 ## Best fused cell
 
-**`mlp_shap_2020__qwen2-5-7b_data_free`** (MLP-SHAP 2020 × qwen2.5:7b data-free): val AUC 0.6413 vs its inputs alone 0.6398 (SHAP only) / 0.6320 (LLM only) and all features 0.6442.
+**`tabpfn_shap__qwen2-5-7b_data_free`** (TabPFN-SHAP × qwen2.5:7b data-free): val AUC 0.6429 vs its inputs alone 0.6435 (SHAP only) / 0.6320 (LLM only) and all features 0.6442.
 
-Top-10: ORIGIN_INDEX, CRS_ELAPSED_TIME, O_WSPD, O_LATITUDE, DEST_INDEX, O_LONGITUDE, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, OP_CARRIER.
+Top-10: CRS_ELAPSED_TIME, ORIGIN_INDEX, O_WSPD, OP_CARRIER, O_LATITUDE, CRS_DEP_TIME_MIN, O_LONGITUDE, O_TEMP, O_PRCP, D_LONGITUDE.
 
-Seed noise: mean std over seeds of a cell = 0.0012; treat gaps below ~2x that as ties. The screen uses one model (XGBoost); SHAP rankings are model-specific (T3), so a cell chosen for XGBoost may not be the best for the deep models.
+Seed noise: mean std over seeds of a cell = 0.0009; treat gaps below ~2x that as ties. The screen uses one model (XGBoost); SHAP rankings are model-specific (T3), so a cell chosen for XGBoost may not be the best for the deep models.
 
 ## All cells (sorted by val AUC)
 
@@ -16,15 +16,33 @@ Seed noise: mean std over seeds of a cell = 0.0012; treat gaps below ~2x that as
 |---|---|---|---|---|---|---|
 | all_features | all | 0.6442 | 0.0014 | +0.0000 |  | OP_CARRIER, OP_CARRIER_FL_NUM, FL_WEEK, ORIGIN_INDEX, DEST_INDEX, CRS_DEP_TIME_MIN, CRS_ARR_TIME_MIN, CRS_ELAPSED_TIME, O_TEMP, O_PRCP, O_WSPD, D_TEMP, D_PRCP, D_WSPD, O_LATITUDE, O_LONGITUDE, D_LATITUDE, D_LONGITUDE |
 | xgboost_shap__only | shap_only | 0.6439 | 0.0014 | -0.0004 |  | CRS_ELAPSED_TIME, O_LATITUDE, O_LONGITUDE, OP_CARRIER, D_LONGITUDE, O_TEMP, D_LATITUDE, CRS_DEP_TIME_MIN, D_TEMP, FL_WEEK |
+| tabpfn_shap__only | shap_only | 0.6435 | 0.0004 | -0.0008 |  | CRS_ELAPSED_TIME, O_LONGITUDE, D_LONGITUDE, O_LATITUDE, O_TEMP, OP_CARRIER, O_WSPD, OP_CARRIER_FL_NUM, ORIGIN_INDEX, CRS_DEP_TIME_MIN |
+| tabpfn_shap__qwen2-5-7b_data_free | fusion | 0.6429 | 0.0005 | -0.0013 |  | CRS_ELAPSED_TIME, ORIGIN_INDEX, O_WSPD, OP_CARRIER, O_LATITUDE, CRS_DEP_TIME_MIN, O_LONGITUDE, O_TEMP, O_PRCP, D_LONGITUDE |
+| tabpfn_shap__mistral-7b_data_free | fusion | 0.6426 | 0.0003 | -0.0017 | tabpfn_shap__qwen2-5-7b_data_informed | CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, OP_CARRIER, CRS_ARR_TIME_MIN, O_WSPD, O_LONGITUDE, O_TEMP, O_LATITUDE, D_LONGITUDE |
+| tabpfn_shap__qwen2-5-7b_data_informed | fusion | 0.6426 | 0.0003 | -0.0017 |  | CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_ARR_TIME_MIN, OP_CARRIER, O_LATITUDE, O_LONGITUDE, O_WSPD, O_TEMP, CRS_DEP_TIME_MIN, D_LONGITUDE |
+| xgboost_shap__gemma2-9b_data_free | fusion | 0.6422 | 0.0008 | -0.0020 |  | OP_CARRIER, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, O_LATITUDE, O_TEMP, O_PRCP, O_LONGITUDE, DEST_INDEX, D_TEMP |
+| xgboost_shap__llama3-1-8b_data_free | fusion | 0.6422 | 0.0008 | -0.0020 | xgboost_shap__gemma2-9b_data_free | CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, OP_CARRIER, ORIGIN_INDEX, O_TEMP, O_LONGITUDE, D_TEMP, O_LATITUDE, O_PRCP, DEST_INDEX |
+| tabpfn_shap__llama3-1-8b_data_free | fusion | 0.6421 | 0.0009 | -0.0022 |  | CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, ORIGIN_INDEX, OP_CARRIER, O_TEMP, O_LONGITUDE, O_WSPD, O_PRCP, D_LONGITUDE, DEST_INDEX |
+| tabpfn_shap__gemma2-9b_data_free | fusion | 0.6413 | 0.0002 | -0.0029 | mlp_shap_2020__qwen2-5-7b_data_free | OP_CARRIER, CRS_ELAPSED_TIME, ORIGIN_INDEX, O_WSPD, O_TEMP, CRS_DEP_TIME_MIN, O_LONGITUDE, DEST_INDEX, O_PRCP, O_LATITUDE |
+| mlp_shap_2020__gemma2-9b_data_free | fusion | 0.6413 | 0.0002 | -0.0029 | mlp_shap_2020__qwen2-5-7b_data_free | ORIGIN_INDEX, DEST_INDEX, CRS_ELAPSED_TIME, O_TEMP, O_LONGITUDE, CRS_DEP_TIME_MIN, O_LATITUDE, O_WSPD, O_PRCP, OP_CARRIER |
 | mlp_shap_2020__qwen2-5-7b_data_free | fusion | 0.6413 | 0.0002 | -0.0029 |  | ORIGIN_INDEX, CRS_ELAPSED_TIME, O_WSPD, O_LATITUDE, DEST_INDEX, O_LONGITUDE, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, OP_CARRIER |
 | catboost_shap__only | shap_only | 0.6412 | 0.0011 | -0.0030 |  | ORIGIN_INDEX, DEST_INDEX, OP_CARRIER, CRS_ELAPSED_TIME, O_TEMP, O_LONGITUDE, OP_CARRIER_FL_NUM, CRS_DEP_TIME_MIN, O_LATITUDE, FL_WEEK |
 | xgboost_shap__qwen2-5-7b_data_informed | fusion | 0.6403 | 0.0012 | -0.0039 |  | CRS_ELAPSED_TIME, OP_CARRIER, O_LATITUDE, ORIGIN_INDEX, CRS_ARR_TIME_MIN, FL_WEEK, CRS_DEP_TIME_MIN, O_LONGITUDE, O_TEMP, DEST_INDEX |
+| catboost_shap__llama3-1-8b_data_free | fusion | 0.6399 | 0.0018 | -0.0044 |  | ORIGIN_INDEX, DEST_INDEX, CRS_ELAPSED_TIME, OP_CARRIER, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE, FL_WEEK, D_TEMP |
 | mlp_shap_2020__only | shap_only | 0.6398 | 0.0008 | -0.0045 |  | O_LONGITUDE, O_LATITUDE, CRS_ELAPSED_TIME, O_TEMP, D_LONGITUDE, D_LATITUDE, DEST_INDEX, ORIGIN_INDEX, O_WSPD, CRS_DEP_TIME_MIN |
 | catboost_shap__qwen2-5-7b_data_informed | fusion | 0.6394 | 0.0013 | -0.0049 |  | ORIGIN_INDEX, CRS_ELAPSED_TIME, DEST_INDEX, OP_CARRIER, CRS_ARR_TIME_MIN, FL_WEEK, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE |
+| catboost_shap__gemma2-9b_data_free | fusion | 0.6386 | 0.0003 | -0.0056 |  | ORIGIN_INDEX, DEST_INDEX, OP_CARRIER, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, O_TEMP, O_PRCP, O_LONGITUDE, D_WSPD, O_WSPD |
 | catboost_shap__qwen2-5-7b_data_free | fusion | 0.6383 | 0.0011 | -0.0059 |  | ORIGIN_INDEX, OP_CARRIER, DEST_INDEX, CRS_ELAPSED_TIME, CRS_DEP_TIME_MIN, FL_WEEK, O_WSPD, O_PRCP, O_TEMP, O_LATITUDE |
+| only__llama3-1-8b_data_free | llm_only | 0.6370 | 0.0013 | -0.0072 |  | O_PRCP, CRS_DEP_TIME_MIN, ORIGIN_INDEX, CRS_ELAPSED_TIME, DEST_INDEX, OP_CARRIER, D_TEMP, O_WSPD, O_TEMP, FL_WEEK |
+| only__gemma2-9b_data_free | llm_only | 0.6355 | 0.0002 | -0.0088 |  | O_PRCP, ORIGIN_INDEX, OP_CARRIER, DEST_INDEX, CRS_DEP_TIME_MIN, D_PRCP, O_WSPD, D_WSPD, CRS_ELAPSED_TIME, O_TEMP |
+| catboost_shap__mistral-7b_data_free | fusion | 0.6354 | 0.0009 | -0.0088 |  | ORIGIN_INDEX, OP_CARRIER, CRS_DEP_TIME_MIN, DEST_INDEX, CRS_ARR_TIME_MIN, CRS_ELAPSED_TIME, O_TEMP, D_WSPD, FL_WEEK, O_PRCP |
+| mlp_shap_2020__llama3-1-8b_data_free | fusion | 0.6341 | 0.0009 | -0.0102 |  | CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_DEP_TIME_MIN, DEST_INDEX, O_TEMP, O_LONGITUDE, O_LATITUDE, O_PRCP, O_WSPD, D_TEMP |
+| mlp_shap_2020__mistral-7b_data_free | fusion | 0.6329 | 0.0001 | -0.0114 |  | ORIGIN_INDEX, CRS_DEP_TIME_MIN, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, O_LONGITUDE, O_LATITUDE, O_TEMP, DEST_INDEX, O_WSPD, D_WSPD |
 | mlp_shap_2020__qwen2-5-7b_data_informed | fusion | 0.6326 | 0.0022 | -0.0117 |  | CRS_ELAPSED_TIME, ORIGIN_INDEX, DEST_INDEX, O_LATITUDE, O_LONGITUDE, CRS_ARR_TIME_MIN, O_TEMP, CRS_DEP_TIME_MIN, O_WSPD, FL_WEEK |
 | only__qwen2-5-7b_data_free | llm_only | 0.6320 | 0.0009 | -0.0122 |  | ORIGIN_INDEX, O_PRCP, O_WSPD, OP_CARRIER, CRS_DEP_TIME_MIN, DEST_INDEX, FL_WEEK, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, D_PRCP |
 | only__qwen2-5-7b_data_informed | llm_only | 0.6320 | 0.0009 | -0.0122 | only__qwen2-5-7b_data_free | CRS_ELAPSED_TIME, ORIGIN_INDEX, CRS_ARR_TIME_MIN, O_PRCP, FL_WEEK, DEST_INDEX, D_PRCP, CRS_DEP_TIME_MIN, OP_CARRIER, O_WSPD |
+| only__mistral-7b_data_free | llm_only | 0.6310 | 0.0003 | -0.0132 |  | CRS_ARR_TIME_MIN, CRS_DEP_TIME_MIN, ORIGIN_INDEX, O_PRCP, D_WSPD, OP_CARRIER, O_WSPD, FL_WEEK, DEST_INDEX, CRS_ELAPSED_TIME |
+| xgboost_shap__mistral-7b_data_free | fusion | 0.6284 | 0.0010 | -0.0159 |  | CRS_DEP_TIME_MIN, OP_CARRIER, CRS_ELAPSED_TIME, CRS_ARR_TIME_MIN, ORIGIN_INDEX, O_LATITUDE, O_LONGITUDE, O_TEMP, FL_WEEK, D_WSPD |
 | xgboost_shap__qwen2-5-7b_data_free | fusion | 0.6279 | 0.0014 | -0.0163 |  | OP_CARRIER, CRS_ELAPSED_TIME, ORIGIN_INDEX, O_LATITUDE, CRS_DEP_TIME_MIN, FL_WEEK, O_LONGITUDE, O_WSPD, O_PRCP, O_TEMP |
 
 ## Run the full ablation on a chosen cell
@@ -33,8 +51,8 @@ Results are keyed by the file stem (`extraction` = cell name), so cells never co
 
 ```bash
 M="--models MLP,AutoInt,ResNet,FTTransformer,LightGBM,XGBoost,CatBoost"
-uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 42 --set features.importance_file=fused/mlp_shap_2020__qwen2-5-7b_data_free.csv
-uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 43 --reuse-params --set features.importance_file=fused/mlp_shap_2020__qwen2-5-7b_data_free.csv   # and 44
-uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 42 --reuse-params --set features.importance_file=fused/mlp_shap_2020__qwen2-5-7b_data_free.csv --set training.phase2_frac=1.0
+uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 42 --set features.importance_file=fused/tabpfn_shap__qwen2-5-7b_data_free.csv
+uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 43 --reuse-params --set features.importance_file=fused/tabpfn_shap__qwen2-5-7b_data_free.csv   # and 44
+uv run python exp/Tab_exp/ablations/fusion/12_shap_llm_fusion/run.py $M --seed 42 --reuse-params --set features.importance_file=fused/tabpfn_shap__qwen2-5-7b_data_free.csv --set training.phase2_frac=1.0
 ```
 Pure rows / columns already have arms: MLP-SHAP only = 02, CatBoost-SHAP only = followups/10, XGBoost-SHAP only = 11, TabPFN-SHAP only = 13, qwen2.5:7b only = 06; a pure ranking of a new LLM can be run here with `--set features.importance_file=llm_rankings/<model>_<variant>.csv`.

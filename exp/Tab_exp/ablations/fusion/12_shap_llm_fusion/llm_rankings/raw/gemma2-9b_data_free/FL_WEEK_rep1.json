@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 1,
+  "score": 0.5,
+  "reasoning": "Weekend flights are statistically more likely to be delayed due to lower operational capacity.",
+  "raw": "{\"score\": 0.5, \"reasoning\": \"Weekend flights are statistically more likely to be delayed due to lower operational capacity.\"}",
+  "model": "gemma2:9b"
+}

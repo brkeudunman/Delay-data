@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 2,
+  "score": 0.56,
+  "reasoning": "Temperature at the destination has a moderate impact on flight delays due to potential air traffic control and ground handling efficiency variations with weather.",
+  "raw": "{\"score\": 0.56, \"reasoning\": \"Temperature at the destination has a moderate impact on flight delays due to potential air traffic control and ground handling efficiency variations with weather.\"}",
+  "model": "llama3.1:8b"
+}

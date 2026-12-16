@@ -1,0 +1,8 @@
+{
+  "feature": "CRS_DEP_TIME_MIN",
+  "rep": 0,
+  "score": 0.7,
+  "reasoning": "Later scheduled departures are more likely to experience accumulated delays.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Later scheduled departures are more likely to experience accumulated delays.\"}",
+  "model": "gemma2:9b"
+}

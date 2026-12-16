@@ -1,0 +1,8 @@
+{
+  "feature": "D_TEMP",
+  "rep": 0,
+  "score": 0.38,
+  "reasoning": "Air temperature at the destination has a moderate relationship with flight delays due to its influence on air traffic control decisions and passenger behavior.",
+  "raw": "{\"score\": 0.38, \"reasoning\": \"Air temperature at the destination has a moderate relationship with flight delays due to its influence on air traffic control decisions and passenger behavior.\"}",
+  "model": "llama3.1:8b"
+}

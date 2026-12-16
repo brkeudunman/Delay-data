@@ -1,0 +1,8 @@
+{
+  "feature": "O_LONGITUDE",
+  "rep": 2,
+  "score": 0.43,
+  "reasoning": "While longitude is related to time zones and daylight saving times, its impact on flight delays is relatively moderate compared to other factors like weather, air traffic control, or airline operations.",
+  "raw": "{\"score\": 0.43, \"reasoning\": \"While longitude is related to time zones and daylight saving times, its impact on flight delays is relatively moderate compared to other factors like weather, air traffic control, or airline operations.\"}",
+  "model": "llama3.1:8b"
+}

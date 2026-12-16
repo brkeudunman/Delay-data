@@ -1,0 +1,8 @@
+{
+  "feature": "FL_WEEK",
+  "rep": 0,
+  "score": 0.6,
+  "reasoning": "Flight schedules and passenger volume differ between weekdays and weekends.",
+  "raw": "{\"score\": 0.6, \"reasoning\": \"Flight schedules and passenger volume differ between weekdays and weekends.\"}",
+  "model": "gemma2:9b"
+}

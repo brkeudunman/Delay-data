@@ -1,0 +1,8 @@
+{
+  "feature": "D_LATITUDE",
+  "rep": 2,
+  "score": 0.1,
+  "reasoning": "While latitude influences weather patterns, its direct impact on flight delays is minimal compared to other factors.",
+  "raw": "{\"score\": 0.1, \"reasoning\": \"While latitude influences weather patterns, its direct impact on flight delays is minimal compared to other factors.\"}",
+  "model": "gemma2:9b"
+}

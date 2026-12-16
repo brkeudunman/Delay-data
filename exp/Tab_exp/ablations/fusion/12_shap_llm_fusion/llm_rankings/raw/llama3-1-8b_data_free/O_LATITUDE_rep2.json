@@ -1,0 +1,8 @@
+{
+  "feature": "O_LATITUDE",
+  "rep": 2,
+  "score": 0.08,
+  "reasoning": "Latitude is weakly correlated with climate and regional patterns that may influence flight delays.",
+  "raw": "{\"score\": 0.08, \"reasoning\": \"Latitude is weakly correlated with climate and regional patterns that may influence flight delays.\"}",
+  "model": "llama3.1:8b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "O_TEMP",
+  "rep": 1,
+  "score": 0.7,
+  "reasoning": "Temperature can influence flight operations and delays due to its impact on aircraft performance.",
+  "raw": "{\"score\": 0.7, \"reasoning\": \"Temperature can influence flight operations and delays due to its impact on aircraft performance.\"}",
+  "model": "gemma2:9b"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D_PRCP",
+  "rep": 2,
+  "score": 0.4,
+  "reasoning": "Historical data shows precipitation can affect flight operations, but its impact is not as significant compared to other factors like departure delay or air traffic control issues.",
+  "raw": "{\"score\": 0.4, \"reasoning\": \"Historical data shows precipitation can affect flight operations, but its impact is not as significant compared to other factors like departure delay or air traffic control issues.\"}",
+  "model": "mistral:7b"
+}

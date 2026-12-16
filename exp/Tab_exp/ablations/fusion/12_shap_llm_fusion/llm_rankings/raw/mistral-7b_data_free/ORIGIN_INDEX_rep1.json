@@ -1,0 +1,8 @@
+{
+  "feature": "ORIGIN_INDEX",
+  "rep": 1,
+  "score": 0.8,
+  "reasoning": "Origins with higher delay rates are more likely to cause delays",
+  "raw": "{\"score\": 0.8, \"reasoning\": \"Origins with higher delay rates are more likely to cause delays\"}",
+  "model": "mistral:7b"
+}
