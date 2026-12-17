@@ -41,6 +41,15 @@ below are 2020, target `abs`, `phase2_frac` 0.1, as of the shared-runner reruns.
   MLP / ResNet (0.1: +0.018 / +0.011; 1.0: +0.029 / +0.016, every seed; ~+0.05 over all features
   at 1.0) but loses for AutoInt / FT (1.0: −0.017 / −0.028). GBDTs: +0.002 at 0.1, XGBoost −0.001
   at 1.0. A model's own SHAP ranking is not generally best for that model (CatBoost yes, XGBoost no).
+- **TabPFN's SHAP ranking (arm 13, T8, TabPFN v2):** a mixed indices + coordinates top-10. vs the
+  MLP-SHAP top-10 it helps GBDTs at 0.1 (+0.002 to +0.006; CatBoost 0.6431, closest top-10 to all
+  features) and hurts MLP / ResNet (−0.02 at 0.1, −0.03 / −0.05 at 1.0) and FT (−0.016 at 1.0).
+  TabPFN v2 itself as the classifier (10k context) scores only 0.608–0.610 on the full test split.
+- **SHAP × LLM rank fusion (arm 12, T9):** on the validation screen no fused cell beats its own SHAP
+  ranking except the MLP-SHAP row (+0.0015). The trained best cell (TabPFN-SHAP × qwen data-free)
+  lies between its parents: above LLM-only (06) for MLP / ResNet / GBDTs, below its SHAP row for
+  GBDTs and for AutoInt / FT at 1.0; XGBoost 1.0 0.6787 vs 0.6829 all features. Rank fusion with an
+  LLM adds nothing over picking the right SHAP ranking per model.
 - **GBDT tree cap at 1.0 (T6, decided 2026-12-13: reported, not rerun):** `gbdt.MAX_ROUNDS`
   = 2000 cuts off LightGBM and CatBoost on the full split (lr 0.03, the usual Phase-1 pick,
   and even lr 0.1 CatBoost reached 1995): all features seed 42, LightGBM 0.6682 → 0.6763

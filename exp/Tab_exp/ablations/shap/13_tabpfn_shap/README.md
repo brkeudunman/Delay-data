@@ -129,6 +129,28 @@ The notebook (1) runs `rank.py` and writes the ranking to
 
 ## Results
 
-Pending: no TabPFN key was available when the arm was built. Fill in after the first
-Colab run: the TabPFN-SHAP top-10 next to the MLP (02) and CatBoost (10) top-10; the runner AUCs
-(mean ± std over seeds 42/43/44) next to 02 / 10 / 01b; Part B rows.
+Run locally on 2026-12-17 (RTX 5060 Ti, **TabPFN v2**, no key needed; v3 not run). Test hash
+7cab2c005e188b58 everywhere. Full tables: `RESULTS.md`, `../../aggregate/ABLATIONS.md`.
+
+**TabPFN-SHAP top-10:** CRS_ELAPSED_TIME, O_LONGITUDE, D_LONGITUDE, O_LATITUDE, O_TEMP,
+OP_CARRIER, O_WSPD, OP_CARRIER_FL_NUM, ORIGIN_INDEX, CRS_DEP_TIME_MIN (coordinates and indices mixed).
+
+**Part A (runner, mean over seeds 42/43/44), seed-paired 13 − 02 (MLP-SHAP top-10):**
+
+| model | 0.1 | 13 − 02 @0.1 | 1.0 | 13 − 02 @1.0 |
+|---|---|---|---|---|
+| MLP | 0.5871 | −0.018 | 0.5973 | −0.028 |
+| ResNet | 0.5800 | −0.016 | 0.5931 | −0.054 |
+| AutoInt | 0.6262 | +0.001 | 0.6603 | −0.006 |
+| FT-Transformer | 0.6226 | −0.004 | 0.6581 | −0.016 |
+| LightGBM | 0.6418 | +0.002 | 0.6681 † | −0.001 |
+| XGBoost | 0.6443 | +0.002 | 0.6818 | −0.001 |
+| CatBoost | 0.6431 | +0.006 | 0.6741 † | +0.018 (lower bound, T6) |
+
+Signs are the same on all three seeds except AutoInt at 1.0. The ranking helps the GBDTs at 0.1
+(CatBoost 0.6431, the closest top-10 to all features 0.6459) and hurts MLP / ResNet, the opposite
+of the XGBoost-SHAP ranking (arm 11).
+
+**Part B (TabPFN v2 as the classifier, 10k context rows, 4 estimators, full test, ~15 min/run):**
+MLP-SHAP top-10 0.6077 ± 0.0013, TabPFN-SHAP top-10 0.6097 ± 0.0013. Far below the GBDTs on the
+same features (≈0.644 at 0.1): with 10k context rows TabPFN is not competitive on this data.

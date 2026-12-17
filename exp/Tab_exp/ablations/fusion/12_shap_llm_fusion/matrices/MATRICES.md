@@ -126,6 +126,7 @@ Rankers: MLP-SHAP 2020, MLP-SHAP 2024, CatBoost-SHAP, XGBoost-SHAP, TabPFN-SHAP,
 | 06.1 LLM top-5 data-free | 0.5298 ± 0.0037 | 0.6030 ± 0.0009 | 0.5324 ± 0.0011 | 0.6037 ± 0.0010 | 0.6017 ± 0.0007 | 0.6026 ± 0.0005 | 0.6063 ± 0.0006 |
 | 06.2 LLM top-5 data-informed | 0.5578 ± 0.0008 | 0.5964 ± 0.0006 | 0.5557 ± 0.0036 | 0.5981 ± 0.0028 | 0.6038 ± 0.0003 | 0.6046 ± 0.0008 | 0.6029 ± 0.0009 |
 | 10 CatBoost-SHAP top-10 | — | — | — | — | 0.6389 ± 0.0003 | 0.6415 ± 0.0008 | 0.6450 ± 0.0006 |
+| 12 fusion tabpfn_shap__qwen2-5-7b_data_free | 0.6043 ± 0.0015 | 0.6294 ± 0.0025 | 0.5991 ± 0.0048 | 0.6281 ± 0.0008 | 0.6418 ± 0.0003 | 0.6432 ± 0.0001 | 0.6374 ± 0.0009 |
 
 ## Test AUC, phase2_frac 1.0, target abs (mean ± std over seeds)
 
@@ -138,9 +139,9 @@ Rankers: MLP-SHAP 2020, MLP-SHAP 2024, CatBoost-SHAP, XGBoost-SHAP, TabPFN-SHAP,
 | 06.1 LLM top-5 data-free | 0.5559 ± 0.0021 | 0.6144 ± 0.0019 | 0.5466 ± 0.0016 | 0.6161 ± 0.0016 | 0.6255 ± 0.0017 † | 0.6170 ± 0.0002 | 0.6190 ± 0.0001 † |
 | 06.2 LLM top-5 data-informed | 0.5629 ± 0.0013 | 0.6199 ± 0.0037 | 0.5609 ± 0.0021 | 0.6161 ± 0.0035 | 0.6427 ± 0.0019 † | 0.6415 ± 0.0013 | 0.6185 ± 0.0001 † |
 | 10 CatBoost-SHAP top-10 | — | — | — | — | 0.6639 ± 0.0003 † | 0.6780 ± 0.0003 | 0.6768 ± 0.0002 † |
+| 12 fusion tabpfn_shap__qwen2-5-7b_data_free | 0.6291 ± 0.0039 | 0.6549 ± 0.0022 | 0.6272 ± 0.0030 | 0.6517 ± 0.0022 | 0.6667 ± 0.0001 † | 0.6787 ± 0.0024 | 0.6633 ± 0.0001 † |
 
 † LightGBM / CatBoost at phase2_frac 1.0 are **lower bounds**: training stops at the 2000-tree cap (`common/gbdt.MAX_ROUNDS`) before early stopping. With a 10,000 cap (all features, seed 42): LightGBM 0.6682 → 0.6763, CatBoost 0.6776 → 0.6817 (`shap/10_catboost_check/cap_check.py`). Their arm-to-arm differences at 1.0 mix feature effects with how far each fit got; compare GBDTs at 1.0 with XGBoost (not capped) or at 0.1 (T6: reported, not rerun).
 
 - AUC row '11 XGBoost-SHAP top-10' skipped: no 11_*/results.csv yet
-- AUC row '12 fusion' skipped: no fusion/12_shap_llm_fusion/results.csv yet
 - AUC row '13 TabPFN-SHAP top-10' skipped: no 13_*/results.csv yet

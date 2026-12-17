@@ -162,9 +162,28 @@ automatically once their `results.csv` exist.
 
 ## Results of the fused arm
 
-**Pending** (no cell trained yet). Compare a trained cell with its row's SHAP-only arm and its
-column's LLM-only arm per model, seed-paired, against the seed std (0.001–0.010); for GBDTs at 1.0
-use XGBoost only (T6).
+Trained 2026-12-17 on the PC: the screen's best fused cell **`tabpfn_shap__qwen2-5-7b_data_free`**
+(all 7 models, seeds 42/43/44, 0.1 and 1.0; 42 rows). Screen first (validation days): with 5 LLM
+columns (qwen data-free / data-informed, llama3.1:8b, gemma2:9b, mistral:7b), fusion beats its own
+SHAP-only row only for the MLP-SHAP row (+0.0015); the best fused cell (0.6429) is below
+TabPFN-SHAP alone (0.6435) and all features (0.6442). LLM-only: llama3.1 0.6370 > gemma2 0.6355 >
+qwen 0.6320 > mistral 0.6310.
+
+Test AUC of the trained cell, seed-paired differences (mean over seeds):
+
+| model | 0.1 | 1.0 | 12 − 13 (SHAP row) @0.1 / @1.0 | 12 − 06 (LLM column) @0.1 / @1.0 |
+|---|---|---|---|---|
+| MLP | 0.6043 | 0.6291 | +0.017 / +0.032 | +0.037 / +0.049 |
+| ResNet | 0.5991 | 0.6272 | +0.019 / +0.034 | +0.037 / +0.035 |
+| AutoInt | 0.6294 | 0.6549 | +0.003 / −0.005 | +0.003 / −0.007 |
+| FT-Transformer | 0.6281 | 0.6517 | +0.006 / −0.006 | +0.003 / −0.006 |
+| LightGBM | 0.6418 | 0.6667 † | 0.000 / −0.001 | +0.011 / +0.008 |
+| XGBoost | 0.6432 | 0.6787 | −0.001 / −0.003 | +0.009 / +0.006 |
+| CatBoost | 0.6374 | 0.6633 † | −0.006 / −0.011 † | +0.002 / −0.011 † |
+
+The fused set lands between its two parents. It never beats the best single ranking for a model
+(MLP / ResNet: XGBoost-SHAP, arm 11; GBDTs: all features or TabPFN/CatBoost-SHAP), and the
+XGBoost screen pick does not transfer to the deep models.
 
 ## Files
 
